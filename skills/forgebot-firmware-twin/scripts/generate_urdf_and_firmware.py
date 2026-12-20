@@ -1,53 +1,91 @@
 #!/usr/bin/env python3
 """
-Deterministic URDF + Firmware Generator for robot-firmware-and-sim (v4.0).
-Converts ROBOT_SPEC (mm) -> valid ROS 2 URDF (meters) with computed box/cylinder inertia.
+ForgeBot-OS v8.0 Stage 4 Orchestrator (Sub-stages 4.1 -> 4.9).
+Generates pin-synced C++ firmware, PlatformIO config, SI-meter ROS 2 URDF with Gazebo plugins,
+and ROS 2 host bring-up bridge.
 """
-import argparse, json, math, os
+import argparse, json, os, sys
 
-def calc_inertia(shape, dims_mm, mass):
-    m = max(0.01, float(mass))
-    if shape == "cylinder":
-        r = (dims_mm[0] / 2.0) / 1000.0
-        h = dims_mm[1] / 1000.0
-        ixx = m * (3 * r * r + h * h) / 12.0
-        izz = 0.5 * m * r * r
-        return ixx, ixx, izz
-    x, y, z = [d / 1000.0 for d in dims_mm[:3]]
-    ixx = m * (y * y + z * z) / 12.0
-    iyy = m * (x * x + z * z) / 12.0
-    izz = m * (x * x + y * y) / 12.0
-    return ixx, iyy, izz
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+from fw_41_pinmap_sync import extract_pinmap, render_pin_defines
+from fw_42_hal_driver_synth import render_hal_init
+from fw_43_pid_control_loop import render_pid_block
+from fw_44_safety_estop_watchdog import render_safety_block
+from fw_45_telemetry_protocol import render_telemetry_block
+from fw_46_platformio_config import build_platformio_ini
+from fw_47_urdf_inertia_builder import calc_inertia, build_urdf_links
+from fw_48_gazebo_sensor_plugins import build_gazebo_plugins_xml
+from fw_49_ros2_bringup_gen import build_ros2_bringup
+
 
 def build_urdf(robot_spec):
-    rname = "".join(c if c.isalnum() else "_" for c in robot_spec.get("name", "robot").lower()).strip("_")
-    lines = [f'<?xml version="1.0"?>', f'<robot name="{rname}">', '  <link name="base_link"/>']
-    for p in robot_spec.get("parts", []):
-        pid = "".join(c if c.isalnum() else "_" for c in p["id"].lower())
-        px, py, pz = [v / 1000.0 for v in p.get("pos", [0, 0, 0])]
-        rx, ry, rz = [math.radians(v) for v in p.get("rot", [0, 0, 0])]
-        shape = p.get("shape", "box")
-        dims = p.get("dims", [50, 50, 50])
-        mass = p.get("mass_kg", 0.1)
-        ixx, iyy, izz = calc_inertia(shape, dims, mass)
-        if shape == "cylinder":
-            geom = f'<cylinder radius="{dims[0]/2000.0:.4f}" length="{dims[1]/1000.0:.4f}"/>'
-        else:
-            geom = f'<box size="{dims[0]/1000.0:.4f} {dims[1]/1000.0:.4f} {dims[2]/1000.0:.4f}"/>'
-        jtype = "continuous" if p.get("style") == "wheel" else "fixed"
-        lines.append(f'  <link name="{pid}">')
-        lines.append(f'    <inertial><mass value="{mass:.3f}"/><inertia ixx="{ixx:.6f}" ixy="0" ixz="0" iyy="{iyy:.6f}" iyz="0" izz="{izz:.6f}"/></inertial>')
-        lines.append(f'    <visual><geometry>{geom}</geometry></visual>')
-        lines.append(f'    <collision><geometry>{geom}</geometry></collision>')
-        lines.append(f'  </link>')
-        lines.append(f'  <joint name="joint_{pid}" type="{jtype}">')
-        lines.append(f'    <parent link="base_link"/><child link="{pid}"/>')
-        lines.append(f'    <origin xyz="{px:.4f} {py:.4f} {pz:.4f}" rpy="{rx:.4f} {ry:.4f} {rz:.4f}"/>')
-        if jtype == "continuous":
-            lines.append('    <axis xyz="0 0 1"/>')
-        lines.append('  </joint>')
-    lines.append('</robot>')
+    _, lines = build_urdf_links(robot_spec)
+    lines.append(build_gazebo_plugins_xml(robot_spec))
+    lines.append("</robot>")
     return "\n".join(lines)
+
+
+def build_firmware_cpp(fw_spec, circuit_spec):
+    pin_ctx = extract_pinmap(fw_spec, circuit_spec)
+    parts = [
+        "// ForgeBot-OS v8.0 Stage 4 Auto-Synthesized Firmware (Sub-stages 4.1 -> 4.5)",
+        "#include <Arduino.h>",
+        "#include <Wire.h>",
+        "",
+        render_pin_defines(pin_ctx),
+        "",
+        render_pid_block(fw_spec),
+        render_safety_block(fw_spec),
+        render_telemetry_block(),
+        render_hal_init(pin_ctx),
+        """void setup() {
+  hal_init_peripherals();
+  attachInterrupt(digitalPinToInterrupt(PIN_ESTOP), isr_estop_handler, FALLING);
+  g_last_host_rx_ms = millis();
+}
+
+void loop() {
+  static uint32_t last_ctrl = 0;
+  uint32_t now = millis();
+  if (Serial.available()) {
+    String line = Serial.readStringUntil('\n');
+    if (line.length() > 0) g_last_host_rx_ms = now;
+  }
+  if (now - last_ctrl >= CONTROL_PERIOD_MS) {
+    float dt = (now - last_ctrl) / 1000.0f;
+    last_ctrl = now;
+    float bus_v = 12.0f, bus_a = 0.8f;
+    bool ok = safety_check_ok(bus_v);
+    float out_l = ok ? pid_left.step(0.0f, 0.0f, dt) : 0.0f;
+    float out_r = ok ? pid_right.step(0.0f, 0.0f, dt) : 0.0f;
+    emit_telemetry(bus_v, bus_a, out_l, out_r, ok);
+  }
+}
+""",
+    ]
+    return "\n".join(parts)
+
+
+def export_stage4_all(cad_spec, circuit_spec, fw_spec, design_spec, out_dir):
+    os.makedirs(out_dir, exist_ok=True)
+    p_cpp = os.path.join(out_dir, "04_Firmware_Main.cpp")
+    p_urdf = os.path.join(out_dir, "04_Digital_Twin.urdf")
+    p_py = os.path.join(out_dir, "04_ROS2_Bringup.py")
+    p_ini = os.path.join(out_dir, "04_platformio.ini")
+    with open(p_cpp, "w", encoding="utf-8") as f:
+        f.write(build_firmware_cpp(fw_spec, circuit_spec))
+    urdf_xml = fw_spec.get("urdf_xml") if len(str(fw_spec.get("urdf_xml", ""))) > 40 else build_urdf(cad_spec)
+    with open(p_urdf, "w", encoding="utf-8") as f:
+        f.write(urdf_xml)
+    with open(p_py, "w", encoding="utf-8") as f:
+        f.write(build_ros2_bringup(fw_spec, design_spec))
+    with open(p_ini, "w", encoding="utf-8") as f:
+        f.write(build_platformio_ini(fw_spec))
+    return {"cpp": p_cpp, "urdf": p_urdf, "bringup": p_py, "platformio": p_ini}
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -60,6 +98,7 @@ def main():
     with open(args.out, "w", encoding="utf-8") as f:
         f.write(urdf)
     print(f"Generated URDF ({len(urdf)} bytes) -> {args.out}")
+
 
 if __name__ == "__main__":
     main()

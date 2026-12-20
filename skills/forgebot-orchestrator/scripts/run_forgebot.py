@@ -184,7 +184,8 @@ def main():
         d2 = os.path.join(tmp_dir, "02_CAD_and_Creo_FEA")
         d3 = os.path.join(tmp_dir, "03_KiCad_MultiBoard_Electronics")
         d4 = os.path.join(tmp_dir, "04_Firmware_and_Digital_Twin")
-        for d in (d1, d2, d3, d4):
+        d5 = os.path.join(tmp_dir, "05_Manufacturing_and_QA")
+        for d in (d1, d2, d3, d4, d5):
             os.makedirs(d, exist_ok=True)
 
         # Stage 1: Illustrated Design Spec & BOM PDF
@@ -214,22 +215,17 @@ def main():
         s3_mod = load_module(resolve_script("forgebot-eda-architect", "scripts/export_kicad.py", search_roots), "export_kicad")
         board_summary, p_csv, p_elec_pdf, sz_elec_pdf = s3_mod.export_all_boards(circuit_spec, d3)
 
-        # Stage 4: Firmware + ROS 2 URDF + Bringup
+        # Stage 4: Firmware + PlatformIO + ROS 2 URDF + Bringup (Sub-stages 4.1 -> 4.9)
         s4_mod = load_module(resolve_script("forgebot-firmware-twin", "scripts/generate_urdf_and_firmware.py", search_roots), "urdf_gen")
-        p_cpp = os.path.join(d4, "04_Firmware_Main.cpp")
-        p_urdf = os.path.join(d4, "04_Digital_Twin.urdf")
-        p_py = os.path.join(d4, "04_ROS2_Bringup.py")
-        with open(p_cpp, "w", encoding="utf-8") as f:
-            f.write(render_firmware_cpp(fw_spec, circuit_spec))
-        urdf_xml = fw_spec.get("urdf_xml") if len(fw_spec.get("urdf_xml", "")) > 40 else s4_mod.build_urdf(cad_spec)
-        with open(p_urdf, "w", encoding="utf-8") as f:
-            f.write(urdf_xml)
-        with open(p_py, "w", encoding="utf-8") as f:
-            f.write(render_bringup_py(fw_spec, design_spec))
+        s4_out = s4_mod.export_stage4_all(cad_spec, circuit_spec, fw_spec, design_spec, d4)
+
+        # Stage 5: Manufacturing, PCBA Spec, Assembly SOP, Smoke-Test & FMEA Playbook (Sub-stages 5.1 -> 5.9)
+        s5_mod = load_module(resolve_script("forgebot-manufacturing-qa", "scripts/export_manufacturing_pack.py", search_roots), "export_mfg_pack")
+        s5_out = s5_mod.export_manufacturing_pack(design_spec, cad_spec, circuit_spec, d5)
 
         # Root README.txt
         board_lines = "\n".join(f"   - 03_Board_{i:02d}_{b['slug']}.kicad_pcb & .kicad_sch ({b['comps']} comps, {b['shorts']} shorts)" for i, b in enumerate(board_summary, 1))
-        readme = f"""{robot_name} - ForgeBot-OS v6.0 Complete Engineering Package
+        readme = f"""{robot_name} - ForgeBot-OS v8.0 Complete Engineering Package (45 Modular Sub-Stages)
 ========================================================================
 
 1. 01_Design_Spec/
@@ -254,6 +250,11 @@ def main():
    - 04_Firmware_Main.cpp               : Pin-synced ESP32-S3/STM32 C++ Firmware (100Hz PID, E-Stop, 300ms watchdog).
    - 04_Digital_Twin.urdf               : SI-meter ROS 2 / Gazebo URDF synced to Stage 2 CAD.
    - 04_ROS2_Bringup.py                 : ROS 2 / Python Host Controller & Heartbeat Bridge.
+   - 04_platformio.ini                  : Ready-to-flash PlatformIO MCU build configuration.
+
+5. 05_Manufacturing_and_QA/
+   - 05_Manufacturing_and_Bringup_Playbook.pdf : 3D-Print/CNC Slicer Plan, PCBA Fab Spec, Fastener Kit, Assembly SOP, Bench PSU Smoke-Test, Calibration & FMEA.
+   - 05_Smoke_Test_Checklist.md         : Printable QA & Bring-Up Sign-Off Checklist.
 """
         with open(os.path.join(tmp_dir, "README.txt"), "w", encoding="utf-8") as f:
             f.write(readme)
@@ -273,11 +274,12 @@ def main():
                     arc = os.path.relpath(fp, tmp_dir).replace("\\", "/")
                     zf.write(fp, arc)
 
-        print(f"[PASS] Built & Verified ForgeBot-OS v6.0 1-ZIP Package: {args.out_zip} ({os.path.getsize(args.out_zip):,} bytes)")
+        print(f"[PASS] Built & Verified ForgeBot-OS v8.0 1-ZIP Package: {args.out_zip} ({os.path.getsize(args.out_zip):,} bytes)")
         print(f"       Stage 1: 01_Design_Spec_and_BOM.pdf ({sz_design_pdf:,} B)")
         print(f"       Stage 2: 02_3D_Solid_Creo_FEA.step ({n_solids} B-Rep solids, {sz_step:,} B) + Blueprint PDF + WRL/OBJ+MTL/DXF/STL")
         print(f"       Stage 3: {len(board_summary)} KiCad Board(s) (0 shorts) + 03_Electrical_Architecture_and_Working.pdf ({sz_elec_pdf:,} B) + Master CSV")
-        print(f"       Stage 4: 04_Firmware_Main.cpp + 04_Digital_Twin.urdf + 04_ROS2_Bringup.py")
+        print(f"       Stage 4: 04_Firmware_Main.cpp + 04_Digital_Twin.urdf + 04_ROS2_Bringup.py + 04_platformio.ini")
+        print(f"       Stage 5: 05_Manufacturing_and_Bringup_Playbook.pdf ({s5_out['pdf_bytes']:,} B) + 05_Smoke_Test_Checklist.md")
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 

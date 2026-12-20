@@ -1,205 +1,66 @@
 <p align="center">
-  <img src="assets/forgebot_banner.jpg" alt="ForgeBot-OS v7.0 Hero Banner" width="100%" />
+  <img src="assets/forgebot_banner.jpg" alt="ForgeBot-OS v8.0 Banner" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/forgebot_logo.jpg" alt="ForgeBot-OS Icon" width="128" style="border-radius: 22px;" />
+  <img src="assets/forgebot_logo.jpg" alt="ForgeBot-OS Logo" width="120" />
 </p>
 
-<h1 align="center">ForgeBot-OS v7.0</h1>
+<h1 align="center">ForgeBot-OS v8.0</h1>
 
 <p align="center">
-  <strong>Autonomous End-to-End Robotics Engineering Suite</strong><br />
-  <em>One Prompt &rarr; Illustrated Engineering Spec PDF &bull; Creo Live Simulation FEA Solid STEP &bull; Multi-Board Matte-Black ENIG KiCad 9/10 PCBs &bull; Pin-Synced C++ Firmware &amp; ROS 2 Digital Twin</em>
-</p>
-
-<p align="center">
-  <a href="#-quick-install"><img src="https://img.shields.io/badge/Version-v7.0-00D4FF?style=for-the-badge&logo=github&logoColor=white" alt="Version v7.0" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
-  <img src="https://img.shields.io/badge/KiCad-9%20%2F%2010%20ENIG-10B981?style=for-the-badge&logo=kicad&logoColor=white" alt="KiCad 9/10" />
-  <img src="https://img.shields.io/badge/Creo-Live%20FEA%20STEP-6366F1?style=for-the-badge" alt="Creo Live Simulation FEA" />
-  <img src="https://img.shields.io/badge/ROS%202-URDF%20%2B%20C%2B%2B-EF4444?style=for-the-badge&logo=ros&logoColor=white" alt="ROS 2 + C++" />
-  <img src="https://img.shields.io/badge/DRC-0%20Shorts%20Verified-22C55E?style=for-the-badge" alt="0-Short DRC" />
+  <b>Autonomous End-to-End Robotics & Hardware Engineering Skill Suite</b><br/>
+  <i>One Prompt -> 6 Coordinated Skills -> 45 Deterministic Python Modules (Stages 1.1 to 5.9) -> ONE Production ZIP Package</i>
 </p>
 
 <p align="center">
-  <a href="#-pipeline-architecture">Architecture</a> &bull;
-  <a href="#-the-5-coordinated-skills">5-Skill Suite</a> &bull;
-  <a href="#-v61-production-grade-kicad-pcb-engine">Pro PCB Engine</a> &bull;
-  <a href="#-creo-live-simulation-fea-workflow">Creo FEA</a> &bull;
-  <a href="#-quick-install">Quick Install</a> &bull;
-  <a href="#-example-prompts">Example Prompts</a>
+  <img src="https://img.shields.io/badge/Version-v8.0.0-0284C7?style=for-the-badge" alt="Version v8.0.0" />
+  <img src="https://img.shields.io/badge/Skills-6%20Coordinated-10B981?style=for-the-badge" alt="6 Skills" />
+  <img src="https://img.shields.io/badge/Modules-45%20Python%20Engines-F59E0B?style=for-the-badge" alt="45 Modules" />
+  <img src="https://img.shields.io/badge/KiCad-9%2F10%203D%20STEP%20%2B%200%20Shorts-8B5CF6?style=for-the-badge" alt="KiCad 9/10" />
+  <img src="https://img.shields.io/badge/Creo%20FEA-AP214%20B--Rep%20Solid-EF4444?style=for-the-badge" alt="Creo FEA" />
+  <img src="https://img.shields.io/badge/License-MIT-334155?style=for-the-badge" alt="MIT License" />
 </p>
 
 ---
 
-## Overview
+## Why ForgeBot-OS v8.0?
 
-**ForgeBot-OS** is an open-source, deterministic 5-skill AI robotics engineering suite built for **Gemini**, **Antigravity**, **Claude**, **Cursor**, and **Codex**. Instead of generating fragile mockups or toy HTML viewers, ForgeBot-OS executes verified Python CAD, EDA, and embedded exporters to deliver **one complete, build-ready engineering ZIP package (`<robot>_forgebot_v6_package.zip`)**:
-
-- **Zero Web-App Fluff:** Pure engineering files ready to open directly in **Creo Parametric**, **AutoCAD**, **SolidWorks**, **KiCad 9/10**, **PlatformIO / STM32CubeIDE**, and **ROS 2 / Gazebo**.
-- **Mathematically Verified:** Every actuator torque, battery C-rate, wire gauge (AWG), PCB trace clearance, and URDF inertia tensor is computed deterministically in Python.
-- **Production Hardware Feel:** Matte-black ENIG gold multi-board KiCad PCBs populated with real 3D SMD ICs, staggered QFP/WROOM fanout, 45-degree chamfered traces, perimeter EMI ground stitching vias, and watertight AP214 RGB B-Rep STEP solids.
+ForgeBot-OS v8.0 transforms a single natural-language hardware prompt into a complete, build-ready engineering package with **zero web-app clutter** and **45 modular, deterministic Python sub-engines** spanning mechanical CAD, Creo Live Simulation FEA, Pro-EDA KiCad 9/10 PCB layout, embedded C++/ROS 2 firmware, and factory bring-up QA.
 
 ---
 
-## Pipeline Architecture
+## Complete 6-Skill / 45-Module Architecture
 
-```mermaid
-flowchart LR
-    P["User Prompt\n(Robot Concept & Specs)"] --> O["forgebot-orchestrator\nMaster v7.0 Pipeline"]
-    O --> S1["Stage 1: forgebot-spec-architect\nTorque/Battery Math + Illustrated Spec PDF"]
-    O --> S2["Stage 2: forgebot-cad-studio\nAP214 RGB B-Rep STEP + A3 Blueprint + WRL/OBJ/DXF/STL"]
-    O --> S3["Stage 3: forgebot-eda-architect\nMulti-Board ENIG KiCad 9/10 PCBs + Partitioned Schematics + Working PDF"]
-    O --> S4["Stage 4: forgebot-firmware-twin\n100 Hz PID C++ Firmware + ROS 2 URDF + Bring-Up"]
-    S1 --> Z["Single Downloadable Package\n<robot>_forgebot_v6_package.zip"]
-    S2 --> Z
-    S3 --> Z
-    S4 --> Z
-```
+| Skill | Stage | Sub-Modules | Key Production Deliverables |
+| :--- | :---: | :---: | :--- |
+| **`forgebot-orchestrator`** | Master | Pipeline | Orchestrates Stages 1 to 5 and bundles everything into ONE verified `<robot>_forgebot_v8_package.zip` |
+| **`forgebot-spec-architect`** | Stage 1 | `1.1` -> `1.9` | `01_Design_Spec_and_BOM.pdf` with sizing math, live local-country market pricing, stock badges, clickable vendor buy URLs, real hardware photos & 200-DPI Matplotlib charts |
+| **`forgebot-cad-studio`** | Stage 2 | `2.1` -> `2.9` | Creo Live Simulation FEA-ready full-color **AP214 B-Rep Solid `.step`** (with edge fillets), DFM wall/boss specs, A3 2D Blueprint PDF, `.wrl`, `.obj`+`.mtl`, `.dxf`, `.stl` & Creo FEA Guide |
+| **`forgebot-eda-architect`** | Stage 3 | `3.1` -> `3.9` | Adaptive board count (1 unified PCB for hubs/SBCs, 2 for rovers/arms, 3+ for humanoids), flush perimeter-edge I/O, 100% verified KiCad 9 `.step` 3D models, dense SMD sub-circuits, dual-layer GND pours, 45-deg 0-short routing, partitioned A3 schematics, JLCPCB CPL CSV & `03_Electrical_Architecture_and_Working.pdf` |
+| **`forgebot-firmware-twin`** | Stage 4 | `4.1` -> `4.9` | Pin-synced `04_Firmware_Main.cpp` (100 Hz PID, E-Stop ISR, 300 ms watchdog, telemetry), `04_platformio.ini`, SI-meter ROS 2 / Gazebo Harmonic `04_Digital_Twin.urdf` & `04_ROS2_Bringup.py` |
+| **`forgebot-manufacturing-qa`** | Stage 5 | `5.1` -> `5.9` | **NEW!** `05_Manufacturing_and_Bringup_Playbook.pdf` (3D-print/CNC slicer plan, JLCPCB/PCBWay PCBA spec, fastener/insert kit, assembly SOP, current-limited bench PSU smoke-test, calibration & FMEA) + `05_Smoke_Test_Checklist.md` |
 
 ---
 
-## The 5 Coordinated Skills
+## Deep Dive: All 45 Modular Sub-Stages (`1.1` to `5.9`)
 
-| Skill | Stage | Engineering Responsibility & Output Files |
-| :--- | :---: | :--- |
-| **`forgebot-orchestrator`** | **Master** | Runs Stages 1-4 in sequence with automated `[PASS]` verification gates and bundles everything into ONE `<robot>_forgebot_v6_package.zip`. |
-| **`forgebot-spec-architect`** | **Stage 1** | Deterministic torque/RPM/battery/thermal math + **live local-country web pricing, stock badges & clickable vendor Buy links** + auto-generated 200-DPI architecture/cost charts inside **`01_Design_Spec_and_BOM.pdf`**. |
-| **`forgebot-cad-studio`** | **Stage 2** | **Creo Live Simulation FEA-ready** watertight RGB B-Rep Solid **`02_3D_Solid_Creo_FEA.step`** (OpenCASCADE/CadQuery), FEA setup guide, A3 2D Blueprint PDF, `.wrl`, `.obj`+`.mtl`, `.dxf`, `.stl`. |
-| **`forgebot-eda-architect`** | **Stage 3** | **Adaptive Board-Count** (1 unified PCB for compact hubs/bots, 2 for rovers/arms, 3+ for humanoids) **Matte-Black ENIG KiCad 9/10 PCBs & Partitioned A3 Schematics** with 0-short DRC + **`03_Electrical_Architecture_and_Working.pdf`** + Master Harness CSV. |
-| **`forgebot-firmware-twin`** | **Stage 4** | Pin-synced **`04_Firmware_Main.cpp`** (100 Hz PID, E-Stop ISR, 300 ms watchdog, INA226 telemetry), SI-meter **`04_Digital_Twin.urdf`**, and **`04_ROS2_Bringup.py`**. |
-
----
-
-## v7.0 Production-Grade KiCad PCB Engine
-
-Built to look and behave like a real commercial robotics controller straight out of KiCad 9/10 3D Viewer:
-
-| Feature | What ForgeBot-OS v7.0 Generates Automatically |
-| :--- | :--- |
-| **17 Real 3D SMD & THT Packages** | `ESP32-S3-WROOM-1`, `LQFP-48` MCU, `HTSSOP-28` motor/bus drivers, `SOIC-8` IMU/INA226/CAN ICs, `Bourns SRR1260` power inductors, `TO-252` DPAK MOSFETs, `USB-C`, `USB-A`, `RJ45 Ethernet`, `microSD`, `JST-XH` servo ports, `Phoenix 5.08mm` power terminals, `16 MHz 3225` crystal, `0805` SMD passives, `4-LED` status bar, `Test Points`, and `Reset` switch — 100% official `${KICAD9_3DMODEL_DIR}` `.step` models. |
-| **Auto-Clustered SMD Passives** | Automatically populates local `100nF` / `10uF` 0805 decoupling capacitors, `4.7k` pull-ups, companion `MP2315` buck controller ICs, and crystal oscillators directly beside every active IC. |
-| **Zero-Short 45° Routing** | Staggered QFP/WROOM outward fanout + 45-degree chamfered traces + collision-checked `F.Cu` alleys and `B.Cu` drops enforced by `verify_zero_shorts()` (`0 shorts` hard gate). |
-| **Industrial Finish & EMI** | Matte-Black soldermask + **ENIG Gold** copper finish + 3 mm rounded `Edge.Cuts` corners + M3 grounded mounting holes + perimeter GND stitching vias + solid `B.Cu` GND plane. |
-| **Partitioned A3 Schematics** | Multi-block bordered functional zones (`POWER INPUT & PROTECTION`, `PROCESSOR & LOGIC CORE`, `ACTUATOR & MOTOR DRIVERS`, `SENSORS & TELEMETRY`) with crisp net labels. |
-
----
-
-
-### Stage 3 Pro-EDA 9-Stage Architecture (`3.1` &rarr; `3.9`)
-
-| Sub-Stage | Module | Engineering Responsibility |
-| :---: | :--- | :--- |
-| **3.1** | `eda_31_architecture.py` | Adaptive 1/2/3+ board-count planner + compact commercial outline + rounded corners + M3 mounting holes |
-| **3.2** | `eda_32_subcircuit_synthesizer.py` | Auto-synthesizes 65-120+ real SMD support parts (5.1k USB-C CC, MP2315S bucks, 16 MHz crystal, 0805 decoupling, LEDs, buttons) |
-| **3.3** | `eda_33_footprint_3d_lib.py` | 100% verified official KiCad 9 `kicad-packages3D` `.step` models (`RJ45_Amphenol_RJHSE538X`, `USB-C`, `microSD`, `ESP32-S3`, `LQFP-48`, etc.) |
-| **3.4** | `eda_34_perimeter_placer.py` | Flush perimeter-edge I/O alignment (USB/RJ45/microSD/antenna/buttons) + tight functional interior clusters |
-| **3.5** | `eda_35_copper_zones.py` | Dual-layer `F.Cu` + `B.Cu` GND copper pours + perimeter EMI GND stitching via fence |
-| **3.6** | `eda_36_router_45deg.py` | Staggered SMD outward fanout + 45-degree chamfered 0-short routing |
-| **3.7** | `eda_37_schematic_partitioner.py` | Multi-block bordered A3 schematic (`.kicad_sch`) with bidirectional global net labels |
-| **3.8** | `eda_38_drc_erc_verifier.py` | Hard `0-short` DRC & balanced S-expression audit gate |
-| **3.9** | `eda_39_fab_and_docs.py` | Factory-ready JLCPCB Pick-and-Place CPL CSV + Master Harness CSV + Electrical Working Guide PDF |
-
----
-
-## Creo Live Simulation FEA Workflow
-
-Every Stage 2 package includes a true **OpenCASCADE B-Rep Solid `.step`** (never a facet-only `.stl`/`.wrl`) so Creo Live Simulation runs cleanly:
-
-1. Open **`02_CAD_and_Creo_FEA/02_3D_Solid_Creo_FEA.step`** in **Creo Parametric** (`Solid Geometry` check turns green automatically).
-2. Assign material: **Model &rarr; Prepare &rarr; Model Properties &rarr; Material &rarr; Change** &rarr; select `ALUMINUM_6061` (or `ABS`).
-3. Switch to the **Live Simulation** tab and apply a **Fixed** constraint to the ground-contact feet or chassis base faces.
-4. Add **Gravity (`-Z`)** and a payload **Force**, then click **Simulate** to view real-time Von Mises stress and deformation contours.
+- **Stage 1 (`1.1` -> `1.9`) Spec & Live Market BOM**: `1.1` Mission Requirements -> `1.2` Kinematics & Dynamics -> `1.3` Power & Battery -> `1.4` Thermal Dissipation -> `1.5` Material & DFM -> `1.6` Compute & Sensor Matrix -> `1.7` Live Local-Country Market BOM -> `1.8` Matplotlib Visual Chart Engine -> `1.9` Dossier PDF Compiler.
+- **Stage 2 (`2.1` -> `2.9`) CAD & Creo Live Simulation FEA**: `2.1` Z-Up Datum -> `2.2` Parametric Solids & Fillets -> `2.3` Enclosure Shell DFM -> `2.4` Fasteners & Brass Bosses -> `2.5` AP214 RGB STEP Exporter -> `2.6` WRL/OBJ/STL Mesh Exporters -> `2.7` R12 2D DXF -> `2.8` A3 Blueprint PDF -> `2.9` Creo Live Simulation 4-Click Guide.
+- **Stage 3 (`3.1` -> `3.9`) Pro-EDA KiCad 9/10**: `3.1` Adaptive Board Architecture -> `3.2` Dense SMD Sub-Circuit Synthesizer -> `3.3` Verified Official KiCad 9 3D STEP Library -> `3.4` Flush Perimeter-Edge Placer -> `3.5` Dual-Layer Copper Zones & EMI Stitching Vias -> `3.6` 45-Deg 0-Short Router -> `3.7` Partitioned A3 Schematic -> `3.8` DRC/ERC Zero-Short Verifier -> `3.9` JLCPCB CPL, Harness CSV & Circuit Working PDF.
+- **Stage 4 (`4.1` -> `4.9`) Firmware & ROS 2 Digital Twin**: `4.1` Pinmap Sync -> `4.2` MCU HAL Driver Synth -> `4.3` 100 Hz PID Control Loop -> `4.4` Safety E-Stop ISR & 300 ms Watchdog -> `4.5` Telemetry Protocol -> `4.6` PlatformIO Config -> `4.7` URDF Inertia Tensor Builder -> `4.8` Gazebo Harmonic Sensor Plugins -> `4.9` ROS 2 Bring-Up Bridge.
+- **Stage 5 (`5.1` -> `5.9`) Manufacturing, Bring-Up & QA**: `5.1` 3D-Print / CNC Slicer Plan -> `5.2` PCBA Fab & SMT Spec -> `5.3` Fastener & Harness Kit BOM -> `5.4` Assembly SOP -> `5.5` Current-Limited Bench PSU Smoke-Test -> `5.6` Sensor & PID Calibration -> `5.7` FMEA Safety Matrix -> `5.8` Printable QA Sign-Off Checklist -> `5.9` Manufacturing Playbook PDF Compiler.
 
 ---
 
 ## Quick Install
 
-Clone the repository and install all 5 skills into your local AI environment in one command:
-
-```bash
-git clone https://github.com/Princeyadav6b/testing.git ForgeBot-OS
-cd ForgeBot-OS
-```
-
-- **Windows (PowerShell):**
-  ```powershell
-  .\install.ps1
-  ```
-- **Linux / macOS:**
-  ```bash
-  chmod +x install.sh && ./install.sh
-  ```
-- **Cross-Platform Python:**
-  ```bash
-  python3 install_skills.py
-  ```
-
-> **Optional Python Dependencies (for local CAD/PDF generation):**
-> ```bash
-> pip install reportlab matplotlib cadquery pillow
-> ```
+- **Windows (PowerShell)**: `./install.ps1`
+- **Linux / macOS**: `./install.sh`
+- **Cross-Platform Python**: `python3 install_skills.py`
 
 ---
 
-## Example Prompts
+## License
 
-Copy and paste any of these into **Gemini** or **Antigravity** once ForgeBot-OS is installed:
-
-<details open>
-<summary><strong>12-DOF Bipedal Humanoid Robot (Full Multi-Board + Creo FEA)</strong></summary>
-
-```text
-Use forgebot-orchestrator to design a complete 12-DOF bipedal humanoid robot (650 mm tall, 4.5 kg target mass, 4S LiPo, ESP32-S3 + STM32 motion co-processor, BNO085 IMU + stereo depth camera, 12 high-torque bus servos) and deliver the single v7.0 ZIP package with illustrated Spec PDF (with component photos), Creo Live Simulation FEA-ready colored B-Rep STEP, Multi-Board Matte-Black ENIG KiCad 9/10 PCBs covering all 12 servos and sensors + Electrical Working Guide PDF, and pin-synced firmware + ROS 2 URDF.
-```
-
-</details>
-
-<details>
-<summary><strong>6-DOF Desktop Robotic Arm (Cobot Manipulator)</strong></summary>
-
-```text
-Use forgebot-orchestrator to design a 6-DOF desktop robotic arm (480 mm reach, 1.2 kg payload, 24V power supply, STM32 + CAN bus stepper/servo drivers, aluminum 6061 links) and deliver the complete v7.0 ZIP package for Creo Live Simulation, KiCad 9/10, and ROS 2.
-```
-
-</details>
-
-<details>
-<summary><strong>4WD Autonomous Off-Road Rover (AMR)</strong></summary>
-
-```text
-Use forgebot-orchestrator to design a 4WD outdoor autonomous rover (450 x 350 mm aluminum chassis, 10 kg payload, 6S LiPo, dual BLDC motor drivers, 2D LiDAR + depth camera + RTK GPS) and generate the full v7.0 engineering ZIP package.
-```
-
-</details>
-
----
-
-## Repository Structure
-
-```text
-ForgeBot-OS/
-├── assets/
-│   ├── forgebot_banner.jpg          # Dark-mode hero banner
-│   └── forgebot_logo.jpg            # ForgeBot-OS industrial icon
-├── skills/
-│   ├── forgebot-orchestrator/       # Master 4-stage single-ZIP pipeline
-│   ├── forgebot-spec-architect/     # Stage 1: Math + Illustrated Spec & BOM PDF
-│   ├── forgebot-cad-studio/         # Stage 2: Creo FEA B-Rep STEP + A3 Blueprint + CAD
-│   ├── forgebot-eda-architect/      # Stage 3: Multi-Board ENIG KiCad 9/10 + Working PDF
-│   └── forgebot-firmware-twin/      # Stage 4: C++ 100 Hz PID + ROS 2 URDF + Bring-Up
-├── install.ps1                      # Windows one-click installer
-├── install.sh                       # Linux / macOS installer
-├── install_skills.py                # Cross-platform Python skill installer
-├── .gitattributes                   # Clean line endings & Linguist config
-├── LICENSE                          # MIT License
-└── README.md                        # You are here
-```
-
----
-
-<p align="center">
-  Built with precision engineering by <a href="https://github.com/Princeyadav6b"><strong>Prince Kumar Yadav</strong></a> &bull; Released under the <a href="LICENSE">MIT License</a>
-</p>
+Released under the [MIT License](LICENSE). Built with passion for open-source robotics and hardware engineering.

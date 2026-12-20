@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Deterministic robotics sizing calculator for wheeled bases, arm joints, and batteries."""
+
+import argparse
+import json
+import math
+import sys
+
+
+G = 9.81
+
+
+def calc_wheel(args):
+    r_m = (args.wheel_dia_mm / 1000.0) / 2.0
+    theta_rad = math.radians(args.slope_deg)
+
+    f_slope = args.mass_kg * G * math.sin(theta_rad)
+    f_roll = args.c_rr * args.mass_kg * G * math.cos(theta_rad)
+    f_accel = args.mass_kg * args.accel_ms2
+    f_total = f_slope + f_roll + f_accel
+
+    t_wheel_raw = (f_total * r_m) / args.drive_wheels
+    t_wheel_req = (t_wheel_raw / args.efficiency) * args.safety_factor
+
+    rpm_wheel = (args.speed_ms / (2.0 * math.pi * r_m)) * 60.0
+    omega = (rpm_wheel * 2.0 * math.pi) / 60.0
+    p_mech_per_wheel = t_wheel_req * omega
+    p_mech_total = p_mech_per_wheel * args.drive_wheels
+
+    clean_inputs = {k: v for k, v in vars(args).items() if k not in ("func", "cmd")}
+    result = {
+        "mode": "wheeled_mobile_robot",
+        "inputs": clean_inputs,
+        "forces_N": {
+            "incline": round(f_slope, 3),
+            "rolling_resistance": round(f_roll, 3),
+            "acceleration": round(f_accel, 3),
+            "total_tractive": round(f_total, 3),
+        },
+        "per_drive_wheel": {
+            "raw_torque_Nm": round(t_wheel_raw, 4),
+            "required_rated_torque_Nm": round(t_wheel_req, 4),
+            "required_rated_torque_kgcm": round(t_wheel_req * 10.1972, 2),
+            "required_rpm": round(rpm_wheel, 1),
+            "mechanical_power_W": round(p_mech_per_wheel, 2),
+        },
+        "total_mechanical_power_W": round(p_mech_total, 2),
+    }
+    print(json.dumps(result, indent=2))
+
+
+def calc_arm(args):
+    links = json.loads(args.links_json)
+    t_grav = 0.0
+    j_total = 0.0
+
+    for item in links:
+        m = float(item["mass_kg"])
+        d = float(item["com_dist_m"])
+        length = float(item.get("length_m", 0.0))
+        t_grav += m * G * d
+        if length > 0:
+            j_com = (1.0 / 12.0) * m * (length ** 2)
+            j_total += j_com + m * (d ** 2)
+        else:
+            j_total += m * (d ** 2)
+
+    if args.payload_kg > 0 and args.payload_dist_m > 0:
+        t_grav += args.payload_kg * G * args.payload_dist_m
+        j_total += args.payload_kg * (args.payload_dist_m ** 2)
+
+    t_dyn = j_total * args.alpha_rads2
+    t_raw = t_grav + t_dyn
+    t_req = (t_raw / args.efficiency) * args.safety_factor
+    p_mech = t_req * args.omega_rads
+
+    result = {
+        "mode": "arm_joint_worst_case_horizontal",
+        "gravity_torque_Nm": round(t_grav, 4),
+        "dynamic_torque_Nm": round(t_dyn, 4),
+        "total_inertia_kgm2": round(j_total, 5),
+        "raw_torque_Nm": round(t_raw, 4),
+        "required_rated_torque_Nm": round(t_req, 4),
+        "required_rated_torque_kgcm": round(t_req * 10.1972, 2),
+        "mechanical_power_W": round(p_mech, 2),
+    }
+    print(json.dumps(result, indent=2))
+
+
+def calc_battery(args):
+    e_load_wh = (args.avg_power_w * args.runtime_h) + (args.idle_power_w * args.idle_h)
+    e_gross_wh = e_load_wh / args.conv_eff
+    e_pack_wh = (e_gross_wh / args.dod) * args.margin
+    cap_ah = e_pack_wh / args.voltage_v
+
+    i_cont = args.avg_power_w / args.voltage_v
+    i_peak = args.peak_power_w / args.voltage_v
+    min_c_cont = i_cont / cap_ah if cap_ah > 0 else 0.0
+    min_c_peak = i_peak / cap_ah if cap_ah > 0 else 0.0
+    recommended_fuse_a = math.ceil(i_cont * 1.35)
+
+    result = {
+        "mode": "battery_sizing",
+        "load_energy_Wh": round(e_load_wh, 2),
+        "gross_energy_with_losses_Wh": round(e_gross_wh, 2),
+        "recommended_pack_Wh": round(e_pack_wh, 2),
+        "recommended_capacity_Ah": round(cap_ah, 2),
+        "recommended_capacity_mAh": int(round(cap_ah * 1000)),
+        "continuous_current_A": round(i_cont, 2),
+        "peak_current_A": round(i_peak, 2),
+        "min_continuous_C_rate": round(min_c_cont, 2),
+        "min_peak_C_rate": round(min_c_peak, 2),
+        "recommended_main_fuse_A": recommended_fuse_a,
+    }
+    print(json.dumps(result, indent=2))
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Robot engineering sizing calculator.")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p_w = sub.add_parser("wheel", help="Size wheeled/tracked robot drive motors.")
+    p_w.add_argument("--mass-kg", type=float, required=True)
+    p_w.add_argument("--wheel-dia-mm", type=float, required=True)
+    p_w.add_argument("--speed-ms", type=float, required=True)
+    p_w.add_argument("--accel-ms2", type=float, default=0.5)
+    p_w.add_argument("--slope-deg", type=float, default=10.0)
+    p_w.add_argument("--c-rr", type=float, default=0.03)
+    p_w.add_argument("--drive-wheels", type=int, default=2)
+    p_w.add_argument("--efficiency", type=float, default=0.80)
+    p_w.add_argument("--safety-factor", type=float, default=1.75)
+    p_w.set_defaults(func=calc_wheel)
+
+    p_a = sub.add_parser("arm", help="Size robotic arm/leg joint torque.")
+    p_a.add_argument("--links-json", type=str, required=True, help="JSON list of {name, mass_kg, com_dist_m, length_m}")
+    p_a.add_argument("--payload-kg", type=float, default=0.0)
+    p_a.add_argument("--payload-dist-m", type=float, default=0.0)
+    p_a.add_argument("--alpha-rads2", type=float, default=2.0)
+    p_a.add_argument("--omega-rads", type=float, default=1.5)
+    p_a.add_argument("--efficiency", type=float, default=0.80)
+    p_a.add_argument("--safety-factor", type=float, default=1.75)
+    p_a.set_defaults(func=calc_arm)
+
+    p_b = sub.add_parser("battery", help="Size robot battery pack (Wh, Ah, C-rate, fuse).")
+    p_b.add_argument("--avg-power-w", type=float, required=True)
+    p_b.add_argument("--peak-power-w", type=float, required=True)
+    p_b.add_argument("--runtime-h", type=float, required=True)
+    p_b.add_argument("--idle-power-w", type=float, default=0.0)
+    p_b.add_argument("--idle-h", type=float, default=0.0)
+    p_b.add_argument("--voltage-v", type=float, required=True)
+    p_b.add_argument("--conv-eff", type=float, default=0.88)
+    p_b.add_argument("--dod", type=float, default=0.80)
+    p_b.add_argument("--margin", type=float, default=1.20)
+    p_b.set_defaults(func=calc_battery)
+
+    args = parser.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

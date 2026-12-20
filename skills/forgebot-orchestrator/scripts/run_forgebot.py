@@ -155,6 +155,7 @@ def main():
     ap.add_argument("--circuit", required=True, help="Stage 3 circuit.json (supports multi-board 'boards' list)")
     ap.add_argument("--firmware", required=True, help="Stage 4 firmware.json")
     ap.add_argument("--out-zip", required=True, help="Output .zip path")
+    ap.add_argument("--mode", default=None, choices=["cots_assemble", "custom_scratch", "hybrid_shield"], help="Build mode: cots_assemble, custom_scratch, or hybrid_shield")
     ap.add_argument("--scripts-dir", default=None, help="Optional folder containing fetched ForgeBot scripts")
     args = ap.parse_args()
 
@@ -188,10 +189,21 @@ def main():
         for d in (d1, d2, d3, d4, d5):
             os.makedirs(d, exist_ok=True)
 
+        # Stage 0: Build-Mode Advisor (Online Buy & Assemble vs Full Custom Scratch vs Hybrid Shield)
+        s0_mod = load_module(resolve_script("forgebot-build-mode-advisor", "scripts/resolve_build_mode.py", search_roots), "resolve_build_mode")
+        build_mode, mode_policy, design_spec, cad_spec, circuit_spec = s0_mod.resolve_and_adapt(
+            design_spec, cad_spec, circuit_spec, explicit_mode=args.mode
+        )
+
         # Stage 1: Illustrated Design Spec & BOM PDF
         s1_mod = load_module(resolve_script("forgebot-spec-architect", "scripts/export_design_pdf.py", search_roots), "export_design_pdf")
         p_design_pdf = os.path.join(d1, "01_Design_Spec_and_BOM.pdf")
         sz_design_pdf = s1_mod.export_design_pdf(design_spec, p_design_pdf)
+        s1_phys = load_module(resolve_script("forgebot-spec-architect", "scripts/spec_10_physics_verifier.py", search_roots), "spec_10_phys")
+        pre_phys = s1_phys.run_pre_design_physics(design_spec)
+        post_phys = s1_phys.run_post_design_physics(design_spec, cad_spec)
+        p_s1_png = os.path.join(d1, "01_Step1_Physics_and_Concept_Preview.png")
+        s1_phys.render_step1_preview_png(design_spec, pre_phys, post_phys, p_s1_png)
 
         # Stage 2: Creo FEA B-Rep Solid STEP + Sim Guide + Blueprint PDF + Colored WRL/OBJ+MTL/DXF/STL
         s2_mod = load_module(resolve_script("forgebot-cad-studio", "scripts/export_cad.py", search_roots), "export_cad")
@@ -210,10 +222,20 @@ def main():
         s2_mod.export_wrl(cad_spec, p_wrl)
         s2_mod.export_dxf(cad_spec, p_dxf)
         s2_mod.export_stl(cad_spec, p_stl)
+        s2_kin = load_module(resolve_script("forgebot-cad-studio", "scripts/cad_20_kinematics_motion_preview.py", search_roots), "cad_20_kin")
+        p_s2_png = os.path.join(d2, "02_Step2_CAD_MultiView_Preview.png")
+        p_s2_gif = os.path.join(d2, "02_Step2_Moving_Parts_Animation.gif")
+        s2_kin.render_step2_multiview_png(cad_spec, p_s2_png)
+        s2_kin.render_moving_parts_gif(cad_spec, p_s2_gif)
 
         # Stage 3: Multi-Board KiCad 9/10 PCBs + Schematics + Master Harness CSV + Circuit Working PDF
         s3_mod = load_module(resolve_script("forgebot-eda-architect", "scripts/export_kicad.py", search_roots), "export_kicad")
         board_summary, p_csv, p_elec_pdf, sz_elec_pdf = s3_mod.export_all_boards(circuit_spec, d3)
+        s3_prev = load_module(resolve_script("forgebot-eda-architect", "scripts/eda_30_pcb_preview_png.py", search_roots), "eda_30_prev")
+        p_s3_png = os.path.join(d3, "03_Step3_PCB_Layout_Preview.png")
+        s3_prev.render_step3_pcb_preview_png(circuit_spec, board_summary, p_s3_png)
+        if build_mode in ("cots_assemble", "hybrid_shield"):
+            s0_mod.export_cots_wiring_guide(robot_name, build_mode, circuit_spec, os.path.join(d3, "03_COTS_Module_Wiring_Guide.md"))
 
         # Stage 4: Firmware + PlatformIO + ROS 2 URDF + Bringup (Sub-stages 4.1 -> 4.9)
         s4_mod = load_module(resolve_script("forgebot-firmware-twin", "scripts/generate_urdf_and_firmware.py", search_roots), "urdf_gen")
@@ -225,7 +247,7 @@ def main():
 
         # Root README.txt
         board_lines = "\n".join(f"   - 03_Board_{i:02d}_{b['slug']}.kicad_pcb & .kicad_sch ({b['comps']} comps, {b['shorts']} shorts)" for i, b in enumerate(board_summary, 1))
-        readme = f"""{robot_name} - ForgeBot-OS v8.0 Complete Engineering Package (45 Modular Sub-Stages)
+        readme = f"""{robot_name} - ForgeBot-OS v9.0 Complete Engineering Package (Build Mode: {build_mode} | 53 Modular Sub-Stages + Step Previews & Moving-Parts GIF)
 ========================================================================
 
 1. 01_Design_Spec/
@@ -274,7 +296,7 @@ def main():
                     arc = os.path.relpath(fp, tmp_dir).replace("\\", "/")
                     zf.write(fp, arc)
 
-        print(f"[PASS] Built & Verified ForgeBot-OS v8.0 1-ZIP Package: {args.out_zip} ({os.path.getsize(args.out_zip):,} bytes)")
+        print(f"[PASS] Built & Verified ForgeBot-OS v9.0 [{build_mode}] 1-ZIP Package: {args.out_zip} ({os.path.getsize(args.out_zip):,} bytes)")
         print(f"       Stage 1: 01_Design_Spec_and_BOM.pdf ({sz_design_pdf:,} B)")
         print(f"       Stage 2: 02_3D_Solid_Creo_FEA.step ({n_solids} B-Rep solids, {sz_step:,} B) + Blueprint PDF + WRL/OBJ+MTL/DXF/STL")
         print(f"       Stage 3: {len(board_summary)} KiCad Board(s) (0 shorts) + 03_Electrical_Architecture_and_Working.pdf ({sz_elec_pdf:,} B) + Master CSV")

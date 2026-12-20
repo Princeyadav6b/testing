@@ -1,0 +1,9 @@
+# Normalize line endings and ensure GitHub Linguist highlights Python cleanly
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.md linguist-documentation
+assets/* linguist-vendored
+*.jpg binary
+*.png binary

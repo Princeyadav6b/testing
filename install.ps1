@@ -1,2 +1,1 @@
-$ErrorActionPreference = "Stop"
-python "$PSScriptRoot\install_skills.py" @args
+python "$PSScriptRoot\install_skills.py" $args

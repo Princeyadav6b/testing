@@ -1,7 +1,19 @@
 #!/usr/bin/env python3
-"""Stage 3.8: Automated DRC, ERC & S-Expression Audit Gate."""
+"""
+Stage 3.8 (v10.0.0): Net-Crossing & S-Expression Pre-Check + Optional Native kicad-cli DRC Hook.
+Note: The built-in Python verifier checks same-layer cross-net trace intersections and balanced
+KiCad S-expressions. For full pad/clearance/courtyard/edge-cut DRC prior to fabrication, use
+run_kicad_cli_drc(pcb_path) (requires KiCad 9/10 installed) or run DRC inside KiCad PCB Editor.
+"""
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+
 
 def verify_zero_shorts(segs):
+    """Checks same-layer, different-net copper segment crossings (geometric net-crossing pre-check)."""
     def intersect(s1, s2):
         x1, y1, x2, y2 = s1
         x3, y3, x4, y4 = s2
@@ -27,7 +39,34 @@ def verify_zero_shorts(segs):
                     shorts += 1
     return shorts
 
+
 def audit_kicad_output(pcb_text, segs):
+    """Built-in geometric net-crossing & S-expression balance pre-check."""
     shorts = verify_zero_shorts(segs)
     balanced = pcb_text.count("(") == pcb_text.count(")")
-    return {"shorts": shorts, "balanced_sexpr": balanced, "passed": (shorts == 0 and balanced)}
+    return {
+        "check_type": "net_crossing_and_sexpr_precheck",
+        "shorts": shorts,
+        "balanced_sexpr": balanced,
+        "passed": (shorts == 0 and balanced),
+    }
+
+
+def run_kicad_cli_drc(pcb_path):
+    """Runs native kicad-cli pcb drc when KiCad 9/10 is installed on the host."""
+    cli = shutil.which("kicad-cli")
+    if not cli:
+        return {"available": False, "note": "kicad-cli not found in PATH; open .kicad_pcb in KiCad 9/10 to run full DRC."}
+    with tempfile.TemporaryDirectory(prefix="forgebot_drc_") as td:
+        rep = os.path.join(td, "drc_report.json")
+        proc = subprocess.run(
+            [cli, "pcb", "drc", "--format", "json", "--output", rep, pcb_path],
+            capture_output=True, text=True, check=False,
+        )
+        data = json.loads(open(rep, encoding="utf-8").read()) if os.path.isfile(rep) else {}
+        return {
+            "available": True,
+            "returncode": proc.returncode,
+            "violation_count": len(data.get("violations", [])),
+            "unconnected_count": len(data.get("unconnected_items", [])),
+        }

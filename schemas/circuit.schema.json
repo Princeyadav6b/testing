@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ForgeBot-OS KiCad Circuit Spec",
+  "type": "object",
+  "required": [
+    "name",
+    "components",
+    "wires"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "components": {
+      "type": "array"
+    },
+    "wires": {
+      "type": "array"
+    }
+  }
+}

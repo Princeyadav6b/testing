@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Deterministic robotics sizing calculator for wheeled bases, arm joints, and batteries."""
+"""Deterministic robotics sizing calculator (v9.7) for wheeled bases, arm joints, drones, FEA beams, and batteries."""
 
 import argparse
 import json
 import math
 import sys
-
 
 G = 9.81
 
@@ -87,6 +86,50 @@ def calc_arm(args):
     print(json.dumps(result, indent=2))
 
 
+def calc_drone(args):
+    total_max_thrust_kg = args.num_rotors * args.max_thrust_per_motor_kg
+    twr = total_max_thrust_kg / max(0.05, args.auw_kg)
+    hover_throttle_pct = (1.0 / max(0.1, twr)) * 100.0
+    prop_area_m2 = args.num_rotors * math.pi * ((args.prop_inch * 0.0254 / 2.0) ** 2)
+    disk_loading = args.auw_kg / max(0.005, prop_area_m2)
+    hover_power_w = (((args.auw_kg * G) ** 1.5) / math.sqrt(2.0 * 1.225 * prop_area_m2)) / args.prop_eff + args.avionics_w
+    hover_min = ((args.battery_v * args.battery_ah * 0.80) / max(5.0, hover_power_w)) * 60.0
+    result = {
+        "mode": "multirotor_drone",
+        "auw_kg": args.auw_kg,
+        "total_max_thrust_kgf": round(total_max_thrust_kg, 2),
+        "thrust_to_weight_ratio": round(twr, 2),
+        "hover_throttle_pct": round(hover_throttle_pct, 1),
+        "disk_loading_kg_per_m2": round(disk_loading, 2),
+        "estimated_hover_power_W": round(hover_power_w, 1),
+        "estimated_hover_flight_min": round(hover_min, 1),
+        "status": "PASS" if twr >= 2.0 else "WARN",
+    }
+    print(json.dumps(result, indent=2))
+
+
+def calc_fea(args):
+    l_m = args.length_mm / 1000.0
+    od_m = args.od_mm / 1000.0
+    id_m = max(0.0, (args.od_mm - 2.0 * args.wall_mm) / 1000.0)
+    I_m4 = (math.pi / 64.0) * (od_m**4 - id_m**4)
+    c_m = od_m / 2.0
+    moment_nm = args.load_n * l_m
+    sigma_mpa = (moment_nm * c_m / max(1e-12, I_m4)) / 1e6
+    defl_mm = (args.load_n * (l_m**3) / max(1e-9, 3.0 * (args.E_gpa * 1e9) * I_m4)) * 1000.0
+    sf = args.yield_mpa / max(0.05, sigma_mpa)
+    result = {
+        "mode": "fea_cantilever_tube",
+        "bending_moment_Nm": round(moment_nm, 2),
+        "von_mises_stress_MPa": round(sigma_mpa, 2),
+        "yield_strength_MPa": args.yield_mpa,
+        "safety_factor": round(sf, 2),
+        "tip_deflection_mm": round(defl_mm, 3),
+        "status": "PASS" if sf >= 2.0 else "WARN",
+    }
+    print(json.dumps(result, indent=2))
+
+
 def calc_battery(args):
     e_load_wh = (args.avg_power_w * args.runtime_h) + (args.idle_power_w * args.idle_h)
     e_gross_wh = e_load_wh / args.conv_eff
@@ -116,7 +159,7 @@ def calc_battery(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Robot engineering sizing calculator.")
+    parser = argparse.ArgumentParser(description="Robot engineering sizing calculator (v9.7).")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_w = sub.add_parser("wheel", help="Size wheeled/tracked robot drive motors.")
@@ -140,6 +183,26 @@ def main():
     p_a.add_argument("--efficiency", type=float, default=0.80)
     p_a.add_argument("--safety-factor", type=float, default=1.75)
     p_a.set_defaults(func=calc_arm)
+
+    p_d = sub.add_parser("drone", help="Size multirotor TWR, hover throttle, disk loading & flight time.")
+    p_d.add_argument("--auw-kg", type=float, required=True)
+    p_d.add_argument("--num-rotors", type=int, default=6)
+    p_d.add_argument("--prop-inch", type=float, default=15.0)
+    p_d.add_argument("--max-thrust-per-motor-kg", type=float, required=True)
+    p_d.add_argument("--battery-v", type=float, default=22.2)
+    p_d.add_argument("--battery-ah", type=float, default=10.0)
+    p_d.add_argument("--prop-eff", type=float, default=0.65)
+    p_d.add_argument("--avionics-w", type=float, default=22.0)
+    p_d.set_defaults(func=calc_drone)
+
+    p_f = sub.add_parser("fea", help="Analytical FEA cantilever tube bending stress, deflection & SF.")
+    p_f.add_argument("--length-mm", type=float, required=True)
+    p_f.add_argument("--od-mm", type=float, required=True)
+    p_f.add_argument("--wall-mm", type=float, required=True)
+    p_f.add_argument("--load-n", type=float, required=True)
+    p_f.add_argument("--yield-mpa", type=float, default=276.0)
+    p_f.add_argument("--E-gpa", type=float, default=68.9)
+    p_f.set_defaults(func=calc_fea)
 
     p_b = sub.add_parser("battery", help="Size robot battery pack (Wh, Ah, C-rate, fuse).")
     p_b.add_argument("--avg-power-w", type=float, required=True)

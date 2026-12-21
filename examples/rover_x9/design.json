@@ -1,0 +1,48 @@
+{
+  "name": "ForgeRover-X9 Tactical AMR",
+  "robot_name": "ForgeRover-X9 Tactical AMR",
+  "archetype": "rover",
+  "build_mode": "custom_scratch",
+  "mass_kg": 11.5,
+  "payload_kg": 4.0,
+  "battery_v": 24.0,
+  "battery_ah": 10.0,
+  "target_speed_mps": 1.6,
+  "wheel_diameter_mm": 150.0,
+  "slope_deg": 18.0,
+  "drive_wheels": 4,
+  "actuator_torque_nm": 6.5,
+  "primary_material": "6061-T6 Aluminum",
+  "bom": [
+    {
+      "part": "STM32H7 + ESP32-S3 Custom Mainboard",
+      "qty": 1,
+      "unit_price": "INR 3,850",
+      "supplier": "JLCPCB"
+    },
+    {
+      "part": "24V BLDC Hub Drive Motor (6.5 N-m)",
+      "qty": 4,
+      "unit_price": "INR 3,600",
+      "supplier": "Robu.in"
+    },
+    {
+      "part": "RPLIDAR A2M12 360-deg LiDAR",
+      "qty": 1,
+      "unit_price": "INR 18,900",
+      "supplier": "Robu.in"
+    },
+    {
+      "part": "24V 10Ah LiFePO4 Battery Pack",
+      "qty": 1,
+      "unit_price": "INR 6,200",
+      "supplier": "Local"
+    },
+    {
+      "part": "6061-T6 CNC Armor Deck + Exo Cage",
+      "qty": 1,
+      "unit_price": "INR 4,500",
+      "supplier": "CNC Local"
+    }
+  ]
+}

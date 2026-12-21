@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ForgeBot-OS CAD Assembly Spec",
+  "type": "object",
+  "required": [
+    "name",
+    "parts"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "shape",
+          "dims",
+          "pos"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "shape": {
+            "type": "string"
+          },
+          "dims": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "pos": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "color": {
+            "type": "string"
+          },
+          "mass_kg": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ForgeBot-OS Design Spec",
+  "type": "object",
+  "required": [
+    "robot_name",
+    "archetype",
+    "mass_kg",
+    "battery_v",
+    "battery_ah"
+  ],
+  "properties": {
+    "robot_name": {
+      "type": "string"
+    },
+    "archetype": {
+      "type": "string",
+      "enum": [
+        "rover",
+        "cobot_arm",
+        "humanoid",
+        "multirotor"
+      ]
+    },
+    "build_mode": {
+      "type": "string",
+      "enum": [
+        "cots_assemble",
+        "custom_scratch",
+        "hybrid_shield"
+      ]
+    },
+    "mass_kg": {
+      "type": "number",
+      "minimum": 0.1
+    },
+    "payload_kg": {
+      "type": "number",
+      "minimum": 0
+    },
+    "battery_v": {
+      "type": "number",
+      "minimum": 3.3
+    },
+    "battery_ah": {
+      "type": "number",
+      "minimum": 0.2
+    },
+    "primary_material": {
+      "type": "string"
+    },
+    "bom": {
+      "type": "array"
+    }
+  }
+}

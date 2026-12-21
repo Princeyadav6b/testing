@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ForgeBot-OS Firmware & Digital Twin Spec",
+  "type": "object",
+  "required": [
+    "robot_name",
+    "mcu"
+  ],
+  "properties": {
+    "robot_name": {
+      "type": "string"
+    },
+    "mcu": {
+      "type": "string"
+    },
+    "pin_map": {
+      "type": "array"
+    }
+  }
+}

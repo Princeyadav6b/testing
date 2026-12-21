@@ -1,0 +1,1739 @@
+{
+  "name": "ForgeRover-X9 Tactical AMR",
+  "archetype": "rover",
+  "parts": [
+    {
+      "id": "armored_chassis_hull",
+      "shape": "beveled_hull",
+      "dims": [
+        475.0,
+        260.0,
+        98.0
+      ],
+      "pos": [
+        0,
+        0,
+        140.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.24,
+        0.26,
+        0.3
+      ],
+      "pbr": {
+        "metallic": 0.76,
+        "roughness": 0.25
+      },
+      "style": "chassis",
+      "mass_kg": 4.8
+    },
+    {
+      "id": "top_armor_deck",
+      "shape": "beveled_hull",
+      "dims": [
+        399.0,
+        239.20000000000002,
+        14
+      ],
+      "pos": [
+        0,
+        0,
+        193.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.64,
+        0.67,
+        0.71
+      ],
+      "pbr": {
+        "metallic": 0.88,
+        "roughness": 0.22
+      },
+      "style": "chassis",
+      "mass_kg": 1.4
+    },
+    {
+      "id": "front_bash_bumper",
+      "shape": "beveled_hull",
+      "dims": [
+        32,
+        249.6,
+        36
+      ],
+      "pos": [
+        245.5,
+        0,
+        130.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.1,
+        0.11,
+        0.13
+      ],
+      "pbr": {
+        "metallic": 0.58,
+        "roughness": 0.18
+      },
+      "style": "chassis",
+      "mass_kg": 0.8
+    },
+    {
+      "id": "rear_diffuser_bumper",
+      "shape": "beveled_hull",
+      "dims": [
+        28,
+        239.20000000000002,
+        36
+      ],
+      "pos": [
+        -243.5,
+        0,
+        130.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.1,
+        0.11,
+        0.13
+      ],
+      "pbr": {
+        "metallic": 0.58,
+        "roughness": 0.18
+      },
+      "style": "chassis",
+      "mass_kg": 0.7
+    },
+    {
+      "id": "front_led_lightbar",
+      "shape": "box",
+      "dims": [
+        8,
+        124,
+        10
+      ],
+      "pos": [
+        261.5,
+        0,
+        132.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.94,
+        0.96,
+        0.98
+      ],
+      "pbr": {
+        "metallic": 0.15,
+        "roughness": 0.1
+      },
+      "style": "sensor",
+      "mass_kg": 0.08
+    },
+    {
+      "id": "front_stereo_pod",
+      "shape": "beveled_hull",
+      "dims": [
+        38,
+        138,
+        32
+      ],
+      "pos": [
+        199.5,
+        0,
+        213.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.1,
+        0.11,
+        0.13
+      ],
+      "pbr": {
+        "metallic": 0.58,
+        "roughness": 0.18
+      },
+      "style": "sensor",
+      "mass_kg": 0.25
+    },
+    {
+      "id": "front_stereo_visor",
+      "shape": "box",
+      "dims": [
+        8,
+        114,
+        16
+      ],
+      "pos": [
+        217.5,
+        0,
+        213.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.08,
+        0.58,
+        0.88
+      ],
+      "pbr": {
+        "metallic": 0.15,
+        "roughness": 0.1
+      },
+      "style": "sensor",
+      "mass_kg": 0.04
+    },
+    {
+      "id": "lidar_mast_base",
+      "shape": "cylinder",
+      "dims": [
+        88,
+        14
+      ],
+      "pos": [
+        62,
+        0,
+        203.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.1,
+        0.11,
+        0.13
+      ],
+      "pbr": {
+        "metallic": 0.58,
+        "roughness": 0.18
+      },
+      "style": "chassis",
+      "mass_kg": 0.25
+    },
+    {
+      "id": "lidar_mast_column",
+      "shape": "tapered_tube",
+      "p1": [
+        62,
+        0,
+        207.0
+      ],
+      "p2": [
+        62,
+        0,
+        315.0
+      ],
+      "r1": 30,
+      "r2": 24,
+      "color": [
+        0.24,
+        0.26,
+        0.3
+      ],
+      "pbr": {
+        "metallic": 0.76,
+        "roughness": 0.25
+      },
+      "style": "chassis",
+      "mass_kg": 0.45
+    },
+    {
+      "id": "lidar_orange_ring",
+      "shape": "accent_ring",
+      "p1": [
+        62,
+        0,
+        314.0
+      ],
+      "p2": [
+        62,
+        0,
+        318.0
+      ],
+      "r1": 40,
+      "r2": 40,
+      "color": [
+        0.95,
+        0.36,
+        0.09
+      ],
+      "pbr": {
+        "metallic": 0.86,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.04
+    },
+    {
+      "id": "lidar_turret_body",
+      "shape": "cylinder",
+      "dims": [
+        82,
+        46
+      ],
+      "pos": [
+        62,
+        0,
+        339.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.1,
+        0.11,
+        0.13
+      ],
+      "pbr": {
+        "metallic": 0.58,
+        "roughness": 0.18
+      },
+      "style": "sensor",
+      "mass_kg": 0.55,
+      "movable": true
+    },
+    {
+      "id": "lidar_optical_band",
+      "shape": "accent_ring",
+      "p1": [
+        62,
+        0,
+        329.0
+      ],
+      "p2": [
+        62,
+        0,
+        347.0
+      ],
+      "r1": 42.2,
+      "r2": 42.2,
+      "color": [
+        0.08,
+        0.58,
+        0.88
+      ],
+      "pbr": {
+        "metallic": 0.15,
+        "roughness": 0.1
+      },
+      "style": "sensor",
+      "mass_kg": 0.06,
+      "movable": true
+    },
+    {
+      "id": "lidar_top_cap",
+      "shape": "cylinder",
+      "dims": [
+        78,
+        8
+      ],
+      "pos": [
+        62,
+        0,
+        363.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.64,
+        0.67,
+        0.71
+      ],
+      "pbr": {
+        "metallic": 0.88,
+        "roughness": 0.22
+      },
+      "style": "chassis",
+      "mass_kg": 0.12,
+      "movable": true
+    },
+    {
+      "id": "compute_enclosure",
+      "shape": "beveled_hull",
+      "dims": [
+        154,
+        178,
+        60
+      ],
+      "pos": [
+        -95,
+        0,
+        227.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.1,
+        0.11,
+        0.13
+      ],
+      "pbr": {
+        "metallic": 0.58,
+        "roughness": 0.18
+      },
+      "style": "pcb",
+      "mass_kg": 1.3
+    },
+    {
+      "id": "compute_cnc_heatsink",
+      "shape": "finned_heatsink",
+      "dims": [
+        110,
+        128,
+        16
+      ],
+      "pos": [
+        -95,
+        0,
+        261.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "fins": 9,
+      "color": [
+        0.64,
+        0.67,
+        0.71
+      ],
+      "pbr": {
+        "metallic": 0.88,
+        "roughness": 0.22
+      },
+      "style": "chassis",
+      "mass_kg": 0.45
+    },
+    {
+      "id": "rover_estop_bezel",
+      "shape": "cylinder",
+      "dims": [
+        26,
+        6
+      ],
+      "pos": [
+        -150,
+        46,
+        259.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.96,
+        0.8,
+        0.1
+      ],
+      "pbr": {
+        "metallic": 0.1,
+        "roughness": 0.2
+      },
+      "style": "motor",
+      "mass_kg": 0.03
+    },
+    {
+      "id": "rover_estop_btn",
+      "shape": "cylinder",
+      "dims": [
+        20,
+        12
+      ],
+      "pos": [
+        -150,
+        46,
+        266.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.9,
+        0.14,
+        0.14
+      ],
+      "pbr": {
+        "metallic": 0.1,
+        "roughness": 0.2
+      },
+      "style": "battery",
+      "mass_kg": 0.04
+    },
+    {
+      "id": "rover_status_led",
+      "shape": "cylinder",
+      "dims": [
+        9,
+        5
+      ],
+      "pos": [
+        -150,
+        14,
+        259.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.14,
+        0.88,
+        0.36
+      ],
+      "pbr": {
+        "metallic": 0.1,
+        "roughness": 0.2
+      },
+      "style": "pcb",
+      "mass_kg": 0.01
+    },
+    {
+      "id": "lidar_gland_1",
+      "shape": "tapered_tube",
+      "p1": [
+        40,
+        12,
+        225.0
+      ],
+      "p2": [
+        28,
+        14,
+        225.0
+      ],
+      "r1": 7.0,
+      "r2": 5.5,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.02
+    },
+    {
+      "id": "compute_gland_1",
+      "shape": "tapered_tube",
+      "p1": [
+        -20,
+        18,
+        227.0
+      ],
+      "p2": [
+        -8,
+        18,
+        227.0
+      ],
+      "r1": 7.0,
+      "r2": 5.5,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.02
+    },
+    {
+      "id": "lidar_power_cable",
+      "shape": "spline_cable",
+      "radius_mm": 3.8,
+      "color": [
+        0.09,
+        0.1,
+        0.11
+      ],
+      "pbr": {
+        "metallic": 0.06,
+        "roughness": 0.66
+      },
+      "style": "chassis",
+      "mass_kg": 0.06,
+      "points": [
+        [
+          -10,
+          18,
+          227.0
+        ],
+        [
+          2,
+          26,
+          217.0
+        ],
+        [
+          16,
+          22,
+          215.0
+        ],
+        [
+          30,
+          14,
+          225.0
+        ]
+      ]
+    },
+    {
+      "id": "lidar_data_cable",
+      "shape": "spline_cable",
+      "radius_mm": 3.0,
+      "color": [
+        0.24,
+        0.26,
+        0.3
+      ],
+      "pbr": {
+        "metallic": 0.06,
+        "roughness": 0.66
+      },
+      "style": "chassis",
+      "mass_kg": 0.04,
+      "points": [
+        [
+          -10,
+          -18,
+          227.0
+        ],
+        [
+          4,
+          -26,
+          217.0
+        ],
+        [
+          18,
+          -20,
+          215.0
+        ],
+        [
+          36,
+          -12,
+          225.0
+        ]
+      ]
+    },
+    {
+      "id": "exo_post_rear_left",
+      "shape": "strut_link",
+      "p1": [
+        -178,
+        111.8,
+        195.0
+      ],
+      "p2": [
+        -152,
+        100.62,
+        289.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.1
+    },
+    {
+      "id": "exo_post_front_left",
+      "shape": "strut_link",
+      "p1": [
+        146,
+        111.8,
+        195.0
+      ],
+      "p2": [
+        116,
+        100.62,
+        289.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.1
+    },
+    {
+      "id": "exo_rail_top_left",
+      "shape": "strut_link",
+      "p1": [
+        -152,
+        100.62,
+        289.0
+      ],
+      "p2": [
+        116,
+        100.62,
+        289.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.16
+    },
+    {
+      "id": "exo_post_rear_right",
+      "shape": "strut_link",
+      "p1": [
+        -178,
+        -111.8,
+        195.0
+      ],
+      "p2": [
+        -152,
+        -100.62,
+        289.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.1
+    },
+    {
+      "id": "exo_post_front_right",
+      "shape": "strut_link",
+      "p1": [
+        146,
+        -111.8,
+        195.0
+      ],
+      "p2": [
+        116,
+        -100.62,
+        289.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.1
+    },
+    {
+      "id": "exo_rail_top_right",
+      "shape": "strut_link",
+      "p1": [
+        -152,
+        -100.62,
+        289.0
+      ],
+      "p2": [
+        116,
+        -100.62,
+        289.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.16
+    },
+    {
+      "id": "exo_crossbar_rear",
+      "shape": "strut_link",
+      "p1": [
+        -152,
+        100.62,
+        289.0
+      ],
+      "p2": [
+        -152,
+        -100.62,
+        289.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.95,
+        0.36,
+        0.09
+      ],
+      "pbr": {
+        "metallic": 0.86,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.09
+    },
+    {
+      "id": "wishbone_low_fl",
+      "shape": "strut_link",
+      "p1": [
+        180.0,
+        114.4,
+        112.0
+      ],
+      "p2": [
+        180.0,
+        161.0,
+        72.0
+      ],
+      "radius_mm": 8.5,
+      "color": [
+        0.24,
+        0.26,
+        0.3
+      ],
+      "pbr": {
+        "metallic": 0.76,
+        "roughness": 0.25
+      },
+      "style": "chassis",
+      "mass_kg": 0.18
+    },
+    {
+      "id": "wishbone_up_fl",
+      "shape": "strut_link",
+      "p1": [
+        180.0,
+        114.4,
+        158.0
+      ],
+      "p2": [
+        180.0,
+        161.0,
+        96.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.24,
+        0.26,
+        0.3
+      ],
+      "pbr": {
+        "metallic": 0.76,
+        "roughness": 0.25
+      },
+      "style": "chassis",
+      "mass_kg": 0.14
+    },
+    {
+      "id": "shock_damper_fl",
+      "shape": "strut_link",
+      "p1": [
+        180.0,
+        118.4,
+        187.0
+      ],
+      "p2": [
+        180.0,
+        155.0,
+        90.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.12
+    },
+    {
+      "id": "shock_coil_fl",
+      "shape": "coil_spring",
+      "p1": [
+        180.0,
+        130.4,
+        175.0
+      ],
+      "p2": [
+        180.0,
+        145.0,
+        108.0
+      ],
+      "r1": 13.0,
+      "coils": 6,
+      "color": [
+        0.95,
+        0.36,
+        0.09
+      ],
+      "pbr": {
+        "metallic": 0.86,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.1
+    },
+    {
+      "id": "hub_motor_fl",
+      "shape": "tapered_tube",
+      "p1": [
+        180.0,
+        161.0,
+        82.0
+      ],
+      "p2": [
+        180.0,
+        205.0,
+        82.0
+      ],
+      "r1": 30,
+      "r2": 28,
+      "color": [
+        0.1,
+        0.11,
+        0.13
+      ],
+      "pbr": {
+        "metallic": 0.58,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.65
+    },
+    {
+      "id": "wheel_tire_fl",
+      "shape": "treaded_wheel",
+      "dims": [
+        164.0,
+        60.0
+      ],
+      "lugs": 16,
+      "pos": [
+        180.0,
+        205.0,
+        82.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.09,
+        0.1,
+        0.11
+      ],
+      "pbr": {
+        "metallic": 0.06,
+        "roughness": 0.66
+      },
+      "style": "wheel",
+      "mass_kg": 0.85,
+      "movable": true
+    },
+    {
+      "id": "wheel_rim_fl",
+      "shape": "cylinder",
+      "dims": [
+        91.84,
+        64.0
+      ],
+      "pos": [
+        180.0,
+        205.0,
+        82.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.25,
+      "movable": true
+    },
+    {
+      "id": "wheel_hub_cap_fl",
+      "shape": "hex_plate",
+      "dims": [
+        36,
+        70.0
+      ],
+      "pos": [
+        180.0,
+        205.0,
+        82.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.95,
+        0.36,
+        0.09
+      ],
+      "pbr": {
+        "metallic": 0.86,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.05,
+      "movable": true
+    },
+    {
+      "id": "wishbone_low_fr",
+      "shape": "strut_link",
+      "p1": [
+        180.0,
+        -114.4,
+        112.0
+      ],
+      "p2": [
+        180.0,
+        -161.0,
+        72.0
+      ],
+      "radius_mm": 8.5,
+      "color": [
+        0.24,
+        0.26,
+        0.3
+      ],
+      "pbr": {
+        "metallic": 0.76,
+        "roughness": 0.25
+      },
+      "style": "chassis",
+      "mass_kg": 0.18
+    },
+    {
+      "id": "wishbone_up_fr",
+      "shape": "strut_link",
+      "p1": [
+        180.0,
+        -114.4,
+        158.0
+      ],
+      "p2": [
+        180.0,
+        -161.0,
+        96.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.24,
+        0.26,
+        0.3
+      ],
+      "pbr": {
+        "metallic": 0.76,
+        "roughness": 0.25
+      },
+      "style": "chassis",
+      "mass_kg": 0.14
+    },
+    {
+      "id": "shock_damper_fr",
+      "shape": "strut_link",
+      "p1": [
+        180.0,
+        -118.4,
+        187.0
+      ],
+      "p2": [
+        180.0,
+        -155.0,
+        90.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.12
+    },
+    {
+      "id": "shock_coil_fr",
+      "shape": "coil_spring",
+      "p1": [
+        180.0,
+        -130.4,
+        175.0
+      ],
+      "p2": [
+        180.0,
+        -145.0,
+        108.0
+      ],
+      "r1": 13.0,
+      "coils": 6,
+      "color": [
+        0.95,
+        0.36,
+        0.09
+      ],
+      "pbr": {
+        "metallic": 0.86,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.1
+    },
+    {
+      "id": "hub_motor_fr",
+      "shape": "tapered_tube",
+      "p1": [
+        180.0,
+        -161.0,
+        82.0
+      ],
+      "p2": [
+        180.0,
+        -205.0,
+        82.0
+      ],
+      "r1": 30,
+      "r2": 28,
+      "color": [
+        0.1,
+        0.11,
+        0.13
+      ],
+      "pbr": {
+        "metallic": 0.58,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.65
+    },
+    {
+      "id": "wheel_tire_fr",
+      "shape": "treaded_wheel",
+      "dims": [
+        164.0,
+        60.0
+      ],
+      "lugs": 16,
+      "pos": [
+        180.0,
+        -205.0,
+        82.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.09,
+        0.1,
+        0.11
+      ],
+      "pbr": {
+        "metallic": 0.06,
+        "roughness": 0.66
+      },
+      "style": "wheel",
+      "mass_kg": 0.85,
+      "movable": true
+    },
+    {
+      "id": "wheel_rim_fr",
+      "shape": "cylinder",
+      "dims": [
+        91.84,
+        64.0
+      ],
+      "pos": [
+        180.0,
+        -205.0,
+        82.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.25,
+      "movable": true
+    },
+    {
+      "id": "wheel_hub_cap_fr",
+      "shape": "hex_plate",
+      "dims": [
+        36,
+        70.0
+      ],
+      "pos": [
+        180.0,
+        -205.0,
+        82.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.95,
+        0.36,
+        0.09
+      ],
+      "pbr": {
+        "metallic": 0.86,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.05,
+      "movable": true
+    },
+    {
+      "id": "wishbone_low_rl",
+      "shape": "strut_link",
+      "p1": [
+        -180.0,
+        114.4,
+        112.0
+      ],
+      "p2": [
+        -180.0,
+        161.0,
+        72.0
+      ],
+      "radius_mm": 8.5,
+      "color": [
+        0.24,
+        0.26,
+        0.3
+      ],
+      "pbr": {
+        "metallic": 0.76,
+        "roughness": 0.25
+      },
+      "style": "chassis",
+      "mass_kg": 0.18
+    },
+    {
+      "id": "wishbone_up_rl",
+      "shape": "strut_link",
+      "p1": [
+        -180.0,
+        114.4,
+        158.0
+      ],
+      "p2": [
+        -180.0,
+        161.0,
+        96.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.24,
+        0.26,
+        0.3
+      ],
+      "pbr": {
+        "metallic": 0.76,
+        "roughness": 0.25
+      },
+      "style": "chassis",
+      "mass_kg": 0.14
+    },
+    {
+      "id": "shock_damper_rl",
+      "shape": "strut_link",
+      "p1": [
+        -180.0,
+        118.4,
+        187.0
+      ],
+      "p2": [
+        -180.0,
+        155.0,
+        90.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.12
+    },
+    {
+      "id": "shock_coil_rl",
+      "shape": "coil_spring",
+      "p1": [
+        -180.0,
+        130.4,
+        175.0
+      ],
+      "p2": [
+        -180.0,
+        145.0,
+        108.0
+      ],
+      "r1": 13.0,
+      "coils": 6,
+      "color": [
+        0.95,
+        0.36,
+        0.09
+      ],
+      "pbr": {
+        "metallic": 0.86,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.1
+    },
+    {
+      "id": "hub_motor_rl",
+      "shape": "tapered_tube",
+      "p1": [
+        -180.0,
+        161.0,
+        82.0
+      ],
+      "p2": [
+        -180.0,
+        205.0,
+        82.0
+      ],
+      "r1": 30,
+      "r2": 28,
+      "color": [
+        0.1,
+        0.11,
+        0.13
+      ],
+      "pbr": {
+        "metallic": 0.58,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.65
+    },
+    {
+      "id": "wheel_tire_rl",
+      "shape": "treaded_wheel",
+      "dims": [
+        164.0,
+        60.0
+      ],
+      "lugs": 16,
+      "pos": [
+        -180.0,
+        205.0,
+        82.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.09,
+        0.1,
+        0.11
+      ],
+      "pbr": {
+        "metallic": 0.06,
+        "roughness": 0.66
+      },
+      "style": "wheel",
+      "mass_kg": 0.85,
+      "movable": true
+    },
+    {
+      "id": "wheel_rim_rl",
+      "shape": "cylinder",
+      "dims": [
+        91.84,
+        64.0
+      ],
+      "pos": [
+        -180.0,
+        205.0,
+        82.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.25,
+      "movable": true
+    },
+    {
+      "id": "wheel_hub_cap_rl",
+      "shape": "hex_plate",
+      "dims": [
+        36,
+        70.0
+      ],
+      "pos": [
+        -180.0,
+        205.0,
+        82.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.95,
+        0.36,
+        0.09
+      ],
+      "pbr": {
+        "metallic": 0.86,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.05,
+      "movable": true
+    },
+    {
+      "id": "wishbone_low_rr",
+      "shape": "strut_link",
+      "p1": [
+        -180.0,
+        -114.4,
+        112.0
+      ],
+      "p2": [
+        -180.0,
+        -161.0,
+        72.0
+      ],
+      "radius_mm": 8.5,
+      "color": [
+        0.24,
+        0.26,
+        0.3
+      ],
+      "pbr": {
+        "metallic": 0.76,
+        "roughness": 0.25
+      },
+      "style": "chassis",
+      "mass_kg": 0.18
+    },
+    {
+      "id": "wishbone_up_rr",
+      "shape": "strut_link",
+      "p1": [
+        -180.0,
+        -114.4,
+        158.0
+      ],
+      "p2": [
+        -180.0,
+        -161.0,
+        96.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.24,
+        0.26,
+        0.3
+      ],
+      "pbr": {
+        "metallic": 0.76,
+        "roughness": 0.25
+      },
+      "style": "chassis",
+      "mass_kg": 0.14
+    },
+    {
+      "id": "shock_damper_rr",
+      "shape": "strut_link",
+      "p1": [
+        -180.0,
+        -118.4,
+        187.0
+      ],
+      "p2": [
+        -180.0,
+        -155.0,
+        90.0
+      ],
+      "radius_mm": 6.5,
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.12
+    },
+    {
+      "id": "shock_coil_rr",
+      "shape": "coil_spring",
+      "p1": [
+        -180.0,
+        -130.4,
+        175.0
+      ],
+      "p2": [
+        -180.0,
+        -145.0,
+        108.0
+      ],
+      "r1": 13.0,
+      "coils": 6,
+      "color": [
+        0.95,
+        0.36,
+        0.09
+      ],
+      "pbr": {
+        "metallic": 0.86,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.1
+    },
+    {
+      "id": "hub_motor_rr",
+      "shape": "tapered_tube",
+      "p1": [
+        -180.0,
+        -161.0,
+        82.0
+      ],
+      "p2": [
+        -180.0,
+        -205.0,
+        82.0
+      ],
+      "r1": 30,
+      "r2": 28,
+      "color": [
+        0.1,
+        0.11,
+        0.13
+      ],
+      "pbr": {
+        "metallic": 0.58,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.65
+    },
+    {
+      "id": "wheel_tire_rr",
+      "shape": "treaded_wheel",
+      "dims": [
+        164.0,
+        60.0
+      ],
+      "lugs": 16,
+      "pos": [
+        -180.0,
+        -205.0,
+        82.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.09,
+        0.1,
+        0.11
+      ],
+      "pbr": {
+        "metallic": 0.06,
+        "roughness": 0.66
+      },
+      "style": "wheel",
+      "mass_kg": 0.85,
+      "movable": true
+    },
+    {
+      "id": "wheel_rim_rr",
+      "shape": "cylinder",
+      "dims": [
+        91.84,
+        64.0
+      ],
+      "pos": [
+        -180.0,
+        -205.0,
+        82.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.82,
+        0.85,
+        0.89
+      ],
+      "pbr": {
+        "metallic": 0.95,
+        "roughness": 0.12
+      },
+      "style": "chassis",
+      "mass_kg": 0.25,
+      "movable": true
+    },
+    {
+      "id": "wheel_hub_cap_rr",
+      "shape": "hex_plate",
+      "dims": [
+        36,
+        70.0
+      ],
+      "pos": [
+        -180.0,
+        -205.0,
+        82.0
+      ],
+      "rot": [
+        90,
+        0,
+        0
+      ],
+      "color": [
+        0.95,
+        0.36,
+        0.09
+      ],
+      "pbr": {
+        "metallic": 0.86,
+        "roughness": 0.18
+      },
+      "style": "motor",
+      "mass_kg": 0.05,
+      "movable": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "robot_name": "ForgeRover-X9 Tactical AMR",
+  "mcu": "ESP32-S3",
+  "pin_map": [
+    {
+      "signal": "ESTOP",
+      "gpio": 4,
+      "net": "ESTOP_N",
+      "target": "E-Stop Switch"
+    },
+    {
+      "signal": "I2C_SDA",
+      "gpio": 8,
+      "net": "I2C_SDA",
+      "target": "INA226 / BMI088"
+    },
+    {
+      "signal": "I2C_SCL",
+      "gpio": 9,
+      "net": "I2C_SCL",
+      "target": "INA226 / BMI088"
+    },
+    {
+      "signal": "MOTOR_EN",
+      "gpio": 12,
+      "net": "DRV_EN",
+      "target": "DRV8874"
+    },
+    {
+      "signal": "PWM_LEFT",
+      "gpio": 13,
+      "net": "PWM_L",
+      "target": "DRV8874_L"
+    },
+    {
+      "signal": "PWM_RIGHT",
+      "gpio": 14,
+      "net": "PWM_R",
+      "target": "DRV8874_R"
+    }
+  ]
+}

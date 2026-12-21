@@ -1,6 +1,5 @@
 # ROBOT_SPEC JSON Schema and Coordinate System
 
-Use this schema inside `assets/viewer-template.html` so the Three.js 3D CAD viewer, live parametric editor, 2D SVG blueprint engine, and `.DXF` / `.OBJ` / `.STL` CAD exporters all share one source of truth.
 
 ## 1. Coordinate Convention (Right-Handed Robot Frame, 1:1 mm)
 
@@ -9,10 +8,7 @@ Use this schema inside `assets/viewer-template.html` so the Three.js 3D CAD view
 - **`+Y`**: Left side of robot.
 - **`+Z`**: Upward from ground (`Z = 0.0` is floor contact).
 
-### Mapping Robot Frame <-> Three.js Scene Frame
 
-- **Robot -> Three.js**: `(rx, ry, rz) -> (rx, rz, -ry)`
-- **Three.js -> Robot (used for `.STL` / `.OBJ` CAD export)**: `(tx, ty, tz) -> (tx, -tz, ty)`
 
 This ensures exported `.STL` and `.OBJ` files open upright (`+Z` up, 1 unit = 1 mm) in AutoCAD, Creo Parametric, SolidWorks, Blender, and 3D slicers.
 

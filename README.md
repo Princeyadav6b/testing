@@ -1,60 +1,104 @@
-<p align="center">
-  <img src="assets/forgebot_banner.jpg" alt="ForgeBot-OS v9.0 Banner" width="100%" />
-</p>
+# ForgeBot-OS v10.0.0
 
-<p align="center">
-  <img src="assets/forgebot_logo.jpg" alt="ForgeBot-OS Logo" width="120" />
-</p>
+**Open-Source Modular Robotics Engineering Pipeline, Agent Skills Suite & MCP Server**
 
-<h1 align="center">ForgeBot-OS v9.0</h1>
-
-<p align="center">
-  <b>Interactive Step-by-Step Autonomous Robotics & Hardware Engineering Skill Suite</b><br/>
-  <i>Step 0 Build-Mode Gate -> Pre/Post Physics Verification -> Sculpted CAD + Moving-Parts Animation GIF -> Visual Approval After Every Step -> ONE Final ZIP</i>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Version-v9.0.0-0284C7?style=for-the-badge" alt="Version v9.0.0" />
-  <img src="https://img.shields.io/badge/Workflow-Interactive%20Step--by--Step-10B981?style=for-the-badge" alt="Step-by-Step" />
-  <img src="https://img.shields.io/badge/Modules-53%20Python%20Engines-F59E0B?style=for-the-badge" alt="53 Modules" />
-  <img src="https://img.shields.io/badge/Physics-Pre%20%26%20Post%20CoM%20%2B%20Torque-EF4444?style=for-the-badge" alt="Physics" />
-  <img src="https://img.shields.io/badge/Kinematics-Moving--Parts%20GIF-8B5CF6?style=for-the-badge" alt="Moving Parts GIF" />
-  <img src="https://img.shields.io/badge/License-MIT-334155?style=for-the-badge" alt="MIT License" />
-</p>
+ForgeBot-OS turns structured robot specifications into verified, CAD-ready, KiCad-ready, and ROS 2-ready engineering packages in one deterministic Python pipeline—usable from the CLI, as an Agent Skills suite (Antigravity / Gemini / Claude), or as an official **Model Context Protocol (MCP)** server.
 
 ---
 
-## NEW in ForgeBot-OS v9.0
+## Quickstart (Runs in < 60 Seconds)
 
-1. **Interactive Step-by-Step Approval Workflow (`Step 0` -> `Step 5`)**: No more blind black-box ZIP dumps! After every Step, ForgeBot-OS renders a high-resolution **Preview Image or Animated GIF** and asks *"Design pasand aaya ya kuch change karna hai?"* before moving to the next Step — delivering ONE final verified ZIP once every Step is approved.
-2. **Pre-Design & Post-Design Physics Verification (`Step 1.0`)**: Checks actuator torque safety factor, battery C-rate, runtime, 3D Center of Mass (CoM), and static support-polygon tipping margin BEFORE and AFTER CAD design, shown on `01_Step1_Physics_and_Concept_Preview.png`.
-3. **Sculpted Non-Boxy CAD + Moving-Parts Kinematics Animation GIF (`Step 2.0` & `2.2`)**: Upgraded CadQuery solids with industrial fillets & chamfers (zero Minecraft blocky boxes) PLUS an automatic 18-frame **`02_Step2_Moving_Parts_Animation.gif`** and 4-panel **`02_Step2_CAD_MultiView_Preview.png`** so you can watch every moving arm, leg, wheel, or turret sweep before printing!
-4. **Step 3 Visual PCB Preview (`Step 3.0`)**: Instant high-contrast **`03_Step3_PCB_Layout_Preview.png`** with 0-short DRC verification alongside KiCad 9/10 3D STEP PCBs (or `03_COTS_Module_Wiring_Guide.md` in Online Buy & Assemble mode).
+```bash
+git clone https://github.com/Princeyadav6b/testing.git forgebot-os
+cd forgebot-os
+pip install -r requirements.txt
+
+# Run the complete end-to-end example robot (Stage 0 -> Stage 5 -> Verified ZIP)
+python skills/forgebot-orchestrator/scripts/run_forgebot.py \
+  --example rover_x9 \
+  --mode custom_scratch \
+  --out-zip out/rover_x9_package.zip
+```
+
+Want step-by-step confirmation gates in your terminal after each stage? Add `--interactive`:
+
+```bash
+python skills/forgebot-orchestrator/scripts/run_forgebot.py \
+  --example rover_x9 --interactive --out-zip out/rover_x9_package.zip
+```
+
+Install as a Python CLI (`forgebot`) and install all **7** agent skills + dependencies:
+
+```bash
+pip install -e ".[mcp,dev]"
+python install_skills.py --install-deps
+```
 
 ---
 
-## Complete Step-by-Step Architecture (7 Skills | 53 Modules)
+## MCP Server Integration (Antigravity / Claude Desktop / Cursor)
 
-| Step | Skill | Sub-Modules | Visual Approval Preview & Key Outputs |
-| :---: | :--- | :---: | :--- |
-| **Master** | **`forgebot-orchestrator`** | Pipeline | Coordinates Step 0 to Step 5 with user approval gates -> ONE final `<robot>_forgebot_v9_package.zip` |
-| **Step 0** | **`forgebot-build-mode-advisor`** | `0.1` -> `0.5` | Asks user: Online Buy & Assemble (`cots_assemble`), Full Custom Scratch PCB (`custom_scratch`), or Hybrid Shield (`hybrid_shield`) |
-| **Step 1** | **`forgebot-spec-architect`** | `1.0` -> `1.9` | **`01_Step1_Physics_and_Concept_Preview.png`** (Pre/Post Physics + CoM Stability + Torque Margin) + `01_Design_Spec_and_BOM.pdf` |
-| **Step 2** | **`forgebot-cad-studio`** | `2.0` -> `2.9` | **`02_Step2_CAD_MultiView_Preview.png`** + **`02_Step2_Moving_Parts_Animation.gif`** + Creo FEA AP214 B-Rep `.step` + A3 Blueprint + `.stl`/`.dxf`/`.wrl`/`.obj` |
-| **Step 3** | **`forgebot-eda-architect`** | `3.0` -> `3.9` | **`03_Step3_PCB_Layout_Preview.png`** + KiCad 9/10 0-short 3D `.kicad_pcb`/`.kicad_sch` + JLCPCB CPL + `03_COTS_Module_Wiring_Guide.md` |
-| **Step 4** | **`forgebot-firmware-twin`** | `4.1` -> `4.9` | Pin-synced `04_Firmware_Main.cpp` (100 Hz PID, E-Stop ISR, 300 ms watchdog), `04_platformio.ini`, ROS 2 `04_Digital_Twin.urdf` & `04_ROS2_Bringup.py` |
-| **Step 5** | **`forgebot-manufacturing-qa`** | `5.1` -> `5.9` | Mode-aware `05_Manufacturing_and_Bringup_Playbook.pdf` (3D-print/CNC slicer, PCBA/COTS prep, SOP, bench PSU smoke-test, FMEA) + `05_Smoke_Test_Checklist.md` |
+ForgeBot-OS ships with a built-in MCP server (`mcp_server.py`) using the official `mcp` Python SDK (`FastMCP`).
+
+- **Tools**: `resolve_build_mode`, `verify_robot_physics`, `generate_robot_cad`, `generate_kicad_pcb`, `run_full_pipeline`
+- **Resources**: `forgebot://schemas/design`, `forgebot://schemas/cad`, `forgebot://schemas/circuit`, `forgebot://schemas/firmware`
+- **Prompt**: `design_robot_step_by_step`
+
+Add to your MCP client config (`claude_desktop_config.json` / Cursor MCP / Antigravity):
+
+```json
+{
+  "mcpServers": {
+    "forgebot-os": {
+      "command": "python",
+      "args": ["/path/to/forgebot-os/mcp_server.py", "--transport", "stdio"]
+    }
+  }
+}
+```
+
+Or run over Streamable HTTP:
+
+```bash
+python mcp_server.py --transport streamable-http --port 8765
+```
 
 ---
 
-## Quick Install
+## Architecture & What Each Stage Produces
 
-- **Windows (PowerShell)**: `./install.ps1`
-- **Linux / macOS**: `./install.sh`
-- **Cross-Platform Python**: `python3 install_skills.py`
+| Stage | Skill / Module | Verified Outputs |
+|---|---|---|
+| **Step 0** | `forgebot-build-mode-advisor` | Resolves `cots_assemble`, `custom_scratch`, or `hybrid_shield` policy & COTS wiring guide |
+| **Step 1** | `forgebot-spec-architect` | Archetype physics gate (`rover`, `cobot_arm`, `humanoid`, `multirotor`), analytical Euler-Bernoulli beam stress estimate (7 materials), 2D convex-hull CoM stability, 5-panel Preview PNG & Spec/BOM PDF |
+| **Step 2** | `forgebot-cad-studio` | Zero-gap B-Rep AP214 STEP (**Creo Z-Up** + **SOLIDWORKS Y-Up**), metallic PBR `.glb`, Blender Cycles render script, A3 2D Blueprint PDF, `.obj`, `.wrl`, `.dxf`, `.stl`, Studio PNG & FK GIF |
+| **Step 3** | `forgebot-eda-architect` | 30+ verified KiCad 9/10 3D STEP footprints, smart component selector, collision-free net-wired SMD synthesis, 4-edge perimeter placer, 45-deg router, true 1-to-1 Preview PNG, `.kicad_pcb`, `.kicad_sch`, JLCPCB CPL CSV & Harness CSV |
+| **Step 4** | `forgebot-firmware-twin` | Pin-synced C++ starter firmware (real `cut_all_actuators_safe()`, serial `CMD`/`PING` watchdog re-arm, E-Stop ISR), `platformio.ini`, SI-meter ROS 2 / Gazebo URDF & bring-up bridge |
+| **Step 5** | `forgebot-manufacturing-qa` | Slicer plan, fastener kit, bench PSU smoke-test protocol, FMEA matrix & printable QA checklist |
+
+---
+
+## Engineering Honesty & Verification Scope
+
+We deliberately avoid overclaiming what automated scripts can guarantee before physical fabrication:
+
+- **Physics & Stress**: Step 1 computes closed-form analytical kinematics, tire-traction-capped gradeability, multirotor TWR/hover power, 2D convex-hull CoM tipping angles, and Euler-Bernoulli beam bending estimates. Always validate safety-critical structures in **SOLIDWORKS Simulation** or **PTC Creo Simulate** before machining.
+- **PCB DRC**: The built-in Python verifier (`eda_38_drc_erc_verifier.py`) performs a geometric same-layer net-crossing and S-expression balance pre-check, and provides `run_kicad_cli_drc(pcb_path)` to invoke native `kicad-cli pcb drc`. Always run KiCad's native DRC and inspect clearances before ordering PCBs.
+- **BOM Pricing**: BOM tables format and sum the component costs provided in your `design.json` (no hidden web scraping).
+- **Firmware**: Generated `04_Firmware_Main.cpp` is a bench-testable starter skeleton with actuator safe-cutoff and serial watchdog re-arm; test on a current-limited bench PSU with wheels elevated before full power.
+
+---
+
+## Running Tests
+
+```bash
+pytest -v
+```
+
+Includes unit tests for the 7-skill installer, convex-hull physics & FEA, Creo + SolidWorks STEP & PBR GLB generation, 0-net-crossing KiCad PCB routing, firmware safe-cutoff/RX verification, and a full end-to-end `rover_x9` ZIP pipeline test.
 
 ---
 
 ## License
 
-Released under the [MIT License](LICENSE). Built with passion for open-source robotics and hardware engineering.
+MIT License — see [LICENSE](LICENSE).

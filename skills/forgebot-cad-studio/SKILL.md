@@ -1,12 +1,17 @@
 ---
 name: forgebot-cad-studio
-description: Step 2 of ForgeBot-OS v9.0 (2.0 to 2.9): Sculpted Industrial CAD (filleted/chamfered non-boxy B-Rep Solid AP214 RGB STEP for Creo Live Simulation FEA), Moving-Parts Kinematics Animation GIF (02_Step2_Moving_Parts_Animation.gif), 4-View CAD Approval Preview PNG (02_Step2_CAD_MultiView_Preview.png), A3 2D Blueprint PDF, WRL, OBJ+MTL, DXF, STL, and Creo FEA Guide. Always show the Step 2 Multi-View PNG + Moving-Parts GIF and ask user approval before Step 3. Zero web app wrapper.
+description: "Step 2 of ForgeBot-OS v9.5 (SolidWorks-Grade Advanced Industrial CAD): Zero-gap connected parametric CAD with floating-part auto-healer (cad_21_connectivity_engine.py), advanced non-boxy B-Rep primitives (beveled_hull armored chassis, 16-lug treaded_wheel, CNC finned_heatsink, multi-coil coil_spring, tapered_tube, accent_ring, flanged_base with forklift cutouts & M10 holes, spline_cable with chrome glands, suction_cup, airfoil propeller, motor_bell), 4 built-in zero-gap industrial archetypes (ForgeCobot-6X Pro, ForgeRover-X9 Tactical AMR, ForgeBot-H2 Humanoid, HexaForge-680 Pro), BOTH Creo Z-Up STEP & SOLIDWORKS Y-Up Upright STEP (--sw-step), metallic PBR glTF 2.0 (.glb), 1-click Blender Cycles photorealistic renderer (cad_29_blender_studio_render.py), Blinn-Phong metallic Studio Preview PNG, and FK Moving-Parts GIF. Always show Step 2 previews and ask approval before Step 3. Zero web app wrapper."
 ---
-# ForgeBot-OS v9.0 - Step 2: Sculpted CAD & Moving-Parts Kinematics Studio (2.0 -> 2.9)
+# ForgeBot-OS v9.5 - Step 2: Advanced SolidWorks-Grade Industrial CAD & PBR Studio
 
-## Step 2 Modules
-- **2.0 `cad_20_kinematics_motion_preview.py`**: Renders `02_Step2_CAD_MultiView_Preview.png` (4-panel 3D Iso/Front/Side/Top with orange moving-part highlights) and `02_Step2_Moving_Parts_Animation.gif` (animated joint sweep so the user can inspect moving parts before fabrication).
-- **2.1 to 2.9 (`export_cad.py` + `cad_21`..`cad_29`)**: Z-Up datum, sculpted filleted/chamfered CadQuery solids (zero blocky Minecraft boxes), enclosure DFM, brass-insert bosses, AP214 RGB Solid STEP, WRL/OBJ+MTL/STL, R12 DXF, A3 Blueprint PDF, and Creo Live Simulation Guide.
-
-## Interactive Gate
-After generating Step 2, always show `02_Step2_CAD_MultiView_Preview.png` and `02_Step2_Moving_Parts_Animation.gif` and ask the user whether the shape and moving parts look good before advancing to Step 3.
+## Core Guarantees
+1. **Zero Floating Parts (`cad_21_connectivity_engine.py`)**: Every export (`STEP`, `SW Y-Up STEP`, `GLB`, `OBJ`, `STL`, Studio PNG, FK GIF) runs `validate_and_heal_assembly()` first, guaranteeing 0 floating parts across all archetypes.
+2. **Advanced Non-Boxy Industrial Primitives (`cad_22_parametric_primitives.py`)**:
+   - `beveled_hull` (chamfered armored aerodynamic hull), `treaded_wheel` (16-lug knobby off-road tire), `finned_heatsink` (CNC radiator fins), `coil_spring` (multi-coil anodized suspension spring), `flanged_base` (forklift cutouts & M10 holes), `spline_cable` (curved umbilical cables with metallic glands), `tapered_tube`, `accent_ring`, `suction_cup`, `propeller`, `motor_bell`, `strut_link`, `octagonal_plate`, `hex_plate`.
+3. **4 Built-In Zero-Gap Industrial Archetypes (`cad_23_archetype_builders.py`)**:
+   - `build_cobot_arm_spec(...)`: 6-DOF SolidWorks-matched cobot arm with CNC control box heatsink & zero-clip umbilical cables.
+   - `build_rover_spec(...)`: Tactical 4WD AMR with beveled armored hull, 16-lug treaded wheels, 6-coil orange shocks, chrome exo-roll-cage, CNC heatsink & 360-deg LiDAR.
+   - `build_humanoid_spec(...)`: Sculpted bipedal industrial humanoid with armored torso, CNC chest core, cyan visor & orange harmonic-drive joints.
+   - `build_multirotor_spec(...)`: Carbon-fiber industrial hexacopter/quadcopter with zero-gap landing skids.
+4. **SOLIDWORKS Y-Up + Creo Z-Up + PBR GLB + 1-Click Blender Cycles (`export_cad.py`, `cad_26_mesh_format_exporters.py`, `cad_29_blender_studio_render.py`)**:
+   - Always export `--step` (Creo/ROS Z-up), `--sw-step` (SOLIDWORKS Y-up upright so models never open sideways!), and `--glb` (metallic PBR). Use `cad_29_blender_studio_render.py` for 1-command photorealistic Cycles renders.

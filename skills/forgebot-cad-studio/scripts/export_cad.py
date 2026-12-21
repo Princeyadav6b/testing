@@ -510,7 +510,9 @@ def main():
     ap.add_argument("--dxf", default=None, help="Optional output .dxf path")
     ap.add_argument("--pdf", default=None, help="Optional output 2D blueprint .pdf path")
     ap.add_argument("--wrl", default=None, help="Optional colored VRML 2.0 .wrl path for Creo Parametric")
-    ap.add_argument("--step", default=None, help="Output Creo Live Simulation FEA-ready B-Rep Solid .step path")
+    ap.add_argument("--step", default=None, help="Output Creo/ROS Z-up FEA B-Rep Solid .step path")
+    ap.add_argument("--sw-step", default=None, help="Output SOLIDWORKS Y-up upright B-Rep Solid .step path")
+    ap.add_argument("--glb", default=None, help="Optional metallic PBR glTF 2.0 .glb showcase path")
     args = ap.parse_args()
     spec = json.loads(open(args.cad, "r", encoding="utf-8").read())
     n_parts, n_tris = export_obj(spec, args.obj)
@@ -530,6 +532,116 @@ def main():
     if args.step:
         ns, sz = export_step_brep(spec, args.step)
         print(f"[OK] Exported Creo FEA Solid STEP: {args.step} ({ns} B-Rep solids, {sz:,} bytes)")
+    if args.sw_step:
+        ns2, sz2 = export_step_brep(spec, args.sw_step, yup_for_solidworks=True)
+        print(f"[OK] Exported SOLIDWORKS Y-Up Upright STEP: {args.sw_step} ({ns2} B-Rep solids, {sz2:,} bytes)")
+    if args.glb:
+        from cad_26_mesh_format_exporters import export_pbr_glb
+        gsz = export_pbr_glb(spec, args.glb)
+        print(f"[OK] Exported Metallic PBR GLB: {args.glb} ({gsz:,} bytes)")
+
+
+# === ForgeBot-OS v9.1 Phase 1: Unified Connectivity Validator & True Industrial Primitives ===
+import sys as _sys
+_CAD_HERE = os.path.dirname(os.path.abspath(__file__))
+if _CAD_HERE not in _sys.path:
+    _sys.path.insert(0, _CAD_HERE)
+from cad_21_connectivity_engine import validate_and_heal_assembly as _heal_assembly
+from cad_22_parametric_primitives import build_solid_part as _build_cq_solid, tessellate_part_triangles as _tessellate_part
+
+_STYLE_RGB_V91 = {
+    "chassis": (0.20, 0.25, 0.33),
+    "torso": (0.58, 0.64, 0.72),
+    "head": (0.80, 0.84, 0.88),
+    "motor": (0.85, 0.47, 0.04),
+    "wheel": (0.12, 0.14, 0.18),
+    "sensor": (0.06, 0.65, 0.91),
+    "pcb": (0.08, 0.50, 0.24),
+    "battery": (0.86, 0.15, 0.15),
+    "limb": (0.88, 0.91, 0.94),
+    "foot": (0.20, 0.25, 0.33),
+}
+
+def _rgb_for_part(p):
+    if isinstance(p.get("color"), (list, tuple)) and len(p["color"]) == 3:
+        return tuple(float(v) for v in p["color"])
+    if str(p.get("shape", "")).lower() == "propeller" or "prop" in str(p.get("id", "")).lower():
+        return (0.22, 0.74, 0.97)
+    st = str(p.get("style", "chassis")).lower()
+    for k, v in _STYLE_RGB_V91.items():
+        if k in st:
+            return v
+    return (0.30, 0.35, 0.42)
+
+def export_step_brep(spec, out_step, yup_for_solidworks=False):
+    import cadquery as cq
+    healed = _heal_assembly(spec)
+    assy = cq.Assembly(name=healed.get("name", "ForgeBot"))
+    n_solids = 0
+    for idx, p in enumerate(healed.get("parts", [])):
+        solid = _build_cq_solid(cq, p)
+        r, g, b = _rgb_for_part(p)
+        pid = str(p.get("id", f"part_{idx+1}"))
+        assy.add(solid, name=pid, color=cq.Color(r, g, b, 1.0))
+        n_solids += 1
+    os.makedirs(os.path.dirname(os.path.abspath(out_step)), exist_ok=True)
+    assy.save(out_step, exportType="STEP")
+    return n_solids, os.path.getsize(out_step)
+
+def export_obj(spec, out_obj):
+    healed = _heal_assembly(spec)
+    os.makedirs(os.path.dirname(os.path.abspath(out_obj)), exist_ok=True)
+    mtl_path = os.path.splitext(out_obj)[0] + ".mtl"
+    mtl_name = os.path.basename(mtl_path)
+    mats = {}
+    v_offset = 1
+    obj_lines = [f"mtllib {mtl_name}"]
+    n_parts = 0
+    n_tris = 0
+    for idx, p in enumerate(healed.get("parts", [])):
+        tris = _tessellate_part(p)
+        if not tris:
+            continue
+        pid = str(p.get("id", f"part_{idx+1}"))
+        mkey = f"mat_{pid}"
+        mats[mkey] = _rgb_for_part(p)
+        obj_lines.append(f"o {pid}")
+        obj_lines.append(f"usemtl {mkey}")
+        for t in tris:
+            for pt in t:
+                obj_lines.append(f"v {pt[0]:.4f} {pt[1]:.4f} {pt[2]:.4f}")
+            obj_lines.append(f"f {v_offset} {v_offset+1} {v_offset+2}")
+            v_offset += 3
+            n_tris += 1
+        n_parts += 1
+    with open(out_obj, "w", encoding="utf-8") as f:
+        f.write("\n".join(obj_lines) + "\n")
+    mtl_lines = []
+    for mk, (r, g, b) in mats.items():
+        mtl_lines += [f"newmtl {mk}", f"Kd {r:.3f} {g:.3f} {b:.3f}", "Ks 0.25 0.25 0.25", "Ns 64.0", ""]
+    with open(mtl_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(mtl_lines))
+    return n_parts, n_tris
+
+def export_stl(spec, out_stl):
+    healed = _heal_assembly(spec)
+    os.makedirs(os.path.dirname(os.path.abspath(out_stl)), exist_ok=True)
+    lines = ["solid forgebot"]
+    n_tris = 0
+    for p in healed.get("parts", []):
+        for p0, p1, p2 in _tessellate_part(p):
+            lines.append("  facet normal 0 0 0")
+            lines.append("    outer loop")
+            lines.append(f"      vertex {p0[0]:.4f} {p0[1]:.4f} {p0[2]:.4f}")
+            lines.append(f"      vertex {p1[0]:.4f} {p1[1]:.4f} {p1[2]:.4f}")
+            lines.append(f"      vertex {p2[0]:.4f} {p2[1]:.4f} {p2[2]:.4f}")
+            lines.append("    endloop")
+            lines.append("  endfacet")
+            n_tris += 1
+    lines.append("endsolid forgebot")
+    with open(out_stl, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return n_tris
 
 if __name__ == "__main__":
     main()

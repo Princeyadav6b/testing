@@ -571,7 +571,8 @@
      "fraction": 0.1,
      "name": "peak_burst"
     }
-   ]
+   ],
+   "rolling_resistance": null
   },
   "min_voltage_v": 45.786,
   "pack": {
@@ -841,7 +842,7 @@
  },
  "torques": {
   "assumptions": {
-   "ankle_note": "ankle pitch computed but not SF-gated (structural foot/toe torque path)",
+   "ankle_note": "ankle pitch SF-gated vs rated/peak like every joint (Fix Sprint 1; spec ankle sized rated 60 Nm / peak 105 Nm)",
    "cruise_speed_mps": 1.35,
    "gravity_mps2": 9.81,
    "reach_payload_kg_per_arm": 5.0,

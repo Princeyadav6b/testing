@@ -25,16 +25,16 @@
       <inertia ixx="0.0511875" ixy="0" ixz="0" iyy="0.032199375" iyz="0" izz="0.024886875" />
     </inertial>
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
       <geometry>
-        <cylinder radius="0.102500" length="0.300000" />
+        <cylinder radius="0.150000" length="0.110000" />
       </geometry>
       <material name="gunmetal" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
       <geometry>
-        <cylinder radius="0.102500" length="0.300000" />
+        <cylinder radius="0.150000" length="0.110000" />
       </geometry>
     </collision>
   </link>
@@ -45,16 +45,16 @@
       <inertia ixx="0.0511875" ixy="0" ixz="0" iyy="0.032199375" iyz="0" izz="0.024886875" />
     </inertial>
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
       <geometry>
-        <cylinder radius="0.102500" length="0.300000" />
+        <cylinder radius="0.150000" length="0.110000" />
       </geometry>
       <material name="gunmetal" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
       <geometry>
-        <cylinder radius="0.102500" length="0.300000" />
+        <cylinder radius="0.150000" length="0.110000" />
       </geometry>
     </collision>
   </link>
@@ -65,16 +65,16 @@
       <inertia ixx="0.0511875" ixy="0" ixz="0" iyy="0.032199375" iyz="0" izz="0.024886875" />
     </inertial>
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
       <geometry>
-        <cylinder radius="0.102500" length="0.300000" />
+        <cylinder radius="0.150000" length="0.110000" />
       </geometry>
       <material name="gunmetal" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
       <geometry>
-        <cylinder radius="0.102500" length="0.300000" />
+        <cylinder radius="0.150000" length="0.110000" />
       </geometry>
     </collision>
   </link>
@@ -85,16 +85,16 @@
       <inertia ixx="0.0511875" ixy="0" ixz="0" iyy="0.032199375" iyz="0" izz="0.024886875" />
     </inertial>
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
       <geometry>
-        <cylinder radius="0.102500" length="0.300000" />
+        <cylinder radius="0.150000" length="0.110000" />
       </geometry>
       <material name="gunmetal" />
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 0" />
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
       <geometry>
-        <cylinder radius="0.102500" length="0.300000" />
+        <cylinder radius="0.150000" length="0.110000" />
       </geometry>
     </collision>
   </link>
@@ -378,33 +378,33 @@
       </geometry>
     </collision>
   </link>
-  <joint name="left_front_wheel_drive_joint_pitch" type="revolute">
+  <joint name="left_front_wheel_drive_joint_pitch" type="continuous">
     <origin xyz="-0.420000 -0.140000 -0.180000" rpy="0 0 0" />
     <parent link="front_bumper_frame" />
     <child link="left_front_wheel_drive" />
-    <axis xyz="0.0 1.0 0.0" />
-    <limit lower="-2.600000" upper="2.600000" effort="85.000000" velocity="2.500000" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit effort="85.000000" velocity="2.500000" />
   </joint>
-  <joint name="left_rear_wheel_drive_joint_pitch" type="revolute">
+  <joint name="left_rear_wheel_drive_joint_pitch" type="continuous">
     <origin xyz="-0.420000 -0.320000 -0.210000" rpy="0 0 0" />
     <parent link="chassis_frame" />
     <child link="left_rear_wheel_drive" />
-    <axis xyz="0.0 1.0 0.0" />
-    <limit lower="-2.600000" upper="2.600000" effort="85.000000" velocity="2.500000" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit effort="85.000000" velocity="2.500000" />
   </joint>
-  <joint name="right_front_wheel_drive_joint_pitch" type="revolute">
+  <joint name="right_front_wheel_drive_joint_pitch" type="continuous">
     <origin xyz="0.420000 -0.140000 -0.180000" rpy="0 0 0" />
     <parent link="front_bumper_frame" />
     <child link="right_front_wheel_drive" />
-    <axis xyz="0.0 1.0 0.0" />
-    <limit lower="-2.600000" upper="2.600000" effort="85.000000" velocity="2.500000" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit effort="85.000000" velocity="2.500000" />
   </joint>
-  <joint name="right_rear_wheel_drive_joint_pitch" type="revolute">
+  <joint name="right_rear_wheel_drive_joint_pitch" type="continuous">
     <origin xyz="0.420000 -0.320000 -0.210000" rpy="0 0 0" />
     <parent link="chassis_frame" />
     <child link="right_rear_wheel_drive" />
-    <axis xyz="0.0 1.0 0.0" />
-    <limit lower="-2.600000" upper="2.600000" effort="85.000000" velocity="2.500000" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit effort="85.000000" velocity="2.500000" />
   </joint>
   <joint name="chassis_shell_top_joint" type="fixed">
     <origin xyz="0.000000 0.000000 0.145000" rpy="0 0 0" />

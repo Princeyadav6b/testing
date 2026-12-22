@@ -9,7 +9,15 @@ opencode, gemini (or ``all``).
     python3 -m forgebot_core.agent_installer --agent all --dry-run
     python3 -m forgebot_core.agent_installer --agent codex --dest /tmp/x
 
-Layout written per agent (under ``<dest>/<agent>/``):
+Layout written per agent.  With a custom ``--dest`` root (e.g. a
+test tmp dir) files go under ``<dest>/<agent>/``.  When ``--dest``
+is the user's home directory (the default), files go to the REAL
+tool locations — ``~/.cursor/mcp.json``, ``~/.codex/config.toml``,
+``~/.claude/settings.json``, ``~/.gemini/settings.json``,
+``~/.gemini/antigravity/mcp_config.json``,
+``~/.config/opencode/opencode.json`` — with the universal snippet
+and skill under ``~/.forgebot/agents/<agent>/`` (Fix Sprint 1:
+previously home installs nested an extra agent directory).
   forgebot_mcp_config.json   universal snippet for FastMCP clients
   FORGEBOT_SKILL.md          agent instructions (doctor, rules, pipeline)
   <agent-native config>      merged with any existing config if present:
@@ -45,7 +53,8 @@ MCP_ENV = {
     "FORGEBOT_DOCTOR": "python3 -m forgebot_core.doctor --json",
 }
 
-# Agent-native config location, relative to <dest>/<agent>/.
+# Agent-native config location, relative to <dest>/<agent>/
+# (custom-dest installs, e.g. tests in tmp_path).
 NATIVE_CONFIG = {
     "antigravity": "antigravity/mcp_config.json",
     "claude-code": ".claude/settings.json",
@@ -54,6 +63,24 @@ NATIVE_CONFIG = {
     "opencode": "opencode.json",
     "gemini": ".gemini/settings.json",
 }
+
+# Real per-tool config locations relative to $HOME, used when the
+# destination IS the home directory (Fix Sprint 1).
+HOME_NATIVE_CONFIG = {
+    "antigravity": ".gemini/antigravity/mcp_config.json",
+    "claude-code": ".claude/settings.json",
+    "codex": ".codex/config.toml",
+    "cursor": ".cursor/mcp.json",
+    "opencode": ".config/opencode/opencode.json",
+    "gemini": ".gemini/settings.json",
+}
+
+
+def _is_home_dest(dest_root) -> bool:
+    try:
+        return Path(dest_root).expanduser().resolve() == Path.home().resolve()
+    except Exception:
+        return False
 
 
 def normalize_agent(name) -> str:
@@ -182,16 +209,25 @@ environment the server will run in.
 
 
 def agent_plan(agent, dest_root) -> list:
-    """Files that installing ``agent`` under ``dest_root`` would write."""
+    """Files that installing ``agent`` under ``dest_root`` would write.
+
+    Home destinations use the real tool paths (see module docstring);
+    any other destination root keeps the ``<dest>/<agent>/`` layout.
+    """
     agent = normalize_agent(agent)
-    base = Path(dest_root) / agent
-    rel_native = NATIVE_CONFIG[agent]
+    dest = Path(dest_root)
+    if _is_home_dest(dest):
+        base = dest / ".forgebot" / "agents" / agent
+        native_path = dest / HOME_NATIVE_CONFIG[agent]
+    else:
+        base = dest / agent
+        native_path = base / NATIVE_CONFIG[agent]
     return [
         {"agent": agent, "path": str(base / "forgebot_mcp_config.json"),
          "kind": "universal-mcp-config"},
         {"agent": agent, "path": str(base / "FORGEBOT_SKILL.md"),
          "kind": "skill"},
-        {"agent": agent, "path": str(base / rel_native),
+        {"agent": agent, "path": str(native_path),
          "kind": "native-mcp-config"},
     ]
 
@@ -248,10 +284,10 @@ def install_agent(agent, dest_root, dry_run=False) -> dict:
             "files": [item["path"] for item in plan],
             "plan": plan,
         }
-    base = Path(dest_root) / agent
-    universal_path = base / "forgebot_mcp_config.json"
-    skill_path = base / "FORGEBOT_SKILL.md"
-    native_path = base / NATIVE_CONFIG[agent]
+    by_kind = {item["kind"]: Path(item["path"]) for item in plan}
+    universal_path = by_kind["universal-mcp-config"]
+    skill_path = by_kind["skill"]
+    native_path = by_kind["native-mcp-config"]
 
     _write_json(universal_path, build_mcp_config(agent))
     skill_path.parent.mkdir(parents=True, exist_ok=True)

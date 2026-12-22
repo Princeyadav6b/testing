@@ -39,16 +39,15 @@ physics audit that runs BEFORE manufacturing:
    resources, inline SVG charts) plus ``physics_audit.json``.
 
 Modelling assumptions are explicit constants below and are echoed in
-every report under ``assumptions`` so QA can challenge them.  One
-deliberate, documented exception: the ankle pitch actuator is treated
-as a trim/damping device (the push-off plantarflexion torque path is
-structural through the foot/toe spring — human toe-off ankle torque
-is ~1.2-1.6 Nm/kg, far above any small ankle motor).  Ankle torques
-are always *computed and reported*; they are simply not SF-gated.
-Rev 2 should either upsize the ankle or formalise the passive toe.
+every report under ``assumptions`` so QA can challenge them.  Every
+computed joint torque is SF-gated — no actuator class is exempt.
+(Fix Sprint 1 removed the former ankle exemption, under which the
+humanoid ankle ran at SF 0.44 ungated; the spec ankle motor was
+genuinely upsized to rated 60 Nm / peak 105 Nm so the gate passes
+on merit, not by exemption.)
 
-Coordinates follow the spec contract: +X lateral (left = -X),
-+Y forward, +Z up, positions in mm, masses in kg.
+Coordinates follow the spec contract: +X right/lateral, +Y forward,
++Z up, positions in mm, masses in kg.
 """
 
 import json
@@ -519,8 +518,7 @@ def solve_joint_torques(spec, *, payload_squat_kg=10.0, payload_reach_kg=5.0,
     ``standing`` is a continuous posture hold (gated vs rated torque);
     squat / push-off / full-reach are transient envelope cases (gated
     vs peak torque), with continuous duty covered separately by the
-    thermal RMS model.  Ankle pitch torques are computed and reported
-    but not gated (structural foot path — see module docstring).
+    thermal RMS model.  All joints — ankle included — are SF-gated.
     """
     spec = _load_spec(spec)
     parts = _parts(spec)
@@ -535,7 +533,6 @@ def solve_joint_torques(spec, *, payload_squat_kg=10.0, payload_reach_kg=5.0,
         robot_type = "quadruped"
     else:
         robot_type = "humanoid"
-    ankle_refs = {r for r in ratings if "ankle" in r.lower()}
     cases = []
 
     if robot_type == "rover":
@@ -557,7 +554,7 @@ def solve_joint_torques(spec, *, payload_squat_kg=10.0, payload_reach_kg=5.0,
         stand_torques = {ref: max(abs(v["pitch_nm"]), abs(v["roll_nm"]))
                          for ref, v in standing.items()}
         basis = {r: "rated" for r in ratings}
-        gated = {r: (r not in ankle_refs) for r in ratings}
+        gated = {r: True for r in ratings}  # ankle gated like every joint
         cases.append(_build_case("standing", stand_torques, ratings, basis, gated))
 
         squat = _case_squat(parts, payload_squat_kg)
@@ -603,8 +600,9 @@ def solve_joint_torques(spec, *, payload_squat_kg=10.0, payload_reach_kg=5.0,
             "squat_payload_kg": payload_squat_kg,
             "reach_payload_kg_per_arm": payload_reach_kg,
             "cruise_speed_mps": cruise_speed_mps,
-            "ankle_note": "ankle pitch computed but not SF-gated "
-                          "(structural foot/toe torque path)",
+            "ankle_note": "ankle pitch SF-gated vs rated/peak like "
+                          "every joint (Fix Sprint 1; spec ankle sized "
+                          "rated 60 Nm / peak 105 Nm)",
         },
     }
 
@@ -780,6 +778,31 @@ def simulate_battery_mission(spec=None, budget=None, pack=None, phases=None,
             {"name": "work", "fraction": 0.35, "current_a": i_cont},
             {"name": "peak_burst", "fraction": 0.10, "current_a": i_peak},
         ]
+    # Rover rolling resistance: tractive power scales with total mass,
+    # P_roll = C_rr * m * g * v.  Added to every phase current so a
+    # heavier rover genuinely drains its battery faster (Fix Sprint 1:
+    # previously runtime was identical for a 47 kg and a 942 kg rover
+    # because load came only from torque-rating sums).
+    rolling = None
+    if spec is not None:
+        try:
+            _spec = _load_spec(spec)
+        except Exception:
+            _spec = None
+        if _spec is not None:
+            _arch = (str(_spec.get("archetype", "")).lower()
+                     + " " + str(_spec.get("name", "")).lower())
+            if "rover" in _arch:
+                _mass = _total_mass(_spec.get("parts", []))
+                _c_rr, _speed = 0.03, 2.0
+                _p_roll = _c_rr * _mass * GRAVITY * _speed
+                _i_roll = _p_roll / (eta_conv * series * 3.7)
+                for _phase in phases:
+                    _phase["current_a"] = _phase["current_a"] + _i_roll
+                rolling = {"mass_kg": _round(_mass, 3), "c_rr": _c_rr,
+                           "speed_mps": _speed,
+                           "power_w": _round(_p_roll, 2),
+                           "current_a": _round(_i_roll, 3)}
     i_avg = sum(p["fraction"] * p["current_a"] for p in phases)
     if abs(sum(p["fraction"] for p in phases) - 1.0) > 1e-6:
         raise ValueError("phase fractions must sum to 1.0")
@@ -829,6 +852,7 @@ def simulate_battery_mission(spec=None, budget=None, pack=None, phases=None,
             "energy_wh": _round(series * 3.7 * capacity_ah, 1),
         },
         "load": {
+            "rolling_resistance": rolling,
             "i_cont_a": _round(i_cont, 3), "i_peak_a": _round(i_peak, 3),
             "i_avg_a": _round(i_avg, 3),
             "phases": [{"name": p["name"], "fraction": p["fraction"],

@@ -52,6 +52,27 @@ _CSV_FIELDS = [
 ]
 
 
+import re as _re
+
+_EST_PREFIX_RE = _re.compile(r"^(DGK|MOU|ROBU|EVL|JLC)-")
+
+
+def _est_ref(sku, lcsc=""):
+    """Estimate-only reference for non-LCSC lines (Fix Sprint 1).
+
+    Only verified LCSC C-codes are orderable SKUs.  Every synthetic
+    vendor-style reference (DGK-…, ROBU-…, …) is rewritten to
+    ``EST-REF-…`` so nobody mistakes it for a real part number.
+    """
+    sku = str(sku or "")
+    if lcsc and _re.fullmatch(r"C\d+", str(lcsc)):
+        return str(lcsc)
+    if _re.fullmatch(r"C\d+", sku):
+        return sku
+    core = _EST_PREFIX_RE.sub("", sku) or "LINE"
+    return f"EST-REF-{core}"
+
+
 def _load_spec(spec):
     if isinstance(spec, (str, Path)):
         return json.loads(Path(spec).read_text(encoding="utf-8"))
@@ -559,6 +580,15 @@ def build_master_bom(spec, mode="custom_scratch", currency="USD",
     lines += _battery_sensor_lines(parts, fx_inr, currency)
     lines += _fastener_lines(spec, fx_inr, currency)
 
+    for entry in lines:
+        # Tag every non-LCSC reference as estimate-only (Fix Sprint 1).
+        entry["sku_usd"] = _est_ref(entry.get("sku_usd", ""), entry.get("lcsc", ""))
+        entry["sku_inr"] = _est_ref(entry.get("sku_inr", ""), entry.get("lcsc", ""))
+        entry["vendor_sku"] = (entry["sku_inr"] if currency == "INR"
+                               else entry["sku_usd"])
+        if not entry.get("lcsc"):
+            entry["notes"] = ((entry.get("notes", "") + " ").strip()
+                              + "[ESTIMATE-ONLY ref — re-verify live SKU before ordering]").strip()
     for index, entry in enumerate(lines, 1):
         entry["line_id"] = f"BOM-{index:03d}"
 
@@ -599,6 +629,7 @@ def build_master_bom(spec, mode="custom_scratch", currency="USD",
             "USD pricing: LCSC / DigiKey / Mouser / JLCPCB lists.",
             "INR pricing: USD unit price x fx_inr, vendors Robu.in / Evelta / LCSC.",
             "PCB-envelope spec parts are replaced by real PCBA/COTS lines per mode.",
+            "SKUs starting EST-REF- are estimate-only references, NOT orderable part numbers; only LCSC C-codes (lcsc column) are verified orderable SKUs. Re-verify live vendor SKUs/prices before ordering.",
         ],
     }
 

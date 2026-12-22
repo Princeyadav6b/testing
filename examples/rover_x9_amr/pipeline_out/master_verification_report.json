@@ -1,12 +1,12 @@
 {
  "archetype": "rover",
- "battery_runtime_h": 3.338,
+ "battery_runtime_h": 2.997,
  "dof_count": 4,
  "drc_violations": 0,
  "parity_score": 1.0,
  "part_count": 18,
  "passed": true,
- "pipeline_runtime_s": 0.554,
+ "pipeline_runtime_s": 0.557,
  "robot_type": "rover",
  "spec_name": "rover_x9_amr",
  "stages": {
@@ -54,8 +54,8 @@
     "04_Physics_FEA_Dashboard.html",
     "physics_audit.json"
    ],
-   "battery_peak_sag_v": 48.687,
-   "battery_runtime_h": 3.338,
+   "battery_peak_sag_v": 48.667,
+   "battery_runtime_h": 2.997,
    "fea_passed": true,
    "passed": true,
    "robot_type": "rover",

@@ -29,24 +29,24 @@
         </body>
       </body>
       <body name="shoulder_actuator" pos="0.12 0 0.5">
-        <joint name="shoulder_actuator_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-260 260"/>
+        <joint name="shoulder_actuator_joint_pitch" type="hinge" axis="1 0 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-260 260"/>
         <inertial pos="0 0 0" mass="2.4" diaginertia="0.00984 0.01032 0.01248"/>
         <geom name="geom_shoulder_actuator" type="box" size="0.09 0.1 0.08" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
         <body name="upperarm_frame" pos="0.308 0 0">
           <inertial pos="0 0 0" mass="2" diaginertia="0.008566667 0.037083333 0.036016667"/>
           <geom name="geom_upperarm_frame" type="box" size="0.22 0.075 0.085" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
           <body name="elbow_actuator" pos="0.282 0 0">
-            <joint name="elbow_actuator_joint_pitch" type="hinge" axis="0 1 0" range="0 2.4" limited="true" actuatorfrcrange="-130 130"/>
+            <joint name="elbow_actuator_joint_pitch" type="hinge" axis="1 0 0" range="0 2.4" limited="true" actuatorfrcrange="-130 130"/>
             <inertial pos="0 0 0" mass="1.5" diaginertia="0.005109375 0.005159375 0.00485"/>
             <geom name="geom_elbow_actuator" type="box" size="0.07 0.08 0.085" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
             <body name="forearm_frame" pos="0.305 0 0">
               <inertial pos="0 0 0" mass="1.5" diaginertia="0.00425 0.03125 0.0306"/>
               <geom name="geom_forearm_frame" type="box" size="0.24 0.06 0.07" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
               <body name="axis_dummy_1" pos="0.285 0 0">
-                <joint name="wrist_actuator_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-65 65"/>
+                <joint name="wrist_actuator_joint_pitch" type="hinge" axis="1 0 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-65 65"/>
                 <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
                 <body name="wrist_actuator" pos="0 0 0">
-                  <joint name="wrist_actuator_joint_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-65 65"/>
+                  <joint name="wrist_actuator_joint_roll" type="hinge" axis="0 1 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-65 65"/>
                   <inertial pos="0 0 0" mass="1" diaginertia="0.00228125 0.002233333 0.002064583"/>
                   <geom name="geom_wrist_actuator" type="box" size="0.055 0.065 0.07" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                   <body name="gripper_tool" pos="0.2 0 0">
@@ -56,7 +56,7 @@
                 </body>
               </body>
               <body name="tool_flange_actuator" pos="0.375 0 0">
-                <joint name="tool_flange_actuator_joint_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-40 40"/>
+                <joint name="tool_flange_actuator_joint_roll" type="hinge" axis="0 1 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-40 40"/>
                 <inertial pos="0 0 0" mass="0.7" diaginertia="0.00105875 0.000902708 0.000902708"/>
                 <geom name="geom_tool_flange_actuator" type="box" size="0.04 0.055 0.055" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
               </body>

@@ -93,14 +93,14 @@ static const int kU1PadCount =
 // ---- Actuator nodes on the CAN-FD bus (Day-2 ratings) ----
 struct ActuatorNode { const char* name; uint8_t can_id; float torque_peak_nm; };
 static const ActuatorNode kActuators[] = {
-    {"left_ankle_actuator", 1, 28.0f},
+    {"left_ankle_actuator", 1, 105.0f},
     {"left_elbow_actuator", 2, 65.0f},
     {"left_hip_actuator", 3, 185.0f},
     {"left_knee_actuator", 4, 145.0f},
     {"left_shoulder_actuator", 5, 95.0f},
     {"left_wrist_actuator", 6, 22.0f},
     {"neck_actuator", 7, 32.0f},
-    {"right_ankle_actuator", 8, 28.0f},
+    {"right_ankle_actuator", 8, 105.0f},
     {"right_elbow_actuator", 9, 65.0f},
     {"right_hip_actuator", 10, 185.0f},
     {"right_knee_actuator", 11, 145.0f},

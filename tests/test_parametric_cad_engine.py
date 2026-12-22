@@ -232,13 +232,14 @@ def test_audit_humanoid_passes_all_gates(humanoid):
 def test_fastener_bom_humanoid_counts(humanoid):
     bom = audit_mechanical_assembly(humanoid)["fastener_bom"]
     # Actuator flange sizes by peak torque + shell M3s + pcb/battery mounts:
-    # M3: wrists 2x4 + shells 13x4 + pcb 6 = 66; M4: ankles/elbows/neck 5x4 + batteries 2x4 = 28
-    # M5: knees+shoulders 4x6 = 24; M6: hips 2x6 + waist 6 = 18; total 136.
-    assert {k: v["count"] for k, v in bom["by_size"].items()} == {"M3": 66, "M4": 28, "M5": 24, "M6": 18}
-    assert bom["total_bolts"] == 136
+    # M3: wrists 2x4 + shells 13x4 + pcb 6 = 66; M4: elbows/neck 3x4 + batteries 2x4 = 20
+    # M5: knees+shoulders+ankles(upsized peak 105 Nm, Fix Sprint 1) 6x6 = 36
+    # M6: hips 2x6 + waist 6 = 18; total 140.
+    assert {k: v["count"] for k, v in bom["by_size"].items()} == {"M3": 66, "M4": 20, "M5": 36, "M6": 18}
+    assert bom["total_bolts"] == 140
     assert bom["by_size"]["M3"]["tightening_torque_nm"] == pytest.approx(1.29)
     assert bom["by_size"]["M6"]["tightening_torque_nm"] == pytest.approx(10.1)
-    assert sum(p["bolt_count"] for p in bom["patterns"]) == 136
+    assert sum(p["bolt_count"] for p in bom["patterns"]) == 140
     hip = next(p for p in bom["patterns"] if p["part"] == "left_hip_actuator")
     assert hip["bolt_size"] == "M6" and hip["bolt_count"] == 6
 

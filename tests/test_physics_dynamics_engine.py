@@ -218,9 +218,11 @@ def test_squat_knee_and_ankle_reporting(report):
     knee = squat["joints"]["left_knee_actuator"]
     assert knee["passed"] is True
     assert knee["safety_factor"] >= 1.8
-    # Ankle is computed but explicitly not gated (structural foot path).
+    # Fix Sprint 1: ankle is gated like every joint (spec upsized to
+    # rated 60 Nm / peak 105 Nm so it passes on merit, not exemption).
     ankle = squat["joints"]["left_ankle_actuator"]
-    assert ankle["gated"] is False
+    assert ankle["gated"] is True
+    assert ankle["passed"] is True
     assert ankle["required_nm"] > 0.0
 
 
@@ -295,11 +297,17 @@ def test_battery_curve_sane(report):
     assert curve["v_term"][-1] < curve["v_term"][0]
 
 
-def test_battery_loads_come_from_day3_budget(report):
+def test_battery_loads_come_from_day3_budget(report, spec):
+    # Derived live from the Day-3 budget of the (up-sized ankle) spec
+    # rather than hard-coded currents: i_pack = i_rail / eta 0.92.
+    from forgebot_core.ipc2221_power_audit import (
+        estimate_robot_current_budget)
+    budget = estimate_robot_current_budget(spec)
     load = report["battery"]["load"]
-    # Day-3 budget 48V_cont 16.746 A / eta 0.92 at the pack.
-    assert load["i_cont_a"] == pytest.approx(16.746 / 0.92, rel=0.01)
-    assert load["i_peak_a"] == pytest.approx(24.444 / 0.92, rel=0.01)
+    assert load["i_cont_a"] == pytest.approx(
+        budget["rail_currents_a"]["48V_cont"] / 0.92, rel=0.01)
+    assert load["i_peak_a"] == pytest.approx(
+        budget["rail_currents_a"]["48V_peak"] / 0.92, rel=0.01)
 
 
 # ----------------------------------------------------------------------

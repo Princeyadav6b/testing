@@ -281,7 +281,7 @@
     <origin xyz="0.120000 0.000000 0.500000" rpy="0 0 0" />
     <parent link="base_flange_frame" />
     <child link="shoulder_actuator" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="-2.600000" upper="2.600000" effort="260.000000" velocity="2.500000" />
   </joint>
   <joint name="upperarm_frame_joint" type="fixed">
@@ -293,7 +293,7 @@
     <origin xyz="0.282000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="upperarm_frame" />
     <child link="elbow_actuator" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="0.000000" upper="2.400000" effort="130.000000" velocity="2.500000" />
   </joint>
   <joint name="forearm_frame_joint" type="fixed">
@@ -312,21 +312,21 @@
     <origin xyz="0.285000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="forearm_frame" />
     <child link="axis_dummy_1" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="-2.600000" upper="2.600000" effort="65.000000" velocity="2.500000" />
   </joint>
   <joint name="wrist_actuator_joint_roll" type="revolute">
     <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="axis_dummy_1" />
     <child link="wrist_actuator" />
-    <axis xyz="1.0 0.0 0.0" />
+    <axis xyz="0.0 1.0 0.0" />
     <limit lower="-1.570000" upper="1.570000" effort="65.000000" velocity="2.500000" />
   </joint>
   <joint name="tool_flange_actuator_joint_roll" type="revolute">
     <origin xyz="0.375000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="forearm_frame" />
     <child link="tool_flange_actuator" />
-    <axis xyz="1.0 0.0 0.0" />
+    <axis xyz="0.0 1.0 0.0" />
     <limit lower="-1.570000" upper="1.570000" effort="40.000000" velocity="2.500000" />
   </joint>
   <joint name="gripper_tool_joint" type="fixed">

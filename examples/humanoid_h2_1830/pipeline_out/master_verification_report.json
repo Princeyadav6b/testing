@@ -1,18 +1,18 @@
 {
  "archetype": "humanoid",
- "battery_runtime_h": 1.273,
+ "battery_runtime_h": 1.158,
  "dof_count": 31,
  "drc_violations": 0,
  "parity_score": 1.0,
  "part_count": 47,
  "passed": true,
- "pipeline_runtime_s": 0.695,
+ "pipeline_runtime_s": 0.719,
  "robot_type": "humanoid",
  "spec_name": "humanoid_h2_1830",
  "stages": {
   "day1_anatomy": {
    "artifact": "01_anatomy.html",
-   "bytes": 97606,
+   "bytes": 97718,
    "external_urls": 0,
    "nan_count": 0,
    "passed": true
@@ -29,7 +29,7 @@
    "part_count": 47,
    "passed": true,
    "severe_interference_count": 0,
-   "total_fasteners": 136
+   "total_fasteners": 140
   },
   "day3_eda": {
    "artifacts": [
@@ -54,13 +54,13 @@
     "04_Physics_FEA_Dashboard.html",
     "physics_audit.json"
    ],
-   "battery_peak_sag_v": 48.07,
-   "battery_runtime_h": 1.273,
+   "battery_peak_sag_v": 47.969,
+   "battery_runtime_h": 1.158,
    "fea_passed": true,
    "passed": true,
    "robot_type": "humanoid",
-   "worst_motor": "neck_actuator",
-   "worst_motor_temp_ss_c": 60.521,
+   "worst_motor": "left_ankle_actuator",
+   "worst_motor_temp_ss_c": 62.594,
    "worst_torque_safety_factor": 1.293,
    "zmp_contact_kind": "feet",
    "zmp_passed": true

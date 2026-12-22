@@ -977,15 +977,15 @@
     <origin xyz="0.000000 0.000000 -0.225000" rpy="0 0 0" />
     <parent link="left_shin_frame" />
     <child link="axis_dummy_1" />
-    <axis xyz="0.0 1.0 0.0" />
-    <limit lower="-2.600000" upper="2.600000" effort="28.000000" velocity="2.500000" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="105.000000" velocity="2.500000" />
   </joint>
   <joint name="left_ankle_actuator_joint_roll" type="revolute">
     <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="axis_dummy_1" />
     <child link="left_ankle_actuator" />
-    <axis xyz="1.0 0.0 0.0" />
-    <limit lower="-1.570000" upper="1.570000" effort="28.000000" velocity="2.500000" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="105.000000" velocity="2.500000" />
   </joint>
   <joint name="left_shin_frame_joint" type="fixed">
     <origin xyz="0.000000 0.000000 -0.215000" rpy="0 0 0" />
@@ -1001,7 +1001,7 @@
     <origin xyz="0.000000 0.000000 -0.225000" rpy="0 0 0" />
     <parent link="left_thigh_frame" />
     <child link="left_knee_actuator" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="0.000000" upper="2.400000" effort="145.000000" velocity="2.500000" />
   </joint>
   <joint name="left_thigh_frame_joint" type="fixed">
@@ -1025,7 +1025,7 @@
     <origin xyz="-0.110000 0.000000 -0.125000" rpy="0 0 0" />
     <parent link="pelvis_frame" />
     <child link="axis_dummy_2" />
-    <axis xyz="1.0 0.0 0.0" />
+    <axis xyz="0.0 1.0 0.0" />
     <limit lower="-1.570000" upper="1.570000" effort="185.000000" velocity="2.500000" />
   </joint>
   <link name="axis_dummy_3">
@@ -1039,7 +1039,7 @@
     <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="axis_dummy_2" />
     <child link="axis_dummy_3" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="-2.600000" upper="2.600000" effort="185.000000" velocity="2.500000" />
   </joint>
   <joint name="left_hip_actuator_joint_yaw" type="revolute">
@@ -1065,15 +1065,15 @@
     <origin xyz="0.000000 0.000000 -0.225000" rpy="0 0 0" />
     <parent link="right_shin_frame" />
     <child link="axis_dummy_4" />
-    <axis xyz="0.0 1.0 0.0" />
-    <limit lower="-2.600000" upper="2.600000" effort="28.000000" velocity="2.500000" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="105.000000" velocity="2.500000" />
   </joint>
   <joint name="right_ankle_actuator_joint_roll" type="revolute">
     <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="axis_dummy_4" />
     <child link="right_ankle_actuator" />
-    <axis xyz="1.0 0.0 0.0" />
-    <limit lower="-1.570000" upper="1.570000" effort="28.000000" velocity="2.500000" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="105.000000" velocity="2.500000" />
   </joint>
   <joint name="right_shin_frame_joint" type="fixed">
     <origin xyz="0.000000 0.000000 -0.215000" rpy="0 0 0" />
@@ -1089,7 +1089,7 @@
     <origin xyz="0.000000 0.000000 -0.225000" rpy="0 0 0" />
     <parent link="right_thigh_frame" />
     <child link="right_knee_actuator" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="0.000000" upper="2.400000" effort="145.000000" velocity="2.500000" />
   </joint>
   <joint name="right_thigh_frame_joint" type="fixed">
@@ -1113,7 +1113,7 @@
     <origin xyz="0.110000 0.000000 -0.125000" rpy="0 0 0" />
     <parent link="pelvis_frame" />
     <child link="axis_dummy_5" />
-    <axis xyz="1.0 0.0 0.0" />
+    <axis xyz="0.0 1.0 0.0" />
     <limit lower="-1.570000" upper="1.570000" effort="185.000000" velocity="2.500000" />
   </joint>
   <link name="axis_dummy_6">
@@ -1127,7 +1127,7 @@
     <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="axis_dummy_5" />
     <child link="axis_dummy_6" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="-2.600000" upper="2.600000" effort="185.000000" velocity="2.500000" />
   </joint>
   <joint name="right_hip_actuator_joint_yaw" type="revolute">
@@ -1148,7 +1148,7 @@
     <origin xyz="-0.238000 0.008000 0.070000" rpy="0 0 0" />
     <parent link="torso_frame" />
     <child link="axis_dummy_7" />
-    <axis xyz="1.0 0.0 0.0" />
+    <axis xyz="0.0 1.0 0.0" />
     <limit lower="-1.570000" upper="1.570000" effort="95.000000" velocity="2.500000" />
   </joint>
   <link name="axis_dummy_8">
@@ -1162,7 +1162,7 @@
     <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="axis_dummy_7" />
     <child link="axis_dummy_8" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="-2.600000" upper="2.600000" effort="95.000000" velocity="2.500000" />
   </joint>
   <joint name="left_shoulder_actuator_joint_yaw" type="revolute">
@@ -1186,7 +1186,7 @@
     <origin xyz="0.000000 0.000000 -0.155000" rpy="0 0 0" />
     <parent link="left_upperarm_frame" />
     <child link="left_elbow_actuator" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="0.000000" upper="2.400000" effort="65.000000" velocity="2.500000" />
   </joint>
   <joint name="left_forearm_frame_joint" type="fixed">
@@ -1210,7 +1210,7 @@
     <origin xyz="0.000000 0.000000 -0.175000" rpy="0 0 0" />
     <parent link="left_forearm_frame" />
     <child link="axis_dummy_9" />
-    <axis xyz="1.0 0.0 0.0" />
+    <axis xyz="0.0 1.0 0.0" />
     <limit lower="-1.570000" upper="1.570000" effort="22.000000" velocity="2.500000" />
   </joint>
   <link name="axis_dummy_10">
@@ -1224,7 +1224,7 @@
     <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="axis_dummy_9" />
     <child link="axis_dummy_10" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="-2.600000" upper="2.600000" effort="22.000000" velocity="2.500000" />
   </joint>
   <joint name="left_wrist_actuator_joint_yaw" type="revolute">
@@ -1250,7 +1250,7 @@
     <origin xyz="0.238000 0.008000 0.070000" rpy="0 0 0" />
     <parent link="torso_frame" />
     <child link="axis_dummy_11" />
-    <axis xyz="1.0 0.0 0.0" />
+    <axis xyz="0.0 1.0 0.0" />
     <limit lower="-1.570000" upper="1.570000" effort="95.000000" velocity="2.500000" />
   </joint>
   <link name="axis_dummy_12">
@@ -1264,7 +1264,7 @@
     <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="axis_dummy_11" />
     <child link="axis_dummy_12" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="-2.600000" upper="2.600000" effort="95.000000" velocity="2.500000" />
   </joint>
   <joint name="right_shoulder_actuator_joint_yaw" type="revolute">
@@ -1288,7 +1288,7 @@
     <origin xyz="0.000000 0.000000 -0.155000" rpy="0 0 0" />
     <parent link="right_upperarm_frame" />
     <child link="right_elbow_actuator" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="0.000000" upper="2.400000" effort="65.000000" velocity="2.500000" />
   </joint>
   <joint name="right_forearm_frame_joint" type="fixed">
@@ -1312,7 +1312,7 @@
     <origin xyz="0.000000 0.000000 -0.175000" rpy="0 0 0" />
     <parent link="right_forearm_frame" />
     <child link="axis_dummy_13" />
-    <axis xyz="1.0 0.0 0.0" />
+    <axis xyz="0.0 1.0 0.0" />
     <limit lower="-1.570000" upper="1.570000" effort="22.000000" velocity="2.500000" />
   </joint>
   <link name="axis_dummy_14">
@@ -1326,7 +1326,7 @@
     <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="axis_dummy_13" />
     <child link="axis_dummy_14" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="-2.600000" upper="2.600000" effort="22.000000" velocity="2.500000" />
   </joint>
   <joint name="right_wrist_actuator_joint_yaw" type="revolute">
@@ -1366,14 +1366,14 @@
     <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="axis_dummy_15" />
     <child link="axis_dummy_16" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="-2.600000" upper="2.600000" effort="165.000000" velocity="2.500000" />
   </joint>
   <joint name="waist_actuator_joint_roll" type="revolute">
     <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
     <parent link="axis_dummy_16" />
     <child link="waist_actuator" />
-    <axis xyz="1.0 0.0 0.0" />
+    <axis xyz="0.0 1.0 0.0" />
     <limit lower="-1.570000" upper="1.570000" effort="165.000000" velocity="2.500000" />
   </joint>
   <joint name="torso_frame_joint" type="fixed">
@@ -1417,7 +1417,7 @@
     <origin xyz="0.000000 0.008000 0.150000" rpy="0 0 0" />
     <parent link="torso_frame" />
     <child link="axis_dummy_17" />
-    <axis xyz="0.0 1.0 0.0" />
+    <axis xyz="1.0 0.0 0.0" />
     <limit lower="-2.600000" upper="2.600000" effort="32.000000" velocity="2.500000" />
   </joint>
   <joint name="neck_actuator_joint_yaw" type="revolute">

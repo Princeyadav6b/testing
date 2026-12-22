@@ -130,13 +130,15 @@ def test_ipc2221_rejects_nonpositive_inputs():
 
 def test_budget_rails_from_torque_specs(budget):
     rails = budget["rail_currents_a"]
-    assert rails["48V_cont"] == pytest.approx(16.746, rel=0.01)
-    assert rails["48V_peak"] == pytest.approx(24.444, rel=0.01)
+    # Torque sums grew with the Fix Sprint 1 ankle upsize
+    # (rated 18->60 Nm, peak 28->105 Nm per ankle).
+    assert rails["48V_cont"] == pytest.approx(18.361, rel=0.01)
+    assert rails["48V_peak"] == pytest.approx(27.109, rel=0.01)
     assert rails["12V"] == pytest.approx(6.0)
     assert rails["5V"] == pytest.approx(4.0)
     assert rails["3V3"] == pytest.approx(2.5)
-    assert budget["torque_sums_nm"]["peak"] == pytest.approx(1277.0)
-    assert budget["torque_sums_nm"]["rated"] == pytest.approx(749.0)
+    assert budget["torque_sums_nm"]["peak"] == pytest.approx(1431.0)
+    assert budget["torque_sums_nm"]["rated"] == pytest.approx(833.0)
     assert budget["actuators_with_torque_specs"] == 14
 
 
@@ -145,9 +147,9 @@ def test_designed_power_segments_sized_by_ipc2221(budget):
     assert len(segments) == 6
     by_name = {s["name"]: s for s in segments}
     trunk = by_name["48V_trunk_F"]
-    assert trunk["width_mm"] == pytest.approx(6.454, abs=0.01)
+    assert trunk["width_mm"] == pytest.approx(7.444, abs=0.01)
     assert trunk["copper_oz"] == 2
-    assert trunk["current_a"] == pytest.approx(12.222, abs=0.01)
+    assert trunk["current_a"] == pytest.approx(13.555, abs=0.01)
     # Each routed rail is sized so its DESIGN current gives ~10 degC rise.
     for name in ("48V_trunk_F", "48V_trunk_B", "12V_rail_F", "5V_rail_F", "3V3_rail_B"):
         seg = by_name[name]

@@ -6,7 +6,7 @@
  "parity_score": 1.0,
  "part_count": 26,
  "passed": true,
- "pipeline_runtime_s": 0.61,
+ "pipeline_runtime_s": 0.661,
  "robot_type": "quadruped",
  "spec_name": "quadruped_q4_dog",
  "stages": {

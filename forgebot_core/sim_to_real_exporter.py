@@ -124,7 +124,9 @@ def _parse_urdf(urdf_xml):
     root_link = "pelvis_frame" if "pelvis_frame" in roots else (roots[0] if roots else None)
     return {"links": links, "joints": joints, "children": children,
             "root": root_link,
-            "revolute": [j for j in joints if j["type"] == "revolute"]}
+            # Actuated joints: revolute + continuous (wheels).
+            "revolute": [j for j in joints
+                         if j["type"] in ("revolute", "continuous")]}
 
 
 def _rpy_to_quat(roll, pitch, yaw):
@@ -187,6 +189,16 @@ def generate_mujoco_mjcf(spec, urdf_xml=None):
         part = parts_by_name.get(link_name)
         if part is None:
             return None  # axis-dummy frames carry no geometry
+        if "wheel" in str(link_name).lower():
+            # Wheel collider: cylinder with axle along +X (quat rotates
+            # MuJoCo's Z cylinder axis onto X), NOT a box.
+            dx, dy, dz = (float(v) for v in part["size_mm"])
+            radius = max(dy, dz) / 2000.0
+            half_len = dx / 2000.0
+            return (f'<geom name="geom_{_attr(link_name)}" type="cylinder" '
+                    f'size="{_num(radius)} {_num(half_len)}" '
+                    f'quat="0.707107 0 0.707107 0" '
+                    f'rgba="0.25 0.25 0.27 1" contype="1" conaffinity="1"/>')
         half = " ".join(_num(float(s) / 2000.0) for s in part["size_mm"])
         return (f'<geom name="geom_{_attr(link_name)}" type="box" size="{half}" '
                 f'rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>')
@@ -203,15 +215,22 @@ def generate_mujoco_mjcf(spec, urdf_xml=None):
         if joint is None and link_name == root_link \
                 and "base" not in link_name.lower():
             lines.append(f'{indent}  <freejoint name="root_freejoint"/>')
-        if joint is not None and joint["type"] == "revolute":
+        if joint is not None and joint["type"] in ("revolute", "continuous"):
             axis = " ".join(_num(v) for v in joint["axis"])
-            lo = joint["lower"] if joint["lower"] is not None else -3.14159
-            hi = joint["upper"] if joint["upper"] is not None else 3.14159
             effort = joint["effort"] if joint["effort"] else 50.0
-            lines.append(
-                f'{indent}  <joint name="{_attr(joint["name"])}" type="hinge" '
-                f'axis="{axis}" range="{_num(lo)} {_num(hi)}" limited="true" '
-                f'actuatorfrcrange="{_num(-effort)} {_num(effort)}"/>')
+            if joint["type"] == "continuous":
+                # Wheel: unlimited hinge (no range lock in sim either).
+                lines.append(
+                    f'{indent}  <joint name="{_attr(joint["name"])}" type="hinge" '
+                    f'axis="{axis}" limited="false" '
+                    f'actuatorfrcrange="{_num(-effort)} {_num(effort)}"/>')
+            else:
+                lo = joint["lower"] if joint["lower"] is not None else -3.14159
+                hi = joint["upper"] if joint["upper"] is not None else 3.14159
+                lines.append(
+                    f'{indent}  <joint name="{_attr(joint["name"])}" type="hinge" '
+                    f'axis="{axis}" range="{_num(lo)} {_num(hi)}" limited="true" '
+                    f'actuatorfrcrange="{_num(-effort)} {_num(effort)}"/>')
         lines.append(f"{indent}  {inertial_line(link_name)}")
         geom = geom_line(link_name)
         if geom:

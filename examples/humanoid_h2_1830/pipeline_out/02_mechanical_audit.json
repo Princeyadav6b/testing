@@ -184,16 +184,16 @@
     "tightening_torque_nm": 1.29
    },
    "M4": {
-    "count": 28,
+    "count": 20,
     "diameter_mm": 4.0,
-    "patterns": 7,
+    "patterns": 5,
     "pitch_mm": 0.7,
     "tightening_torque_nm": 2.95
    },
    "M5": {
-    "count": 24,
+    "count": 36,
     "diameter_mm": 5.0,
-    "patterns": 4,
+    "patterns": 6,
     "pitch_mm": 0.8,
     "tightening_torque_nm": 5.9
    },
@@ -220,13 +220,13 @@
    },
    {
     "bolt_circle_diameter_mm": 72.0,
-    "bolt_count": 4,
-    "bolt_size": "M4",
+    "bolt_count": 6,
+    "bolt_size": "M5",
     "part": "left_ankle_actuator",
-    "pitch_mm": 0.7,
+    "pitch_mm": 0.8,
     "role": "actuator_flange",
-    "thread_engagement_mm": 5.0,
-    "tightening_torque_nm": 2.95
+    "thread_engagement_mm": 6.25,
+    "tightening_torque_nm": 5.9
    },
    {
     "bolt_circle_diameter_mm": 91.0,
@@ -280,13 +280,13 @@
    },
    {
     "bolt_circle_diameter_mm": 72.0,
-    "bolt_count": 4,
-    "bolt_size": "M4",
+    "bolt_count": 6,
+    "bolt_size": "M5",
     "part": "right_ankle_actuator",
-    "pitch_mm": 0.7,
+    "pitch_mm": 0.8,
     "role": "actuator_flange",
-    "thread_engagement_mm": 5.0,
-    "tightening_torque_nm": 2.95
+    "thread_engagement_mm": 6.25,
+    "tightening_torque_nm": 5.9
    },
    {
     "bolt_circle_diameter_mm": 91.0,
@@ -509,7 +509,7 @@
     "tightening_torque_nm": 2.95
    }
   ],
-  "total_bolts": 136
+  "total_bolts": 140
  },
  "interference": {
   "checked_pairs": 1081,
@@ -544,6 +544,6 @@
   "enclosure_fit_failures": [],
   "floating_parts": [],
   "severe_interference_count": 0,
-  "total_fasteners": 136
+  "total_fasteners": 140
  }
 }

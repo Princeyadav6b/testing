@@ -58,7 +58,7 @@ release is **v11.0.0**.
 - **Day 2** parametric CAD: watertight meshes, OBJ/STL/URDF,
   connectivity/interference/enclosure-fit/DFM/fastener audits.
 - **Day 3** IPC-2221 power audit + 4-layer KiCad PCB/schematic,
-  BOM/CPL, geometric DRC (example board: 0 violations).
+  BOM/CPL, geometric DRC (internal geometric checks; native KiCad gate pending — Fix Sprint 3).
 - **Day 4** physics: gated joint torques, I²R thermals, battery
   sag/runtime, FEA yield/buckling/deflection, ZMP stability.
 - **Day 5** sim-to-real: MuJoCo MJCF, Isaac Lab 3.0 config,

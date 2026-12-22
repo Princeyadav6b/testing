@@ -91,8 +91,15 @@ _MATERIAL_TOP_HEX = {
     "copper": "#fbbf24",
 }
 
-_AXIS_VECTORS = {"roll": (1.0, 0.0, 0.0), "pitch": (0.0, 1.0, 0.0), "yaw": (0.0, 0.0, 1.0),
+# Spec convention: +X right/lateral, +Y forward, +Z up (right-handed).
+# pitch rotates about the lateral X axis, roll about forward Y, yaw about Z.
+# (Fix Sprint 1: pitch was previously mapped to Y, bending knees sideways.)
+_AXIS_VECTORS = {"pitch": (1.0, 0.0, 0.0), "roll": (0.0, 1.0, 0.0), "yaw": (0.0, 0.0, 1.0),
                  "x": (1.0, 0.0, 0.0), "y": (0.0, 1.0, 0.0), "z": (0.0, 0.0, 1.0)}
+
+
+def _is_wheel_part(part) -> bool:
+    return "wheel" in _token(part.get("name")) or _token(part.get("shape")) == "wheel"
 
 
 def _token(value):
@@ -565,8 +572,10 @@ def _geometry_element(part, tag):
         ET.SubElement(geom, "box", {"size": f"{dx:.6f} {dy:.6f} {dz:.6f}"})
     elif shape == "sphere":
         ET.SubElement(geom, "sphere", {"radius": f"{(dx + dy + dz) / 6.0:.6f}"})
-    elif shape == "wheel":
-        ET.SubElement(geom, "cylinder", {"radius": f"{(dx + dz) / 4.0:.6f}", "length": f"{dy:.6f}"})
+    elif shape == "wheel" or _is_wheel_part(part):
+        # Wheel: axle along +X, so thickness is the X size and the
+        # diameter is max(Y, Z) size (rover: 110 mm wide, 300 mm dia).
+        ET.SubElement(geom, "cylinder", {"radius": f"{max(dy, dz) / 2.0:.6f}", "length": f"{dx:.6f}"})
     elif shape == "actuator":
         ET.SubElement(geom, "cylinder", {"radius": f"{(dy + dz) / 4.0:.6f}", "length": f"{dx:.6f}"})
     else:  # cylinder, tube (vertical, axis Z in URDF convention)
@@ -576,8 +585,8 @@ def _geometry_element(part, tag):
 
 def _visual_origin_rpy(part):
     shape = _token(part.get("shape") or "box")
-    if shape == "wheel":
-        return "1.570796 0 0"      # cylinder Z axis -> Y (wheel axle)
+    if shape == "wheel" or _is_wheel_part(part):
+        return "0 1.570796 0"      # cylinder Z axis -> X (wheel axle, +Y forward)
     if shape == "actuator":
         return "0 1.570796 0"      # cylinder Z axis -> X (lateral joint axis)
     return "0 0 0"
@@ -668,19 +677,27 @@ def export_urdf(spec, path=None) -> str:
         for axis_pos, axis_name in enumerate(axes):
             is_last = axis_pos == len(axes) - 1
             child_here = child_link if is_last else _make_dummy_link()
+            # Wheels spin continuously about their axle (no position lock).
+            joint_type = "continuous" if _is_wheel_part(part) else "revolute"
             joint = ET.SubElement(robot, "joint", {
-                "name": _joint_name(f"{child_link}_joint_{axis_name}"), "type": "revolute"})
+                "name": _joint_name(f"{child_link}_joint_{axis_name}"), "type": joint_type})
             origin_xyz = delta_m if axis_pos == 0 else (0.0, 0.0, 0.0)
             ET.SubElement(joint, "origin", {
                 "xyz": f"{origin_xyz[0]:.6f} {origin_xyz[1]:.6f} {origin_xyz[2]:.6f}", "rpy": "0 0 0"})
             ET.SubElement(joint, "parent", {"link": current_parent})
             ET.SubElement(joint, "child", {"link": child_here})
-            ax, ay, az = _AXIS_VECTORS.get(axis_name, (0.0, 1.0, 0.0))
+            ax, ay, az = _AXIS_VECTORS.get(axis_name, (1.0, 0.0, 0.0))
             ET.SubElement(joint, "axis", {"xyz": f"{ax:.1f} {ay:.1f} {az:.1f}"})
             lower, upper, effort, velocity = _joint_limits(part, axis_name)
-            ET.SubElement(joint, "limit", {
-                "lower": f"{lower:.6f}", "upper": f"{upper:.6f}",
-                "effort": f"{effort:.6f}", "velocity": f"{velocity:.6f}"})
+            if joint_type == "continuous":
+                # Continuous joints have no position limits (±2.6 rad lock
+                # would stop a wheel rolling); keep effort/velocity only.
+                ET.SubElement(joint, "limit", {
+                    "effort": f"{effort:.6f}", "velocity": f"{velocity:.6f}"})
+            else:
+                ET.SubElement(joint, "limit", {
+                    "lower": f"{lower:.6f}", "upper": f"{upper:.6f}",
+                    "effort": f"{effort:.6f}", "velocity": f"{velocity:.6f}"})
             current_parent = child_here
 
     ET.indent(robot, space="  ")

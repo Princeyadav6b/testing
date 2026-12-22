@@ -13,18 +13,18 @@
       <inertial pos="0 0 0" mass="9.5" diaginertia="0.658666667 0.502866667 1.070333333"/>
       <geom name="geom_chassis_frame" type="box" size="0.38 0.44 0.12" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
       <body name="left_rear_wheel_drive" pos="-0.42 -0.32 -0.21">
-        <joint name="left_rear_wheel_drive_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-85 85"/>
+        <joint name="left_rear_wheel_drive_joint_pitch" type="hinge" axis="1 0 0" limited="false" actuatorfrcrange="-85 85"/>
         <inertial pos="0 0 0" mass="3.9" diaginertia="0.0511875 0.032199375 0.024886875"/>
-        <geom name="geom_left_rear_wheel_drive" type="box" size="0.055 0.15 0.15" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        <geom name="geom_left_rear_wheel_drive" type="cylinder" size="0.15 0.055" quat="0.707107 0 0.707107 0" rgba="0.25 0.25 0.27 1" contype="1" conaffinity="1"/>
         <body name="rear_panel_shell" pos="0.42 -0.132 0.23">
           <inertial pos="0 0 0" mass="1.8" diaginertia="0.006135 0.08376 0.077895"/>
           <geom name="geom_rear_panel_shell" type="box" size="0.36 0.015 0.1" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
         </body>
       </body>
       <body name="right_rear_wheel_drive" pos="0.42 -0.32 -0.21">
-        <joint name="right_rear_wheel_drive_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-85 85"/>
+        <joint name="right_rear_wheel_drive_joint_pitch" type="hinge" axis="1 0 0" limited="false" actuatorfrcrange="-85 85"/>
         <inertial pos="0 0 0" mass="3.9" diaginertia="0.0511875 0.032199375 0.024886875"/>
-        <geom name="geom_right_rear_wheel_drive" type="box" size="0.055 0.15 0.15" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        <geom name="geom_right_rear_wheel_drive" type="cylinder" size="0.15 0.055" quat="0.707107 0 0.707107 0" rgba="0.25 0.25 0.27 1" contype="1" conaffinity="1"/>
       </body>
       <body name="chassis_shell_top" pos="0 0 0.145">
         <inertial pos="0 0 0" mass="3.2" diaginertia="0.171333333 0.131333333 0.301333333"/>
@@ -34,14 +34,14 @@
         <inertial pos="0 0 0" mass="2.2" diaginertia="0.0033 0.092473333 0.090493333"/>
         <geom name="geom_front_bumper_frame" type="box" size="0.35 0.03 0.06" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
         <body name="left_front_wheel_drive" pos="-0.42 -0.14 -0.18">
-          <joint name="left_front_wheel_drive_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-85 85"/>
+          <joint name="left_front_wheel_drive_joint_pitch" type="hinge" axis="1 0 0" limited="false" actuatorfrcrange="-85 85"/>
           <inertial pos="0 0 0" mass="3.9" diaginertia="0.0511875 0.032199375 0.024886875"/>
-          <geom name="geom_left_front_wheel_drive" type="box" size="0.055 0.15 0.15" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+          <geom name="geom_left_front_wheel_drive" type="cylinder" size="0.15 0.055" quat="0.707107 0 0.707107 0" rgba="0.25 0.25 0.27 1" contype="1" conaffinity="1"/>
         </body>
         <body name="right_front_wheel_drive" pos="0.42 -0.14 -0.18">
-          <joint name="right_front_wheel_drive_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-85 85"/>
+          <joint name="right_front_wheel_drive_joint_pitch" type="hinge" axis="1 0 0" limited="false" actuatorfrcrange="-85 85"/>
           <inertial pos="0 0 0" mass="3.9" diaginertia="0.0511875 0.032199375 0.024886875"/>
-          <geom name="geom_right_front_wheel_drive" type="box" size="0.055 0.15 0.15" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+          <geom name="geom_right_front_wheel_drive" type="cylinder" size="0.15 0.055" quat="0.707107 0 0.707107 0" rgba="0.25 0.25 0.27 1" contype="1" conaffinity="1"/>
         </body>
         <body name="chassis_pcb" pos="0 -0.13 0.04">
           <inertial pos="0 0 0" mass="0.8" diaginertia="0.001513067 0.00366 0.002173067"/>

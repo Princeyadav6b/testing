@@ -168,7 +168,10 @@ def test_pipeline_day2_artifacts(pipelines):
         assert audit["passed"] is True
         urdf_path = out / f"02_{robot}.urdf"
         root = ET.fromstring(urdf_path.read_text(encoding="utf-8"))
-        rev = [j for j in root.findall("joint") if j.get("type") == "revolute"]
+        # Actuated joints: revolute (legs/arms) + continuous (rover wheels,
+        # Fix Sprint 1 — wheels must not be position-locked revolutes).
+        rev = [j for j in root.findall("joint")
+               if j.get("type") in ("revolute", "continuous")]
         assert len(rev) == EXPECTED_DOF[robot]
         assert (out / f"02_{robot}.obj").stat().st_size > 0
         assert (out / f"02_{robot}.stl").stat().st_size > 0

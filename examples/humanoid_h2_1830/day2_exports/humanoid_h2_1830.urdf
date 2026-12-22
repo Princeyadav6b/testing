@@ -1,0 +1,1460 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="humanoid_h2_1830">
+  <material name="carbon_fiber">
+    <color rgba="0.3922 0.4549 0.5451 1" />
+  </material>
+  <material name="gunmetal">
+    <color rgba="0.5804 0.6392 0.7216 1" />
+  </material>
+  <material name="pearl_titanium">
+    <color rgba="0.9725 0.9804 0.9882 1" />
+  </material>
+  <material name="anodized_orange">
+    <color rgba="0.9922 0.7294 0.4549 1" />
+  </material>
+  <material name="pcb_green">
+    <color rgba="0.5255 0.9373 0.6745 1" />
+  </material>
+  <material name="battery_emerald">
+    <color rgba="0.4314 0.9059 0.7176 1" />
+  </material>
+  <material name="cyan_sensor">
+    <color rgba="0.6471 0.9529 0.9882 1" />
+  </material>
+  <link name="left_foot_shell">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.150000" />
+      <inertia ixx="0.007225833333" ixy="0" ixz="0" iyy="0.001506979167" iyz="0" izz="0.008253645833" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.115000 0.270000 0.050000" />
+      </geometry>
+      <material name="carbon_fiber" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.115000 0.270000 0.050000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_ankle_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.950000" />
+      <inertia ixx="0.0023096875" ixy="0" ixz="0" iyy="0.002507604167" iyz="0" izz="0.001385416667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.067500" length="0.100000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.067500" length="0.100000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_shin_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.850000" />
+      <inertia ixx="0.01782552083" ixy="0" ixz="0" iyy="0.01782552083" iyz="0" izz="0.004077708333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.115000 0.115000 0.320000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.115000 0.115000 0.320000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_shin_shell">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.750000" />
+      <inertia ixx="0.0053125" ixy="0" ixz="0" iyy="0.0063125" iyz="0" izz="0.0011125" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.130000 0.030000 0.290000" />
+      </geometry>
+      <material name="pearl_titanium" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.130000 0.030000 0.290000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_knee_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.450000" />
+      <inertia ixx="0.002512578125" ixy="0" ixz="0" iyy="0.002984583333" iyz="0" izz="0.003304036458" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.058750" length="0.125000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.058750" length="0.125000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_thigh_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.350000" />
+      <inertia ixx="0.02545833333" ixy="0" ixz="0" iyy="0.02545833333" iyz="0" izz="0.00564" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.120000 0.120000 0.340000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.120000 0.120000 0.340000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_thigh_shell">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.950000" />
+      <inertia ixx="0.007679166667" ixy="0" ixz="0" iyy="0.009115566667" iyz="0" izz="0.0015789" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.138000 0.030000 0.310000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.138000 0.030000 0.310000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_hip_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.100000" />
+      <inertia ixx="0.00434765625" ixy="0" ixz="0" iyy="0.0052675" iyz="0" izz="0.00643890625" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.063750" length="0.145000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.063750" length="0.145000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_foot_shell">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.150000" />
+      <inertia ixx="0.007225833333" ixy="0" ixz="0" iyy="0.001506979167" iyz="0" izz="0.008253645833" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.115000 0.270000 0.050000" />
+      </geometry>
+      <material name="carbon_fiber" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.115000 0.270000 0.050000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_ankle_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.950000" />
+      <inertia ixx="0.0023096875" ixy="0" ixz="0" iyy="0.002507604167" iyz="0" izz="0.001385416667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.067500" length="0.100000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.067500" length="0.100000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_shin_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.850000" />
+      <inertia ixx="0.01782552083" ixy="0" ixz="0" iyy="0.01782552083" iyz="0" izz="0.004077708333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.115000 0.115000 0.320000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.115000 0.115000 0.320000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_shin_shell">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.750000" />
+      <inertia ixx="0.0053125" ixy="0" ixz="0" iyy="0.0063125" iyz="0" izz="0.0011125" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.130000 0.030000 0.290000" />
+      </geometry>
+      <material name="pearl_titanium" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.130000 0.030000 0.290000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_knee_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.450000" />
+      <inertia ixx="0.002512578125" ixy="0" ixz="0" iyy="0.002984583333" iyz="0" izz="0.003304036458" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.058750" length="0.125000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.058750" length="0.125000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_thigh_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.350000" />
+      <inertia ixx="0.02545833333" ixy="0" ixz="0" iyy="0.02545833333" iyz="0" izz="0.00564" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.120000 0.120000 0.340000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.120000 0.120000 0.340000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_thigh_shell">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.950000" />
+      <inertia ixx="0.007679166667" ixy="0" ixz="0" iyy="0.009115566667" iyz="0" izz="0.0015789" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.138000 0.030000 0.310000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.138000 0.030000 0.310000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_hip_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.100000" />
+      <inertia ixx="0.00434765625" ixy="0" ixz="0" iyy="0.0052675" iyz="0" izz="0.00643890625" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.063750" length="0.145000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.063750" length="0.145000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_shoulder_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.800000" />
+      <inertia ixx="0.0048965625" ixy="0" ixz="0" iyy="0.007125" iyz="0" izz="0.0069590625" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.073750" length="0.175000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.073750" length="0.175000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_upperarm_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.300000" />
+      <inertia ixx="0.006437708333" ixy="0" ixz="0" iyy="0.006437708333" iyz="0" izz="0.00238875" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.105000 0.105000 0.220000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.105000 0.105000 0.220000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_upperarm_shell">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.600000" />
+      <inertia ixx="0.00194045" ixy="0" ixz="0" iyy="0.00262125" iyz="0" izz="0.0007592" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.120000 0.028000 0.195000" />
+      </geometry>
+      <material name="pearl_titanium" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.120000 0.028000 0.195000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_elbow_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.050000" />
+      <inertia ixx="0.0014503125" ixy="0" ixz="0" iyy="0.001715" iyz="0" izz="0.0018528125" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.052500" length="0.110000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.052500" length="0.110000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_forearm_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.050000" />
+      <inertia ixx="0.0071684375" ixy="0" ixz="0" iyy="0.0071684375" iyz="0" izz="0.001579375" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.095000 0.095000 0.270000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.095000 0.095000 0.270000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_forearm_shell">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.550000" />
+      <inertia ixx="0.002675933333" ixy="0" ixz="0" iyy="0.003194583333" iyz="0" izz="0.0005905166667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.110000 0.028000 0.240000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.110000 0.028000 0.240000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_wrist_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.650000" />
+      <inertia ixx="0.0006436625" ixy="0" ixz="0" iyy="0.0007485291667" iyz="0" izz="0.0007340666667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.044500" length="0.088000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.044500" length="0.088000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_hand_gripper">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.450000" />
+      <inertia ixx="0.001021875" ixy="0" ixz="0" iyy="0.0006985875" iyz="0" izz="0.0010435875" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.098000 0.135000 0.095000" />
+      </geometry>
+      <material name="carbon_fiber" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.098000 0.135000 0.095000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_shoulder_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.800000" />
+      <inertia ixx="0.0048965625" ixy="0" ixz="0" iyy="0.007125" iyz="0" izz="0.0069590625" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.073750" length="0.175000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.073750" length="0.175000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_upperarm_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.300000" />
+      <inertia ixx="0.006437708333" ixy="0" ixz="0" iyy="0.006437708333" iyz="0" izz="0.00238875" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.105000 0.105000 0.220000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.105000 0.105000 0.220000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_upperarm_shell">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.600000" />
+      <inertia ixx="0.00194045" ixy="0" ixz="0" iyy="0.00262125" iyz="0" izz="0.0007592" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.120000 0.028000 0.195000" />
+      </geometry>
+      <material name="pearl_titanium" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.120000 0.028000 0.195000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_elbow_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.050000" />
+      <inertia ixx="0.0014503125" ixy="0" ixz="0" iyy="0.001715" iyz="0" izz="0.0018528125" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.052500" length="0.110000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.052500" length="0.110000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_forearm_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.050000" />
+      <inertia ixx="0.0071684375" ixy="0" ixz="0" iyy="0.0071684375" iyz="0" izz="0.001579375" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.095000 0.095000 0.270000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.095000 0.095000 0.270000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_forearm_shell">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.550000" />
+      <inertia ixx="0.002675933333" ixy="0" ixz="0" iyy="0.003194583333" iyz="0" izz="0.0005905166667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.110000 0.028000 0.240000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.110000 0.028000 0.240000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_wrist_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.650000" />
+      <inertia ixx="0.0006436625" ixy="0" ixz="0" iyy="0.0007485291667" iyz="0" izz="0.0007340666667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.044500" length="0.088000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.044500" length="0.088000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_hand_gripper">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.450000" />
+      <inertia ixx="0.001021875" ixy="0" ixz="0" iyy="0.0006985875" iyz="0" izz="0.0010435875" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.098000 0.135000 0.095000" />
+      </geometry>
+      <material name="carbon_fiber" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.098000 0.135000 0.095000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="pelvis_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="3.200000" />
+      <inertia ixx="0.01698666667" ixy="0" ixz="0" iyy="0.03605333333" iyz="0" izz="0.04258666667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.340000 0.210000 0.140000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.340000 0.210000 0.140000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="waist_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.400000" />
+      <inertia ixx="0.00663375" ixy="0" ixz="0" iyy="0.011625" iyz="0" izz="0.01525875" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.071250" length="0.225000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.071250" length="0.225000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="torso_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="3.800000" />
+      <inertia ixx="0.02675833333" ixy="0" ixz="0" iyy="0.04382666667" iyz="0" izz="0.03993166667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.300000 0.190000 0.220000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.300000 0.190000 0.220000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="torso_shell_front">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.600000" />
+      <inertia ixx="0.008157466667" ixy="0" ixz="0" iyy="0.02387333333" iyz="0" izz="0.01602413333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.345000 0.034000 0.245000" />
+      </geometry>
+      <material name="pearl_titanium" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.345000 0.034000 0.245000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="torso_shell_back">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.200000" />
+      <inertia ixx="0.0061181" ixy="0" ixz="0" iyy="0.017905" iyz="0" izz="0.0120181" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.345000 0.034000 0.245000" />
+      </geometry>
+      <material name="carbon_fiber" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.345000 0.034000 0.245000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="chest_pcb">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.850000" />
+      <inertia ixx="0.002210070833" ixy="0" ixz="0" iyy="0.006421041667" iyz="0" izz="0.004292570833" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.245000 0.024000 0.175000" />
+      </geometry>
+      <material name="pcb_green" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.245000 0.024000 0.175000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="main_battery">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="4.500000" />
+      <inertia ixx="0.011821875" ixy="0" ixz="0" iyy="0.024196875" iyz="0" izz="0.01914375" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.205000 0.095000 0.150000" />
+      </geometry>
+      <material name="battery_emerald" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.205000 0.095000 0.150000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="imu_sensor_pod">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.250000" />
+      <inertia ixx="0.0001024" ixy="0" ixz="0" iyy="0.0001024" iyz="0" izz="0.0001024" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.032000" />
+      </geometry>
+      <material name="cyan_sensor" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.032000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="neck_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.900000" />
+      <inertia ixx="0.00123890625" ixy="0" ixz="0" iyy="0.001531875" iyz="0" izz="0.00205078125" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.051250" length="0.125000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.051250" length="0.125000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="head_shell">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.900000" />
+      <inertia ixx="0.01363645833" ixy="0" ixz="0" iyy="0.01430145833" iyz="0" izz="0.01397291667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.215000 0.205000 0.210000" />
+      </geometry>
+      <material name="pearl_titanium" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.215000 0.205000 0.210000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="head_sensor_bar">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.550000" />
+      <inertia ixx="0.0001851666667" ixy="0" ixz="0" iyy="0.001557829167" iyz="0" izz="0.001434629167" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.175000 0.026000 0.058000" />
+      </geometry>
+      <material name="cyan_sensor" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.175000 0.026000 0.058000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="head_lidar_puck">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.450000" />
+      <inertia ixx="0.000612853125" ixy="0" ixz="0" iyy="0.000612853125" iyz="0" izz="0.00087890625" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.062500" length="0.068000" />
+      </geometry>
+      <material name="cyan_sensor" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.062500" length="0.068000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="backpack_battery">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.800000" />
+      <inertia ixx="0.01021743333" ixy="0" ixz="0" iyy="0.02161833333" iyz="0" izz="0.0122241" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.225000 0.042000 0.205000" />
+      </geometry>
+      <material name="battery_emerald" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.225000 0.042000 0.205000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="cooling_fan_unit">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.600000" />
+      <inertia ixx="0.0008346875" ixy="0" ixz="0" iyy="0.0008346875" iyz="0" izz="0.001366875" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.067500" length="0.055000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.067500" length="0.055000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="cable_harness_torso">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.400000" />
+      <inertia ixx="0.00306105204" ixy="0" ixz="0" iyy="0.00306105204" iyz="0" izz="0.00012210408" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.021000" length="0.300000" />
+      </geometry>
+      <material name="carbon_fiber" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.021000" length="0.300000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_foot_shell_joint" type="fixed">
+    <origin xyz="0.000000 0.035000 -0.110000" rpy="0 0 0" />
+    <parent link="left_ankle_actuator" />
+    <child link="left_foot_shell" />
+  </joint>
+  <link name="axis_dummy_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="left_ankle_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 -0.225000" rpy="0 0 0" />
+    <parent link="left_shin_frame" />
+    <child link="axis_dummy_1" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="28.000000" velocity="2.500000" />
+  </joint>
+  <joint name="left_ankle_actuator_joint_roll" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_1" />
+    <child link="left_ankle_actuator" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="28.000000" velocity="2.500000" />
+  </joint>
+  <joint name="left_shin_frame_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 -0.215000" rpy="0 0 0" />
+    <parent link="left_knee_actuator" />
+    <child link="left_shin_frame" />
+  </joint>
+  <joint name="left_shin_shell_joint" type="fixed">
+    <origin xyz="0.000000 0.068000 0.000000" rpy="0 0 0" />
+    <parent link="left_shin_frame" />
+    <child link="left_shin_shell" />
+  </joint>
+  <joint name="left_knee_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 -0.225000" rpy="0 0 0" />
+    <parent link="left_thigh_frame" />
+    <child link="left_knee_actuator" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="0.000000" upper="2.400000" effort="145.000000" velocity="2.500000" />
+  </joint>
+  <joint name="left_thigh_frame_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 -0.225000" rpy="0 0 0" />
+    <parent link="left_hip_actuator" />
+    <child link="left_thigh_frame" />
+  </joint>
+  <joint name="left_thigh_shell_joint" type="fixed">
+    <origin xyz="0.000000 0.068000 0.000000" rpy="0 0 0" />
+    <parent link="left_thigh_frame" />
+    <child link="left_thigh_shell" />
+  </joint>
+  <link name="axis_dummy_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="left_hip_actuator_joint_roll" type="revolute">
+    <origin xyz="-0.110000 0.000000 -0.125000" rpy="0 0 0" />
+    <parent link="pelvis_frame" />
+    <child link="axis_dummy_2" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="185.000000" velocity="2.500000" />
+  </joint>
+  <link name="axis_dummy_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="left_hip_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_2" />
+    <child link="axis_dummy_3" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="185.000000" velocity="2.500000" />
+  </joint>
+  <joint name="left_hip_actuator_joint_yaw" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_3" />
+    <child link="left_hip_actuator" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-3.000000" upper="3.000000" effort="185.000000" velocity="2.500000" />
+  </joint>
+  <joint name="right_foot_shell_joint" type="fixed">
+    <origin xyz="0.000000 0.035000 -0.110000" rpy="0 0 0" />
+    <parent link="right_ankle_actuator" />
+    <child link="right_foot_shell" />
+  </joint>
+  <link name="axis_dummy_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="right_ankle_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 -0.225000" rpy="0 0 0" />
+    <parent link="right_shin_frame" />
+    <child link="axis_dummy_4" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="28.000000" velocity="2.500000" />
+  </joint>
+  <joint name="right_ankle_actuator_joint_roll" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_4" />
+    <child link="right_ankle_actuator" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="28.000000" velocity="2.500000" />
+  </joint>
+  <joint name="right_shin_frame_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 -0.215000" rpy="0 0 0" />
+    <parent link="right_knee_actuator" />
+    <child link="right_shin_frame" />
+  </joint>
+  <joint name="right_shin_shell_joint" type="fixed">
+    <origin xyz="0.000000 0.068000 0.000000" rpy="0 0 0" />
+    <parent link="right_shin_frame" />
+    <child link="right_shin_shell" />
+  </joint>
+  <joint name="right_knee_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 -0.225000" rpy="0 0 0" />
+    <parent link="right_thigh_frame" />
+    <child link="right_knee_actuator" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="0.000000" upper="2.400000" effort="145.000000" velocity="2.500000" />
+  </joint>
+  <joint name="right_thigh_frame_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 -0.225000" rpy="0 0 0" />
+    <parent link="right_hip_actuator" />
+    <child link="right_thigh_frame" />
+  </joint>
+  <joint name="right_thigh_shell_joint" type="fixed">
+    <origin xyz="0.000000 0.068000 0.000000" rpy="0 0 0" />
+    <parent link="right_thigh_frame" />
+    <child link="right_thigh_shell" />
+  </joint>
+  <link name="axis_dummy_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="right_hip_actuator_joint_roll" type="revolute">
+    <origin xyz="0.110000 0.000000 -0.125000" rpy="0 0 0" />
+    <parent link="pelvis_frame" />
+    <child link="axis_dummy_5" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="185.000000" velocity="2.500000" />
+  </joint>
+  <link name="axis_dummy_6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="right_hip_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_5" />
+    <child link="axis_dummy_6" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="185.000000" velocity="2.500000" />
+  </joint>
+  <joint name="right_hip_actuator_joint_yaw" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_6" />
+    <child link="right_hip_actuator" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-3.000000" upper="3.000000" effort="185.000000" velocity="2.500000" />
+  </joint>
+  <link name="axis_dummy_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="left_shoulder_actuator_joint_roll" type="revolute">
+    <origin xyz="-0.238000 0.008000 0.070000" rpy="0 0 0" />
+    <parent link="torso_frame" />
+    <child link="axis_dummy_7" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="95.000000" velocity="2.500000" />
+  </joint>
+  <link name="axis_dummy_8">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="left_shoulder_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_7" />
+    <child link="axis_dummy_8" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="95.000000" velocity="2.500000" />
+  </joint>
+  <joint name="left_shoulder_actuator_joint_yaw" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_8" />
+    <child link="left_shoulder_actuator" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-3.000000" upper="3.000000" effort="95.000000" velocity="2.500000" />
+  </joint>
+  <joint name="left_upperarm_frame_joint" type="fixed">
+    <origin xyz="-0.062000 0.000000 -0.130000" rpy="0 0 0" />
+    <parent link="left_shoulder_actuator" />
+    <child link="left_upperarm_frame" />
+  </joint>
+  <joint name="left_upperarm_shell_joint" type="fixed">
+    <origin xyz="0.000000 0.058000 0.000000" rpy="0 0 0" />
+    <parent link="left_upperarm_frame" />
+    <child link="left_upperarm_shell" />
+  </joint>
+  <joint name="left_elbow_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 -0.155000" rpy="0 0 0" />
+    <parent link="left_upperarm_frame" />
+    <child link="left_elbow_actuator" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="0.000000" upper="2.400000" effort="65.000000" velocity="2.500000" />
+  </joint>
+  <joint name="left_forearm_frame_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 -0.185000" rpy="0 0 0" />
+    <parent link="left_elbow_actuator" />
+    <child link="left_forearm_frame" />
+  </joint>
+  <joint name="left_forearm_shell_joint" type="fixed">
+    <origin xyz="0.000000 0.053000 0.000000" rpy="0 0 0" />
+    <parent link="left_forearm_frame" />
+    <child link="left_forearm_shell" />
+  </joint>
+  <link name="axis_dummy_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="left_wrist_actuator_joint_roll" type="revolute">
+    <origin xyz="0.000000 0.000000 -0.175000" rpy="0 0 0" />
+    <parent link="left_forearm_frame" />
+    <child link="axis_dummy_9" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="22.000000" velocity="2.500000" />
+  </joint>
+  <link name="axis_dummy_10">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="left_wrist_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_9" />
+    <child link="axis_dummy_10" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="22.000000" velocity="2.500000" />
+  </joint>
+  <joint name="left_wrist_actuator_joint_yaw" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_10" />
+    <child link="left_wrist_actuator" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-3.000000" upper="3.000000" effort="22.000000" velocity="2.500000" />
+  </joint>
+  <joint name="left_hand_gripper_joint" type="fixed">
+    <origin xyz="0.000000 0.012000 -0.090000" rpy="0 0 0" />
+    <parent link="left_wrist_actuator" />
+    <child link="left_hand_gripper" />
+  </joint>
+  <link name="axis_dummy_11">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="right_shoulder_actuator_joint_roll" type="revolute">
+    <origin xyz="0.238000 0.008000 0.070000" rpy="0 0 0" />
+    <parent link="torso_frame" />
+    <child link="axis_dummy_11" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="95.000000" velocity="2.500000" />
+  </joint>
+  <link name="axis_dummy_12">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="right_shoulder_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_11" />
+    <child link="axis_dummy_12" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="95.000000" velocity="2.500000" />
+  </joint>
+  <joint name="right_shoulder_actuator_joint_yaw" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_12" />
+    <child link="right_shoulder_actuator" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-3.000000" upper="3.000000" effort="95.000000" velocity="2.500000" />
+  </joint>
+  <joint name="right_upperarm_frame_joint" type="fixed">
+    <origin xyz="0.062000 0.000000 -0.130000" rpy="0 0 0" />
+    <parent link="right_shoulder_actuator" />
+    <child link="right_upperarm_frame" />
+  </joint>
+  <joint name="right_upperarm_shell_joint" type="fixed">
+    <origin xyz="0.000000 0.058000 0.000000" rpy="0 0 0" />
+    <parent link="right_upperarm_frame" />
+    <child link="right_upperarm_shell" />
+  </joint>
+  <joint name="right_elbow_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 -0.155000" rpy="0 0 0" />
+    <parent link="right_upperarm_frame" />
+    <child link="right_elbow_actuator" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="0.000000" upper="2.400000" effort="65.000000" velocity="2.500000" />
+  </joint>
+  <joint name="right_forearm_frame_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 -0.185000" rpy="0 0 0" />
+    <parent link="right_elbow_actuator" />
+    <child link="right_forearm_frame" />
+  </joint>
+  <joint name="right_forearm_shell_joint" type="fixed">
+    <origin xyz="0.000000 0.053000 0.000000" rpy="0 0 0" />
+    <parent link="right_forearm_frame" />
+    <child link="right_forearm_shell" />
+  </joint>
+  <link name="axis_dummy_13">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="right_wrist_actuator_joint_roll" type="revolute">
+    <origin xyz="0.000000 0.000000 -0.175000" rpy="0 0 0" />
+    <parent link="right_forearm_frame" />
+    <child link="axis_dummy_13" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="22.000000" velocity="2.500000" />
+  </joint>
+  <link name="axis_dummy_14">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="right_wrist_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_13" />
+    <child link="axis_dummy_14" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="22.000000" velocity="2.500000" />
+  </joint>
+  <joint name="right_wrist_actuator_joint_yaw" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_14" />
+    <child link="right_wrist_actuator" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-3.000000" upper="3.000000" effort="22.000000" velocity="2.500000" />
+  </joint>
+  <joint name="right_hand_gripper_joint" type="fixed">
+    <origin xyz="0.000000 0.012000 -0.090000" rpy="0 0 0" />
+    <parent link="right_wrist_actuator" />
+    <child link="right_hand_gripper" />
+  </joint>
+  <link name="axis_dummy_15">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="waist_actuator_joint_yaw" type="revolute">
+    <origin xyz="0.000000 0.000000 0.120000" rpy="0 0 0" />
+    <parent link="pelvis_frame" />
+    <child link="axis_dummy_15" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-3.000000" upper="3.000000" effort="165.000000" velocity="2.500000" />
+  </joint>
+  <link name="axis_dummy_16">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="waist_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_15" />
+    <child link="axis_dummy_16" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="165.000000" velocity="2.500000" />
+  </joint>
+  <joint name="waist_actuator_joint_roll" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_16" />
+    <child link="waist_actuator" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="165.000000" velocity="2.500000" />
+  </joint>
+  <joint name="torso_frame_joint" type="fixed">
+    <origin xyz="0.000000 -0.008000 0.160000" rpy="0 0 0" />
+    <parent link="waist_actuator" />
+    <child link="torso_frame" />
+  </joint>
+  <joint name="torso_shell_front_joint" type="fixed">
+    <origin xyz="0.000000 0.112000 0.005000" rpy="0 0 0" />
+    <parent link="torso_frame" />
+    <child link="torso_shell_front" />
+  </joint>
+  <joint name="torso_shell_back_joint" type="fixed">
+    <origin xyz="0.000000 -0.108000 0.005000" rpy="0 0 0" />
+    <parent link="torso_frame" />
+    <child link="torso_shell_back" />
+  </joint>
+  <joint name="chest_pcb_joint" type="fixed">
+    <origin xyz="0.000000 0.050000 0.035000" rpy="0 0 0" />
+    <parent link="torso_frame" />
+    <child link="chest_pcb" />
+  </joint>
+  <joint name="main_battery_joint" type="fixed">
+    <origin xyz="0.000000 -0.030000 -0.030000" rpy="0 0 0" />
+    <parent link="torso_frame" />
+    <child link="main_battery" />
+  </joint>
+  <joint name="imu_sensor_pod_joint" type="fixed">
+    <origin xyz="0.000000 0.126000 0.060000" rpy="0 0 0" />
+    <parent link="torso_frame" />
+    <child link="imu_sensor_pod" />
+  </joint>
+  <link name="axis_dummy_17">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="neck_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.000000 0.008000 0.150000" rpy="0 0 0" />
+    <parent link="torso_frame" />
+    <child link="axis_dummy_17" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="32.000000" velocity="2.500000" />
+  </joint>
+  <joint name="neck_actuator_joint_yaw" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_17" />
+    <child link="neck_actuator" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-3.000000" upper="3.000000" effort="32.000000" velocity="2.500000" />
+  </joint>
+  <joint name="head_shell_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 0.575000" rpy="0 0 0" />
+    <parent link="pelvis_frame" />
+    <child link="head_shell" />
+  </joint>
+  <joint name="head_sensor_bar_joint" type="fixed">
+    <origin xyz="0.000000 0.112000 0.037000" rpy="0 0 0" />
+    <parent link="head_shell" />
+    <child link="head_sensor_bar" />
+  </joint>
+  <joint name="head_lidar_puck_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 0.071000" rpy="0 0 0" />
+    <parent link="head_shell" />
+    <child link="head_lidar_puck" />
+  </joint>
+  <joint name="backpack_battery_joint" type="fixed">
+    <origin xyz="0.000000 -0.154000 0.005000" rpy="0 0 0" />
+    <parent link="torso_frame" />
+    <child link="backpack_battery" />
+  </joint>
+  <joint name="cooling_fan_unit_joint" type="fixed">
+    <origin xyz="0.132000 -0.074000 0.080000" rpy="0 0 0" />
+    <parent link="torso_frame" />
+    <child link="cooling_fan_unit" />
+  </joint>
+  <joint name="cable_harness_torso_joint" type="fixed">
+    <origin xyz="-0.142000 -0.055000 -0.010000" rpy="0 0 0" />
+    <parent link="right_upperarm_frame" />
+    <child link="cable_harness_torso" />
+  </joint>
+</robot>

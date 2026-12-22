@@ -1,7 +1,7 @@
 {
   "schema": "forgebot-os.robot_spec.v1",
   "name": "humanoid_h2_1830",
-  "title": "ForgeBot H2 Humanoid — 1,830 mm Bipedal Assembly",
+  "title": "ForgeBot H2 Humanoid \u2014 1,830 mm Bipedal Assembly",
   "archetype": "humanoid",
   "units": "mm",
   "coordinate_frame": {
@@ -29,52 +29,1173 @@
     }
   },
   "parts": [
-    {"name": "left_foot_shell", "category": "shell", "subsystem": "legs", "layer": "shell", "shape": "box", "material": "carbon_fiber", "pos_mm": [-110, 35, 25], "size_mm": [115, 270, 50], "mass_kg": 1.15, "dof_info": {"dof": 0}, "description": "Left foot shell / sole plate (toe toward +Y)."},
-    {"name": "left_ankle_actuator", "category": "actuator", "subsystem": "legs", "layer": "internal", "shape": "actuator", "material": "gunmetal", "pos_mm": [-110, 0, 120], "size_mm": [100, 100, 140], "mass_kg": 0.95, "dof_info": {"dof": 2, "axes": ["pitch", "roll"], "torque_nm_peak": 28, "torque_nm_rated": 18}, "description": "Left ankle 2-DOF actuator (pitch + roll)."},
-    {"name": "left_shin_frame", "category": "frame", "subsystem": "legs", "layer": "frame", "shape": "box", "material": "gunmetal", "pos_mm": [-110, 0, 360], "size_mm": [115, 115, 320], "mass_kg": 1.85, "dof_info": {"dof": 0}, "description": "Left shin structural frame."},
-    {"name": "left_shin_shell", "category": "shell", "subsystem": "legs", "layer": "shell", "shape": "box", "material": "pearl_titanium", "pos_mm": [-110, 68, 360], "size_mm": [130, 30, 290], "mass_kg": 0.75, "dof_info": {"dof": 0}, "description": "Left shin front shell panel (fades in X-Ray mode)."},
-    {"name": "left_knee_actuator", "category": "actuator", "subsystem": "legs", "layer": "internal", "shape": "actuator", "material": "anodized_orange", "pos_mm": [-110, 0, 575], "size_mm": [125, 125, 110], "mass_kg": 1.45, "dof_info": {"dof": 1, "axes": ["pitch"], "torque_nm_peak": 145, "torque_nm_rated": 85}, "description": "Left knee pitch actuator."},
-    {"name": "left_thigh_frame", "category": "frame", "subsystem": "legs", "layer": "frame", "shape": "box", "material": "gunmetal", "pos_mm": [-110, 0, 800], "size_mm": [120, 120, 340], "mass_kg": 2.35, "dof_info": {"dof": 0}, "description": "Left thigh structural frame."},
-    {"name": "left_thigh_shell", "category": "shell", "subsystem": "legs", "layer": "shell", "shape": "box", "material": "anodized_orange", "pos_mm": [-110, 68, 800], "size_mm": [138, 30, 310], "mass_kg": 0.95, "dof_info": {"dof": 0}, "description": "Left thigh front shell panel."},
-    {"name": "left_hip_actuator", "category": "actuator", "subsystem": "legs", "layer": "internal", "shape": "actuator", "material": "anodized_orange", "pos_mm": [-110, 0, 1025], "size_mm": [145, 145, 110], "mass_kg": 2.1, "dof_info": {"dof": 3, "axes": ["roll", "pitch", "yaw"], "torque_nm_peak": 185, "torque_nm_rated": 110}, "description": "Left hip 3-DOF actuator."},
-    {"name": "right_foot_shell", "category": "shell", "subsystem": "legs", "layer": "shell", "shape": "box", "material": "carbon_fiber", "pos_mm": [110, 35, 25], "size_mm": [115, 270, 50], "mass_kg": 1.15, "dof_info": {"dof": 0}, "description": "Right foot shell / sole plate (toe toward +Y)."},
-    {"name": "right_ankle_actuator", "category": "actuator", "subsystem": "legs", "layer": "internal", "shape": "actuator", "material": "gunmetal", "pos_mm": [110, 0, 120], "size_mm": [100, 100, 140], "mass_kg": 0.95, "dof_info": {"dof": 2, "axes": ["pitch", "roll"], "torque_nm_peak": 28, "torque_nm_rated": 18}, "description": "Right ankle 2-DOF actuator (pitch + roll)."},
-    {"name": "right_shin_frame", "category": "frame", "subsystem": "legs", "layer": "frame", "shape": "box", "material": "gunmetal", "pos_mm": [110, 0, 360], "size_mm": [115, 115, 320], "mass_kg": 1.85, "dof_info": {"dof": 0}, "description": "Right shin structural frame."},
-    {"name": "right_shin_shell", "category": "shell", "subsystem": "legs", "layer": "shell", "shape": "box", "material": "pearl_titanium", "pos_mm": [110, 68, 360], "size_mm": [130, 30, 290], "mass_kg": 0.75, "dof_info": {"dof": 0}, "description": "Right shin front shell panel (fades in X-Ray mode)."},
-    {"name": "right_knee_actuator", "category": "actuator", "subsystem": "legs", "layer": "internal", "shape": "actuator", "material": "anodized_orange", "pos_mm": [110, 0, 575], "size_mm": [125, 125, 110], "mass_kg": 1.45, "dof_info": {"dof": 1, "axes": ["pitch"], "torque_nm_peak": 145, "torque_nm_rated": 85}, "description": "Right knee pitch actuator."},
-    {"name": "right_thigh_frame", "category": "frame", "subsystem": "legs", "layer": "frame", "shape": "box", "material": "gunmetal", "pos_mm": [110, 0, 800], "size_mm": [120, 120, 340], "mass_kg": 2.35, "dof_info": {"dof": 0}, "description": "Right thigh structural frame."},
-    {"name": "right_thigh_shell", "category": "shell", "subsystem": "legs", "layer": "shell", "shape": "box", "material": "anodized_orange", "pos_mm": [110, 68, 800], "size_mm": [138, 30, 310], "mass_kg": 0.95, "dof_info": {"dof": 0}, "description": "Right thigh front shell panel."},
-    {"name": "right_hip_actuator", "category": "actuator", "subsystem": "legs", "layer": "internal", "shape": "actuator", "material": "anodized_orange", "pos_mm": [110, 0, 1025], "size_mm": [145, 145, 110], "mass_kg": 2.1, "dof_info": {"dof": 3, "axes": ["roll", "pitch", "yaw"], "torque_nm_peak": 185, "torque_nm_rated": 110}, "description": "Right hip 3-DOF actuator."},
-    {"name": "left_shoulder_actuator", "category": "actuator", "subsystem": "arms", "layer": "internal", "shape": "actuator", "material": "anodized_orange", "pos_mm": [-292, 0, 1500], "size_mm": [145, 145, 150], "mass_kg": 1.8, "dof_info": {"dof": 3, "axes": ["roll", "pitch", "yaw"], "torque_nm_peak": 95, "torque_nm_rated": 55}, "description": "Left shoulder 3-DOF actuator."},
-    {"name": "left_upperarm_frame", "category": "frame", "subsystem": "arms", "layer": "frame", "shape": "box", "material": "gunmetal", "pos_mm": [-300, 0, 1370], "size_mm": [105, 105, 220], "mass_kg": 1.3, "dof_info": {"dof": 0}, "description": "Left upper-arm structural frame."},
-    {"name": "left_upperarm_shell", "category": "shell", "subsystem": "arms", "layer": "shell", "shape": "box", "material": "pearl_titanium", "pos_mm": [-300, 58, 1370], "size_mm": [120, 28, 195], "mass_kg": 0.6, "dof_info": {"dof": 0}, "description": "Left upper-arm front shell panel."},
-    {"name": "left_elbow_actuator", "category": "actuator", "subsystem": "arms", "layer": "internal", "shape": "actuator", "material": "gunmetal", "pos_mm": [-300, 0, 1215], "size_mm": [110, 110, 100], "mass_kg": 1.05, "dof_info": {"dof": 1, "axes": ["pitch"], "torque_nm_peak": 65, "torque_nm_rated": 38}, "description": "Left elbow pitch actuator."},
-    {"name": "left_forearm_frame", "category": "frame", "subsystem": "arms", "layer": "frame", "shape": "box", "material": "gunmetal", "pos_mm": [-300, 0, 1030], "size_mm": [95, 95, 270], "mass_kg": 1.05, "dof_info": {"dof": 0}, "description": "Left forearm structural frame."},
-    {"name": "left_forearm_shell", "category": "shell", "subsystem": "arms", "layer": "shell", "shape": "box", "material": "anodized_orange", "pos_mm": [-300, 53, 1030], "size_mm": [110, 28, 240], "mass_kg": 0.55, "dof_info": {"dof": 0}, "description": "Left forearm front shell panel."},
-    {"name": "left_wrist_actuator", "category": "actuator", "subsystem": "arms", "layer": "internal", "shape": "actuator", "material": "gunmetal", "pos_mm": [-300, 0, 855], "size_mm": [88, 88, 90], "mass_kg": 0.65, "dof_info": {"dof": 3, "axes": ["roll", "pitch", "yaw"], "torque_nm_peak": 22, "torque_nm_rated": 12}, "description": "Left wrist 3-DOF actuator."},
-    {"name": "left_hand_gripper", "category": "end_effector", "subsystem": "arms", "layer": "internal", "shape": "box", "material": "carbon_fiber", "pos_mm": [-300, 12, 765], "size_mm": [98, 135, 95], "mass_kg": 0.45, "dof_info": {"dof": 0}, "description": "Left gripper palm block."},
-    {"name": "right_shoulder_actuator", "category": "actuator", "subsystem": "arms", "layer": "internal", "shape": "actuator", "material": "anodized_orange", "pos_mm": [292, 0, 1500], "size_mm": [145, 145, 150], "mass_kg": 1.8, "dof_info": {"dof": 3, "axes": ["roll", "pitch", "yaw"], "torque_nm_peak": 95, "torque_nm_rated": 55}, "description": "Right shoulder 3-DOF actuator."},
-    {"name": "right_upperarm_frame", "category": "frame", "subsystem": "arms", "layer": "frame", "shape": "box", "material": "gunmetal", "pos_mm": [300, 0, 1370], "size_mm": [105, 105, 220], "mass_kg": 1.3, "dof_info": {"dof": 0}, "description": "Right upper-arm structural frame."},
-    {"name": "right_upperarm_shell", "category": "shell", "subsystem": "arms", "layer": "shell", "shape": "box", "material": "pearl_titanium", "pos_mm": [300, 58, 1370], "size_mm": [120, 28, 195], "mass_kg": 0.6, "dof_info": {"dof": 0}, "description": "Right upper-arm front shell panel."},
-    {"name": "right_elbow_actuator", "category": "actuator", "subsystem": "arms", "layer": "internal", "shape": "actuator", "material": "gunmetal", "pos_mm": [300, 0, 1215], "size_mm": [110, 110, 100], "mass_kg": 1.05, "dof_info": {"dof": 1, "axes": ["pitch"], "torque_nm_peak": 65, "torque_nm_rated": 38}, "description": "Right elbow pitch actuator."},
-    {"name": "right_forearm_frame", "category": "frame", "subsystem": "arms", "layer": "frame", "shape": "box", "material": "gunmetal", "pos_mm": [300, 0, 1030], "size_mm": [95, 95, 270], "mass_kg": 1.05, "dof_info": {"dof": 0}, "description": "Right forearm structural frame."},
-    {"name": "right_forearm_shell", "category": "shell", "subsystem": "arms", "layer": "shell", "shape": "box", "material": "anodized_orange", "pos_mm": [300, 53, 1030], "size_mm": [110, 28, 240], "mass_kg": 0.55, "dof_info": {"dof": 0}, "description": "Right forearm front shell panel."},
-    {"name": "right_wrist_actuator", "category": "actuator", "subsystem": "arms", "layer": "internal", "shape": "actuator", "material": "gunmetal", "pos_mm": [300, 0, 855], "size_mm": [88, 88, 90], "mass_kg": 0.65, "dof_info": {"dof": 3, "axes": ["roll", "pitch", "yaw"], "torque_nm_peak": 22, "torque_nm_rated": 12}, "description": "Right wrist 3-DOF actuator."},
-    {"name": "right_hand_gripper", "category": "end_effector", "subsystem": "arms", "layer": "internal", "shape": "box", "material": "carbon_fiber", "pos_mm": [300, 12, 765], "size_mm": [98, 135, 95], "mass_kg": 0.45, "dof_info": {"dof": 0}, "description": "Right gripper palm block."},
-    {"name": "pelvis_frame", "category": "frame", "subsystem": "torso", "layer": "frame", "shape": "box", "material": "gunmetal", "pos_mm": [0, 0, 1150], "size_mm": [340, 210, 140], "mass_kg": 3.2, "dof_info": {"dof": 0}, "description": "Pelvis structural frame joining both hips."},
-    {"name": "waist_actuator", "category": "actuator", "subsystem": "torso", "layer": "internal", "shape": "actuator", "material": "anodized_orange", "pos_mm": [0, 0, 1270], "size_mm": [225, 185, 100], "mass_kg": 2.4, "dof_info": {"dof": 3, "axes": ["yaw", "pitch", "roll"], "torque_nm_peak": 165, "torque_nm_rated": 95}, "description": "Waist 3-DOF actuator stack."},
-    {"name": "torso_frame", "category": "frame", "subsystem": "torso", "layer": "frame", "shape": "box", "material": "gunmetal", "pos_mm": [0, -8, 1430], "size_mm": [300, 190, 220], "mass_kg": 3.8, "dof_info": {"dof": 0}, "description": "Torso / spine structural frame."},
-    {"name": "torso_shell_front", "category": "shell", "subsystem": "torso", "layer": "shell", "shape": "box", "material": "pearl_titanium", "pos_mm": [0, 104, 1435], "size_mm": [345, 34, 245], "mass_kg": 1.6, "dof_info": {"dof": 0}, "description": "Torso front shell — fades to 15% in X-Ray mode to reveal chest PCB and battery."},
-    {"name": "torso_shell_back", "category": "shell", "subsystem": "torso", "layer": "shell", "shape": "box", "material": "carbon_fiber", "pos_mm": [0, -116, 1435], "size_mm": [345, 34, 245], "mass_kg": 1.2, "dof_info": {"dof": 0}, "description": "Torso back shell panel."},
-    {"name": "chest_pcb", "category": "electronics", "subsystem": "electronics", "layer": "internal", "shape": "box", "material": "pcb_green", "pos_mm": [0, 42, 1465], "size_mm": [245, 24, 175], "mass_kg": 0.85, "dof_info": {"dof": 0}, "description": "Mainboard PCB inside the chest cavity (revealed by X-Ray)."},
-    {"name": "main_battery", "category": "battery", "subsystem": "battery", "layer": "internal", "shape": "box", "material": "battery_emerald", "pos_mm": [0, -38, 1385], "size_mm": [205, 95, 165], "mass_kg": 4.5, "dof_info": {"dof": 0}, "description": "Main traction battery pack inside the torso."},
-    {"name": "imu_sensor_pod", "category": "sensor", "subsystem": "electronics", "layer": "internal", "shape": "sphere", "material": "cyan_sensor", "pos_mm": [0, 118, 1490], "size_mm": [64, 64, 64], "mass_kg": 0.25, "dof_info": {"dof": 0}, "description": "Chest IMU pod (spherical sensor housing protruding from the front shell)."},
-    {"name": "neck_actuator", "category": "actuator", "subsystem": "head", "layer": "internal", "shape": "actuator", "material": "gunmetal", "pos_mm": [0, 0, 1580], "size_mm": [125, 125, 80], "mass_kg": 0.9, "dof_info": {"dof": 2, "axes": ["pitch", "yaw"], "torque_nm_peak": 32, "torque_nm_rated": 18}, "description": "Neck 2-DOF actuator (pitch + yaw)."},
-    {"name": "head_shell", "category": "shell", "subsystem": "head", "layer": "shell", "shape": "box", "material": "pearl_titanium", "pos_mm": [0, 0, 1725], "size_mm": [215, 205, 210], "mass_kg": 1.9, "dof_info": {"dof": 0}, "description": "Head shell; top face at exactly z = 1830 mm."},
-    {"name": "head_sensor_bar", "category": "sensor", "subsystem": "head", "layer": "sensor", "shape": "box", "material": "cyan_sensor", "pos_mm": [0, 112, 1762], "size_mm": [175, 26, 58], "mass_kg": 0.55, "dof_info": {"dof": 0}, "description": "Stereo camera / sensor bar on the front of the head."},
-    {"name": "head_lidar_puck", "category": "sensor", "subsystem": "head", "layer": "sensor", "shape": "cylinder", "material": "cyan_sensor", "pos_mm": [0, 0, 1796], "size_mm": [125, 125, 68], "mass_kg": 0.45, "dof_info": {"dof": 0}, "description": "LiDAR puck centred on top of the head (top face flush with z = 1830 mm)."},
-    {"name": "backpack_battery", "category": "battery", "subsystem": "battery", "layer": "internal", "shape": "box", "material": "battery_emerald", "pos_mm": [0, -162, 1435], "size_mm": [225, 42, 205], "mass_kg": 2.8, "dof_info": {"dof": 0}, "description": "Backpack auxiliary battery behind the torso back shell."},
-    {"name": "cooling_fan_unit", "category": "electronics", "subsystem": "electronics", "layer": "internal", "shape": "cylinder", "material": "gunmetal", "pos_mm": [132, -82, 1510], "size_mm": [135, 135, 55], "mass_kg": 0.6, "dof_info": {"dof": 0}, "description": "Torso cooling fan / exhaust unit."},
-    {"name": "cable_harness_torso", "category": "cable", "subsystem": "torso", "layer": "internal", "shape": "tube", "material": "carbon_fiber", "pos_mm": [158, -55, 1360], "size_mm": [42, 42, 300], "mass_kg": 0.4, "dof_info": {"dof": 0}, "description": "Main torso cable harness conduit along the spine."}
+    {
+      "name": "left_foot_shell",
+      "category": "shell",
+      "subsystem": "legs",
+      "layer": "shell",
+      "shape": "box",
+      "material": "carbon_fiber",
+      "pos_mm": [
+        -110,
+        35,
+        25
+      ],
+      "size_mm": [
+        115,
+        270,
+        50
+      ],
+      "mass_kg": 1.15,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Left foot shell / sole plate (toe toward +Y)."
+    },
+    {
+      "name": "left_ankle_actuator",
+      "category": "actuator",
+      "subsystem": "legs",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "gunmetal",
+      "pos_mm": [
+        -110,
+        0,
+        135
+      ],
+      "size_mm": [
+        100,
+        100,
+        170
+      ],
+      "mass_kg": 0.95,
+      "dof_info": {
+        "dof": 2,
+        "axes": [
+          "pitch",
+          "roll"
+        ],
+        "torque_nm_peak": 28,
+        "torque_nm_rated": 18
+      },
+      "description": "Left ankle 2-DOF actuator (pitch + roll)."
+    },
+    {
+      "name": "left_shin_frame",
+      "category": "frame",
+      "subsystem": "legs",
+      "layer": "frame",
+      "shape": "box",
+      "material": "gunmetal",
+      "pos_mm": [
+        -110,
+        0,
+        360
+      ],
+      "size_mm": [
+        115,
+        115,
+        320
+      ],
+      "mass_kg": 1.85,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Left shin structural frame."
+    },
+    {
+      "name": "left_shin_shell",
+      "category": "shell",
+      "subsystem": "legs",
+      "layer": "shell",
+      "shape": "box",
+      "material": "pearl_titanium",
+      "pos_mm": [
+        -110,
+        68,
+        360
+      ],
+      "size_mm": [
+        130,
+        30,
+        290
+      ],
+      "mass_kg": 0.75,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Left shin front shell panel (fades in X-Ray mode)."
+    },
+    {
+      "name": "left_knee_actuator",
+      "category": "actuator",
+      "subsystem": "legs",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "anodized_orange",
+      "pos_mm": [
+        -110,
+        0,
+        575
+      ],
+      "size_mm": [
+        125,
+        125,
+        110
+      ],
+      "mass_kg": 1.45,
+      "dof_info": {
+        "dof": 1,
+        "axes": [
+          "pitch"
+        ],
+        "torque_nm_peak": 145,
+        "torque_nm_rated": 85
+      },
+      "description": "Left knee pitch actuator."
+    },
+    {
+      "name": "left_thigh_frame",
+      "category": "frame",
+      "subsystem": "legs",
+      "layer": "frame",
+      "shape": "box",
+      "material": "gunmetal",
+      "pos_mm": [
+        -110,
+        0,
+        800
+      ],
+      "size_mm": [
+        120,
+        120,
+        340
+      ],
+      "mass_kg": 2.35,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Left thigh structural frame."
+    },
+    {
+      "name": "left_thigh_shell",
+      "category": "shell",
+      "subsystem": "legs",
+      "layer": "shell",
+      "shape": "box",
+      "material": "anodized_orange",
+      "pos_mm": [
+        -110,
+        68,
+        800
+      ],
+      "size_mm": [
+        138,
+        30,
+        310
+      ],
+      "mass_kg": 0.95,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Left thigh front shell panel."
+    },
+    {
+      "name": "left_hip_actuator",
+      "category": "actuator",
+      "subsystem": "legs",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "anodized_orange",
+      "pos_mm": [
+        -110,
+        0,
+        1025
+      ],
+      "size_mm": [
+        145,
+        145,
+        110
+      ],
+      "mass_kg": 2.1,
+      "dof_info": {
+        "dof": 3,
+        "axes": [
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "torque_nm_peak": 185,
+        "torque_nm_rated": 110
+      },
+      "description": "Left hip 3-DOF actuator."
+    },
+    {
+      "name": "right_foot_shell",
+      "category": "shell",
+      "subsystem": "legs",
+      "layer": "shell",
+      "shape": "box",
+      "material": "carbon_fiber",
+      "pos_mm": [
+        110,
+        35,
+        25
+      ],
+      "size_mm": [
+        115,
+        270,
+        50
+      ],
+      "mass_kg": 1.15,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Right foot shell / sole plate (toe toward +Y)."
+    },
+    {
+      "name": "right_ankle_actuator",
+      "category": "actuator",
+      "subsystem": "legs",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "gunmetal",
+      "pos_mm": [
+        110,
+        0,
+        135
+      ],
+      "size_mm": [
+        100,
+        100,
+        170
+      ],
+      "mass_kg": 0.95,
+      "dof_info": {
+        "dof": 2,
+        "axes": [
+          "pitch",
+          "roll"
+        ],
+        "torque_nm_peak": 28,
+        "torque_nm_rated": 18
+      },
+      "description": "Right ankle 2-DOF actuator (pitch + roll)."
+    },
+    {
+      "name": "right_shin_frame",
+      "category": "frame",
+      "subsystem": "legs",
+      "layer": "frame",
+      "shape": "box",
+      "material": "gunmetal",
+      "pos_mm": [
+        110,
+        0,
+        360
+      ],
+      "size_mm": [
+        115,
+        115,
+        320
+      ],
+      "mass_kg": 1.85,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Right shin structural frame."
+    },
+    {
+      "name": "right_shin_shell",
+      "category": "shell",
+      "subsystem": "legs",
+      "layer": "shell",
+      "shape": "box",
+      "material": "pearl_titanium",
+      "pos_mm": [
+        110,
+        68,
+        360
+      ],
+      "size_mm": [
+        130,
+        30,
+        290
+      ],
+      "mass_kg": 0.75,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Right shin front shell panel (fades in X-Ray mode)."
+    },
+    {
+      "name": "right_knee_actuator",
+      "category": "actuator",
+      "subsystem": "legs",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "anodized_orange",
+      "pos_mm": [
+        110,
+        0,
+        575
+      ],
+      "size_mm": [
+        125,
+        125,
+        110
+      ],
+      "mass_kg": 1.45,
+      "dof_info": {
+        "dof": 1,
+        "axes": [
+          "pitch"
+        ],
+        "torque_nm_peak": 145,
+        "torque_nm_rated": 85
+      },
+      "description": "Right knee pitch actuator."
+    },
+    {
+      "name": "right_thigh_frame",
+      "category": "frame",
+      "subsystem": "legs",
+      "layer": "frame",
+      "shape": "box",
+      "material": "gunmetal",
+      "pos_mm": [
+        110,
+        0,
+        800
+      ],
+      "size_mm": [
+        120,
+        120,
+        340
+      ],
+      "mass_kg": 2.35,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Right thigh structural frame."
+    },
+    {
+      "name": "right_thigh_shell",
+      "category": "shell",
+      "subsystem": "legs",
+      "layer": "shell",
+      "shape": "box",
+      "material": "anodized_orange",
+      "pos_mm": [
+        110,
+        68,
+        800
+      ],
+      "size_mm": [
+        138,
+        30,
+        310
+      ],
+      "mass_kg": 0.95,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Right thigh front shell panel."
+    },
+    {
+      "name": "right_hip_actuator",
+      "category": "actuator",
+      "subsystem": "legs",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "anodized_orange",
+      "pos_mm": [
+        110,
+        0,
+        1025
+      ],
+      "size_mm": [
+        145,
+        145,
+        110
+      ],
+      "mass_kg": 2.1,
+      "dof_info": {
+        "dof": 3,
+        "axes": [
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "torque_nm_peak": 185,
+        "torque_nm_rated": 110
+      },
+      "description": "Right hip 3-DOF actuator."
+    },
+    {
+      "name": "left_shoulder_actuator",
+      "category": "actuator",
+      "subsystem": "arms",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "anodized_orange",
+      "pos_mm": [
+        -238,
+        0,
+        1500
+      ],
+      "size_mm": [
+        175,
+        145,
+        150
+      ],
+      "mass_kg": 1.8,
+      "dof_info": {
+        "dof": 3,
+        "axes": [
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "torque_nm_peak": 95,
+        "torque_nm_rated": 55
+      },
+      "description": "Left shoulder 3-DOF actuator."
+    },
+    {
+      "name": "left_upperarm_frame",
+      "category": "frame",
+      "subsystem": "arms",
+      "layer": "frame",
+      "shape": "box",
+      "material": "gunmetal",
+      "pos_mm": [
+        -300,
+        0,
+        1370
+      ],
+      "size_mm": [
+        105,
+        105,
+        220
+      ],
+      "mass_kg": 1.3,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Left upper-arm structural frame."
+    },
+    {
+      "name": "left_upperarm_shell",
+      "category": "shell",
+      "subsystem": "arms",
+      "layer": "shell",
+      "shape": "box",
+      "material": "pearl_titanium",
+      "pos_mm": [
+        -300,
+        58,
+        1370
+      ],
+      "size_mm": [
+        120,
+        28,
+        195
+      ],
+      "mass_kg": 0.6,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Left upper-arm front shell panel."
+    },
+    {
+      "name": "left_elbow_actuator",
+      "category": "actuator",
+      "subsystem": "arms",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "gunmetal",
+      "pos_mm": [
+        -300,
+        0,
+        1215
+      ],
+      "size_mm": [
+        110,
+        110,
+        100
+      ],
+      "mass_kg": 1.05,
+      "dof_info": {
+        "dof": 1,
+        "axes": [
+          "pitch"
+        ],
+        "torque_nm_peak": 65,
+        "torque_nm_rated": 38
+      },
+      "description": "Left elbow pitch actuator."
+    },
+    {
+      "name": "left_forearm_frame",
+      "category": "frame",
+      "subsystem": "arms",
+      "layer": "frame",
+      "shape": "box",
+      "material": "gunmetal",
+      "pos_mm": [
+        -300,
+        0,
+        1030
+      ],
+      "size_mm": [
+        95,
+        95,
+        270
+      ],
+      "mass_kg": 1.05,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Left forearm structural frame."
+    },
+    {
+      "name": "left_forearm_shell",
+      "category": "shell",
+      "subsystem": "arms",
+      "layer": "shell",
+      "shape": "box",
+      "material": "anodized_orange",
+      "pos_mm": [
+        -300,
+        53,
+        1030
+      ],
+      "size_mm": [
+        110,
+        28,
+        240
+      ],
+      "mass_kg": 0.55,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Left forearm front shell panel."
+    },
+    {
+      "name": "left_wrist_actuator",
+      "category": "actuator",
+      "subsystem": "arms",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "gunmetal",
+      "pos_mm": [
+        -300,
+        0,
+        855
+      ],
+      "size_mm": [
+        88,
+        88,
+        90
+      ],
+      "mass_kg": 0.65,
+      "dof_info": {
+        "dof": 3,
+        "axes": [
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "torque_nm_peak": 22,
+        "torque_nm_rated": 12
+      },
+      "description": "Left wrist 3-DOF actuator."
+    },
+    {
+      "name": "left_hand_gripper",
+      "category": "end_effector",
+      "subsystem": "arms",
+      "layer": "internal",
+      "shape": "box",
+      "material": "carbon_fiber",
+      "pos_mm": [
+        -300,
+        12,
+        765
+      ],
+      "size_mm": [
+        98,
+        135,
+        95
+      ],
+      "mass_kg": 0.45,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Left gripper palm block."
+    },
+    {
+      "name": "right_shoulder_actuator",
+      "category": "actuator",
+      "subsystem": "arms",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "anodized_orange",
+      "pos_mm": [
+        238,
+        0,
+        1500
+      ],
+      "size_mm": [
+        175,
+        145,
+        150
+      ],
+      "mass_kg": 1.8,
+      "dof_info": {
+        "dof": 3,
+        "axes": [
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "torque_nm_peak": 95,
+        "torque_nm_rated": 55
+      },
+      "description": "Right shoulder 3-DOF actuator."
+    },
+    {
+      "name": "right_upperarm_frame",
+      "category": "frame",
+      "subsystem": "arms",
+      "layer": "frame",
+      "shape": "box",
+      "material": "gunmetal",
+      "pos_mm": [
+        300,
+        0,
+        1370
+      ],
+      "size_mm": [
+        105,
+        105,
+        220
+      ],
+      "mass_kg": 1.3,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Right upper-arm structural frame."
+    },
+    {
+      "name": "right_upperarm_shell",
+      "category": "shell",
+      "subsystem": "arms",
+      "layer": "shell",
+      "shape": "box",
+      "material": "pearl_titanium",
+      "pos_mm": [
+        300,
+        58,
+        1370
+      ],
+      "size_mm": [
+        120,
+        28,
+        195
+      ],
+      "mass_kg": 0.6,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Right upper-arm front shell panel."
+    },
+    {
+      "name": "right_elbow_actuator",
+      "category": "actuator",
+      "subsystem": "arms",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "gunmetal",
+      "pos_mm": [
+        300,
+        0,
+        1215
+      ],
+      "size_mm": [
+        110,
+        110,
+        100
+      ],
+      "mass_kg": 1.05,
+      "dof_info": {
+        "dof": 1,
+        "axes": [
+          "pitch"
+        ],
+        "torque_nm_peak": 65,
+        "torque_nm_rated": 38
+      },
+      "description": "Right elbow pitch actuator."
+    },
+    {
+      "name": "right_forearm_frame",
+      "category": "frame",
+      "subsystem": "arms",
+      "layer": "frame",
+      "shape": "box",
+      "material": "gunmetal",
+      "pos_mm": [
+        300,
+        0,
+        1030
+      ],
+      "size_mm": [
+        95,
+        95,
+        270
+      ],
+      "mass_kg": 1.05,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Right forearm structural frame."
+    },
+    {
+      "name": "right_forearm_shell",
+      "category": "shell",
+      "subsystem": "arms",
+      "layer": "shell",
+      "shape": "box",
+      "material": "anodized_orange",
+      "pos_mm": [
+        300,
+        53,
+        1030
+      ],
+      "size_mm": [
+        110,
+        28,
+        240
+      ],
+      "mass_kg": 0.55,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Right forearm front shell panel."
+    },
+    {
+      "name": "right_wrist_actuator",
+      "category": "actuator",
+      "subsystem": "arms",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "gunmetal",
+      "pos_mm": [
+        300,
+        0,
+        855
+      ],
+      "size_mm": [
+        88,
+        88,
+        90
+      ],
+      "mass_kg": 0.65,
+      "dof_info": {
+        "dof": 3,
+        "axes": [
+          "roll",
+          "pitch",
+          "yaw"
+        ],
+        "torque_nm_peak": 22,
+        "torque_nm_rated": 12
+      },
+      "description": "Right wrist 3-DOF actuator."
+    },
+    {
+      "name": "right_hand_gripper",
+      "category": "end_effector",
+      "subsystem": "arms",
+      "layer": "internal",
+      "shape": "box",
+      "material": "carbon_fiber",
+      "pos_mm": [
+        300,
+        12,
+        765
+      ],
+      "size_mm": [
+        98,
+        135,
+        95
+      ],
+      "mass_kg": 0.45,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Right gripper palm block."
+    },
+    {
+      "name": "pelvis_frame",
+      "category": "frame",
+      "subsystem": "torso",
+      "layer": "frame",
+      "shape": "box",
+      "material": "gunmetal",
+      "pos_mm": [
+        0,
+        0,
+        1150
+      ],
+      "size_mm": [
+        340,
+        210,
+        140
+      ],
+      "mass_kg": 3.2,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Pelvis structural frame joining both hips."
+    },
+    {
+      "name": "waist_actuator",
+      "category": "actuator",
+      "subsystem": "torso",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "anodized_orange",
+      "pos_mm": [
+        0,
+        0,
+        1270
+      ],
+      "size_mm": [
+        225,
+        185,
+        100
+      ],
+      "mass_kg": 2.4,
+      "dof_info": {
+        "dof": 3,
+        "axes": [
+          "yaw",
+          "pitch",
+          "roll"
+        ],
+        "torque_nm_peak": 165,
+        "torque_nm_rated": 95
+      },
+      "description": "Waist 3-DOF actuator stack."
+    },
+    {
+      "name": "torso_frame",
+      "category": "frame",
+      "subsystem": "torso",
+      "layer": "frame",
+      "shape": "box",
+      "material": "gunmetal",
+      "pos_mm": [
+        0,
+        -8,
+        1430
+      ],
+      "size_mm": [
+        300,
+        190,
+        220
+      ],
+      "mass_kg": 3.8,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Torso / spine structural frame."
+    },
+    {
+      "name": "torso_shell_front",
+      "category": "shell",
+      "subsystem": "torso",
+      "layer": "shell",
+      "shape": "box",
+      "material": "pearl_titanium",
+      "pos_mm": [
+        0,
+        104,
+        1435
+      ],
+      "size_mm": [
+        345,
+        34,
+        245
+      ],
+      "mass_kg": 1.6,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Torso front shell \u2014 fades to 15% in X-Ray mode to reveal chest PCB and battery."
+    },
+    {
+      "name": "torso_shell_back",
+      "category": "shell",
+      "subsystem": "torso",
+      "layer": "shell",
+      "shape": "box",
+      "material": "carbon_fiber",
+      "pos_mm": [
+        0,
+        -116,
+        1435
+      ],
+      "size_mm": [
+        345,
+        34,
+        245
+      ],
+      "mass_kg": 1.2,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Torso back shell panel."
+    },
+    {
+      "name": "chest_pcb",
+      "category": "electronics",
+      "subsystem": "electronics",
+      "layer": "internal",
+      "shape": "box",
+      "material": "pcb_green",
+      "pos_mm": [
+        0,
+        42,
+        1465
+      ],
+      "size_mm": [
+        245,
+        24,
+        175
+      ],
+      "mass_kg": 0.85,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Mainboard PCB inside the chest cavity (revealed by X-Ray)."
+    },
+    {
+      "name": "main_battery",
+      "category": "battery",
+      "subsystem": "battery",
+      "layer": "internal",
+      "shape": "box",
+      "material": "battery_emerald",
+      "pos_mm": [
+        0,
+        -38,
+        1400
+      ],
+      "size_mm": [
+        205,
+        95,
+        150
+      ],
+      "mass_kg": 4.5,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Main traction battery pack inside the torso."
+    },
+    {
+      "name": "imu_sensor_pod",
+      "category": "sensor",
+      "subsystem": "electronics",
+      "layer": "internal",
+      "shape": "sphere",
+      "material": "cyan_sensor",
+      "pos_mm": [
+        0,
+        118,
+        1490
+      ],
+      "size_mm": [
+        64,
+        64,
+        64
+      ],
+      "mass_kg": 0.25,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Chest IMU pod (spherical sensor housing protruding from the front shell)."
+    },
+    {
+      "name": "neck_actuator",
+      "category": "actuator",
+      "subsystem": "head",
+      "layer": "internal",
+      "shape": "actuator",
+      "material": "gunmetal",
+      "pos_mm": [
+        0,
+        0,
+        1580
+      ],
+      "size_mm": [
+        125,
+        125,
+        80
+      ],
+      "mass_kg": 0.9,
+      "dof_info": {
+        "dof": 2,
+        "axes": [
+          "pitch",
+          "yaw"
+        ],
+        "torque_nm_peak": 32,
+        "torque_nm_rated": 18
+      },
+      "description": "Neck 2-DOF actuator (pitch + yaw)."
+    },
+    {
+      "name": "head_shell",
+      "category": "shell",
+      "subsystem": "head",
+      "layer": "shell",
+      "shape": "box",
+      "material": "pearl_titanium",
+      "pos_mm": [
+        0,
+        0,
+        1725
+      ],
+      "size_mm": [
+        215,
+        205,
+        210
+      ],
+      "mass_kg": 1.9,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Head shell; top face at exactly z = 1830 mm."
+    },
+    {
+      "name": "head_sensor_bar",
+      "category": "sensor",
+      "subsystem": "head",
+      "layer": "sensor",
+      "shape": "box",
+      "material": "cyan_sensor",
+      "pos_mm": [
+        0,
+        112,
+        1762
+      ],
+      "size_mm": [
+        175,
+        26,
+        58
+      ],
+      "mass_kg": 0.55,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Stereo camera / sensor bar on the front of the head."
+    },
+    {
+      "name": "head_lidar_puck",
+      "category": "sensor",
+      "subsystem": "head",
+      "layer": "sensor",
+      "shape": "cylinder",
+      "material": "cyan_sensor",
+      "pos_mm": [
+        0,
+        0,
+        1796
+      ],
+      "size_mm": [
+        125,
+        125,
+        68
+      ],
+      "mass_kg": 0.45,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "LiDAR puck centred on top of the head (top face flush with z = 1830 mm)."
+    },
+    {
+      "name": "backpack_battery",
+      "category": "battery",
+      "subsystem": "battery",
+      "layer": "internal",
+      "shape": "box",
+      "material": "battery_emerald",
+      "pos_mm": [
+        0,
+        -162,
+        1435
+      ],
+      "size_mm": [
+        225,
+        42,
+        205
+      ],
+      "mass_kg": 2.8,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Backpack auxiliary battery behind the torso back shell."
+    },
+    {
+      "name": "cooling_fan_unit",
+      "category": "electronics",
+      "subsystem": "electronics",
+      "layer": "internal",
+      "shape": "cylinder",
+      "material": "gunmetal",
+      "pos_mm": [
+        132,
+        -82,
+        1510
+      ],
+      "size_mm": [
+        135,
+        135,
+        55
+      ],
+      "mass_kg": 0.6,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Torso cooling fan / exhaust unit."
+    },
+    {
+      "name": "cable_harness_torso",
+      "category": "cable",
+      "subsystem": "torso",
+      "layer": "internal",
+      "shape": "tube",
+      "material": "carbon_fiber",
+      "pos_mm": [
+        158,
+        -55,
+        1360
+      ],
+      "size_mm": [
+        42,
+        42,
+        300
+      ],
+      "mass_kg": 0.4,
+      "dof_info": {
+        "dof": 0
+      },
+      "description": "Main torso cable harness conduit along the spine."
+    }
   ]
 }

@@ -1,0 +1,1479 @@
+{
+ "battery": {
+  "assumptions": {
+   "eta_dc_dc": 0.92,
+   "ocv_curve": "14S 18650-class, linear interpolation",
+   "soc_min": 0.05
+  },
+  "brownout_safe": true,
+  "brownout_threshold_v": 42.0,
+  "curve": {
+   "soc": [
+    1.0,
+    0.9995,
+    0.9967,
+    0.9938,
+    0.9909,
+    0.9881,
+    0.9852,
+    0.9814,
+    0.973,
+    0.9646,
+    0.9561,
+    0.9477,
+    0.9393,
+    0.9308,
+    0.9224,
+    0.914,
+    0.9056,
+    0.8971,
+    0.8887,
+    0.8803,
+    0.8719,
+    0.8634,
+    0.855,
+    0.8466,
+    0.8381,
+    0.8297,
+    0.8213,
+    0.8129,
+    0.8044,
+    0.796,
+    0.7876,
+    0.7792,
+    0.7707,
+    0.7623,
+    0.7525,
+    0.7356,
+    0.7188,
+    0.7019,
+    0.6851,
+    0.6682,
+    0.6514,
+    0.6345,
+    0.6176,
+    0.6008,
+    0.5839,
+    0.5671,
+    0.5502,
+    0.5334,
+    0.5165,
+    0.4997,
+    0.4828,
+    0.466,
+    0.4491,
+    0.4323,
+    0.4154,
+    0.3973,
+    0.3727,
+    0.3481,
+    0.3235,
+    0.2989,
+    0.2743,
+    0.2533,
+    0.2504,
+    0.2475,
+    0.2447,
+    0.2418,
+    0.239,
+    0.2352,
+    0.2267,
+    0.2183,
+    0.2099,
+    0.2015,
+    0.193,
+    0.1846,
+    0.1762,
+    0.1677,
+    0.1593,
+    0.1509,
+    0.1425,
+    0.134,
+    0.1256,
+    0.1172,
+    0.1088,
+    0.1003,
+    0.0919,
+    0.0835,
+    0.0751,
+    0.0666,
+    0.0582,
+    0.0498
+   ],
+   "t_h": [
+    0.0,
+    0.0028,
+    0.0194,
+    0.0361,
+    0.0528,
+    0.0694,
+    0.0861,
+    0.1028,
+    0.1194,
+    0.1361,
+    0.1528,
+    0.1694,
+    0.1861,
+    0.2028,
+    0.2194,
+    0.2361,
+    0.2528,
+    0.2694,
+    0.2861,
+    0.3028,
+    0.3194,
+    0.3361,
+    0.3528,
+    0.3694,
+    0.3861,
+    0.4028,
+    0.4194,
+    0.4361,
+    0.4528,
+    0.4694,
+    0.4861,
+    0.5028,
+    0.5194,
+    0.5361,
+    0.5528,
+    0.5694,
+    0.5861,
+    0.6028,
+    0.6194,
+    0.6361,
+    0.6528,
+    0.6694,
+    0.6861,
+    0.7028,
+    0.7194,
+    0.7361,
+    0.7528,
+    0.7694,
+    0.7861,
+    0.8028,
+    0.8194,
+    0.8361,
+    0.8528,
+    0.8694,
+    0.8861,
+    0.9028,
+    0.9194,
+    0.9361,
+    0.9528,
+    0.9694,
+    0.9861,
+    1.0028,
+    1.0194,
+    1.0361,
+    1.0528,
+    1.0694,
+    1.0861,
+    1.1028,
+    1.1194,
+    1.1361,
+    1.1528,
+    1.1694,
+    1.1861,
+    1.2028,
+    1.2194,
+    1.2361,
+    1.2528,
+    1.2694,
+    1.2861,
+    1.3028,
+    1.3194,
+    1.3361,
+    1.3528,
+    1.3694,
+    1.3861,
+    1.4028,
+    1.4194,
+    1.4361,
+    1.4528,
+    1.4694
+   ],
+   "v_term": [
+    58.69169921794356,
+    58.682,
+    58.622,
+    58.561,
+    58.501,
+    58.441,
+    58.381,
+    58.091,
+    57.914,
+    57.737,
+    57.56,
+    57.383,
+    57.206,
+    57.029,
+    56.852,
+    56.675,
+    56.498,
+    56.343,
+    56.231,
+    56.119,
+    56.007,
+    55.895,
+    55.783,
+    55.671,
+    55.559,
+    55.447,
+    55.335,
+    55.223,
+    55.111,
+    54.998,
+    54.886,
+    54.774,
+    54.662,
+    54.55,
+    54.101,
+    53.877,
+    53.653,
+    53.428,
+    53.33,
+    53.247,
+    53.165,
+    53.082,
+    52.999,
+    52.917,
+    52.834,
+    52.752,
+    52.669,
+    52.587,
+    52.504,
+    52.421,
+    52.339,
+    52.256,
+    52.174,
+    52.091,
+    52.008,
+    51.627,
+    51.506,
+    51.386,
+    51.265,
+    51.139,
+    50.898,
+    51.514,
+    51.486,
+    51.458,
+    51.43,
+    51.402,
+    51.373,
+    51.126,
+    51.043,
+    50.961,
+    50.878,
+    50.796,
+    50.635,
+    50.458,
+    50.281,
+    50.104,
+    49.927,
+    49.75,
+    49.573,
+    49.396,
+    49.219,
+    49.042,
+    48.865,
+    48.688,
+    48.228,
+    47.756,
+    47.284,
+    46.812,
+    46.341,
+    45.862
+   ]
+  },
+  "load": {
+   "i_avg_a": 13.432,
+   "i_cont_a": 18.202,
+   "i_peak_a": 26.569,
+   "phases": [
+    {
+     "current_a": 3.094,
+     "fraction": 0.1,
+     "name": "standby"
+    },
+    {
+     "current_a": 9.101,
+     "fraction": 0.45,
+     "name": "cruise"
+    },
+    {
+     "current_a": 18.202,
+     "fraction": 0.35,
+     "name": "work"
+    },
+    {
+     "current_a": 26.569,
+     "fraction": 0.1,
+     "name": "peak_burst"
+    }
+   ]
+  },
+  "min_voltage_v": 45.862,
+  "pack": {
+   "capacity_ah": 18.0,
+   "energy_wh": 932.4,
+   "nominal_v": 51.8,
+   "parallel": 6,
+   "r_int_ohm": 0.035,
+   "series": 14
+  },
+  "passed": true,
+  "peak_sag_soc": 0.1,
+  "peak_sag_v": 48.07,
+  "required_runtime_h": 1.0,
+  "runtime_h": 1.273,
+  "simulated_runtime_h": 1.469
+ },
+ "fea": {
+  "assumptions": {
+   "deflection_limit": "tip deflection <= L/180 (serviceability)",
+   "materials": [
+    "304_SS",
+    "6061-T6",
+    "7075-T6",
+    "PA12_CF",
+    "PETG_CF",
+    "PLA_PLUS",
+    "T700_CF"
+   ],
+   "model": "Euler-Bernoulli cantilever, fixed-free (K=2 buckling)"
+  },
+  "dynamic_factor": 2.0,
+  "members": [
+   {
+    "axial_load_n": 621.95,
+    "deflection_limit_mm": 2.5,
+    "deflection_mm": 0.0443,
+    "length_m": 0.45,
+    "load_n": 621.95,
+    "mass_kg": 3.46,
+    "material": "7075-T6",
+    "name": "thigh_spar",
+    "p_cr_n": 5191702.5,
+    "passed": true,
+    "section_mm": [
+     120,
+     120
+    ],
+    "sf_buckling": 8347.406,
+    "sf_yield": 178.001,
+    "sigma_mpa": 2.826,
+    "wall_mm": 6.0,
+    "yield_mpa": 503.0
+   },
+   {
+    "axial_load_n": 621.95,
+    "deflection_limit_mm": 2.444,
+    "deflection_mm": 0.0474,
+    "length_m": 0.44,
+    "load_n": 621.95,
+    "mass_kg": 3.234,
+    "material": "7075-T6",
+    "name": "shin_spar",
+    "p_cr_n": 4747959.3,
+    "passed": true,
+    "section_mm": [
+     115,
+     115
+    ],
+    "sf_buckling": 7633.94,
+    "sf_yield": 166.09,
+    "sigma_mpa": 3.028,
+    "wall_mm": 6.0,
+    "yield_mpa": 503.0
+   },
+   {
+    "axial_load_n": 0.0,
+    "deflection_limit_mm": 1.62,
+    "deflection_mm": 0.0059,
+    "length_m": 0.2917,
+    "load_n": 171.68,
+    "mass_kg": 1.639,
+    "material": "7075-T6",
+    "name": "upper_arm_spar",
+    "p_cr_n": 6949454.4,
+    "passed": true,
+    "section_mm": [
+     105,
+     105
+    ],
+    "sf_buckling": null,
+    "sf_yield": 639.41,
+    "sigma_mpa": 0.787,
+    "wall_mm": 5.0,
+    "yield_mpa": 503.0
+   },
+   {
+    "axial_load_n": 310.98,
+    "deflection_limit_mm": 2.5,
+    "deflection_mm": 0.001,
+    "length_m": 0.45,
+    "load_n": 108.84,
+    "mass_kg": 9.215,
+    "material": "6061-T6",
+    "name": "torso_spine",
+    "p_cr_n": 80055980.0,
+    "passed": true,
+    "section_mm": [
+     300,
+     190
+    ],
+    "sf_buckling": 257433.765,
+    "sf_yield": 2775.926,
+    "sigma_mpa": 0.099,
+    "wall_mm": 8.0,
+    "yield_mpa": 276.0
+   }
+  ],
+  "passed": true,
+  "sf_required": 2.0
+ },
+ "passed": true,
+ "robot_type": "humanoid",
+ "spec_name": "humanoid_h2_1830",
+ "thermals": {
+  "actuators": {
+   "left_ankle_actuator": {
+    "delta_t_ss_c": 30.522,
+    "i_rms_a": 2.16,
+    "kt_nm_per_a": 4.5,
+    "p_cu_w": 4.2,
+    "p_mech_loss_w": 3.431,
+    "p_total_w": 7.631,
+    "passed": true,
+    "r_phase_ohm": 0.9,
+    "r_th_c_per_w": 4.0,
+    "tau_s": 1200.0,
+    "temp_30min_c": 48.712,
+    "temp_steady_state_c": 55.522,
+    "torque_rated_nm": 18.0,
+    "torque_rms_nm": 9.721
+   },
+   "left_elbow_actuator": {
+    "delta_t_ss_c": 29.273,
+    "i_rms_a": 4.626,
+    "kt_nm_per_a": 4.75,
+    "p_cu_w": 7.49,
+    "p_mech_loss_w": 5.816,
+    "p_total_w": 13.306,
+    "passed": true,
+    "r_phase_ohm": 0.35,
+    "r_th_c_per_w": 2.2,
+    "tau_s": 1800.0,
+    "temp_30min_c": 43.504,
+    "temp_steady_state_c": 54.273,
+    "torque_rated_nm": 38.0,
+    "torque_rms_nm": 21.973
+   },
+   "left_hip_actuator": {
+    "delta_t_ss_c": 29.759,
+    "i_rms_a": 7.995,
+    "kt_nm_per_a": 7.8571,
+    "p_cu_w": 9.588,
+    "p_mech_loss_w": 13.303,
+    "p_total_w": 22.891,
+    "passed": true,
+    "r_phase_ohm": 0.15,
+    "r_th_c_per_w": 1.3,
+    "tau_s": 2400.0,
+    "temp_30min_c": 40.702,
+    "temp_steady_state_c": 54.759,
+    "torque_rated_nm": 110.0,
+    "torque_rms_nm": 62.819
+   },
+   "left_knee_actuator": {
+    "delta_t_ss_c": 26.231,
+    "i_rms_a": 8.079,
+    "kt_nm_per_a": 6.0714,
+    "p_cu_w": 9.791,
+    "p_mech_loss_w": 10.387,
+    "p_total_w": 20.178,
+    "passed": true,
+    "r_phase_ohm": 0.15,
+    "r_th_c_per_w": 1.3,
+    "tau_s": 2400.0,
+    "temp_30min_c": 38.841,
+    "temp_steady_state_c": 51.231,
+    "torque_rated_nm": 85.0,
+    "torque_rms_nm": 49.051
+   },
+   "left_shoulder_actuator": {
+    "delta_t_ss_c": 35.371,
+    "i_rms_a": 4.659,
+    "kt_nm_per_a": 6.875,
+    "p_cu_w": 7.598,
+    "p_mech_loss_w": 8.479,
+    "p_total_w": 16.078,
+    "passed": true,
+    "r_phase_ohm": 0.35,
+    "r_th_c_per_w": 2.2,
+    "tau_s": 1800.0,
+    "temp_30min_c": 47.359,
+    "temp_steady_state_c": 60.371,
+    "torque_rated_nm": 55.0,
+    "torque_rms_nm": 32.033
+   },
+   "left_wrist_actuator": {
+    "delta_t_ss_c": 31.694,
+    "i_rms_a": 2.437,
+    "kt_nm_per_a": 3.0,
+    "p_cu_w": 5.343,
+    "p_mech_loss_w": 2.58,
+    "p_total_w": 7.923,
+    "passed": true,
+    "r_phase_ohm": 0.9,
+    "r_th_c_per_w": 4.0,
+    "tau_s": 1200.0,
+    "temp_30min_c": 49.622,
+    "temp_steady_state_c": 56.694,
+    "torque_rated_nm": 12.0,
+    "torque_rms_nm": 7.31
+   },
+   "neck_actuator": {
+    "delta_t_ss_c": 35.521,
+    "i_rms_a": 2.38,
+    "kt_nm_per_a": 4.5,
+    "p_cu_w": 5.1,
+    "p_mech_loss_w": 3.781,
+    "p_total_w": 8.88,
+    "passed": true,
+    "r_phase_ohm": 0.9,
+    "r_th_c_per_w": 4.0,
+    "tau_s": 1200.0,
+    "temp_30min_c": 52.596,
+    "temp_steady_state_c": 60.521,
+    "torque_rated_nm": 18.0,
+    "torque_rms_nm": 10.712
+   },
+   "right_ankle_actuator": {
+    "delta_t_ss_c": 30.522,
+    "i_rms_a": 2.16,
+    "kt_nm_per_a": 4.5,
+    "p_cu_w": 4.2,
+    "p_mech_loss_w": 3.431,
+    "p_total_w": 7.631,
+    "passed": true,
+    "r_phase_ohm": 0.9,
+    "r_th_c_per_w": 4.0,
+    "tau_s": 1200.0,
+    "temp_30min_c": 48.712,
+    "temp_steady_state_c": 55.522,
+    "torque_rated_nm": 18.0,
+    "torque_rms_nm": 9.721
+   },
+   "right_elbow_actuator": {
+    "delta_t_ss_c": 29.273,
+    "i_rms_a": 4.626,
+    "kt_nm_per_a": 4.75,
+    "p_cu_w": 7.49,
+    "p_mech_loss_w": 5.816,
+    "p_total_w": 13.306,
+    "passed": true,
+    "r_phase_ohm": 0.35,
+    "r_th_c_per_w": 2.2,
+    "tau_s": 1800.0,
+    "temp_30min_c": 43.504,
+    "temp_steady_state_c": 54.273,
+    "torque_rated_nm": 38.0,
+    "torque_rms_nm": 21.973
+   },
+   "right_hip_actuator": {
+    "delta_t_ss_c": 29.759,
+    "i_rms_a": 7.995,
+    "kt_nm_per_a": 7.8571,
+    "p_cu_w": 9.588,
+    "p_mech_loss_w": 13.303,
+    "p_total_w": 22.891,
+    "passed": true,
+    "r_phase_ohm": 0.15,
+    "r_th_c_per_w": 1.3,
+    "tau_s": 2400.0,
+    "temp_30min_c": 40.702,
+    "temp_steady_state_c": 54.759,
+    "torque_rated_nm": 110.0,
+    "torque_rms_nm": 62.819
+   },
+   "right_knee_actuator": {
+    "delta_t_ss_c": 26.231,
+    "i_rms_a": 8.079,
+    "kt_nm_per_a": 6.0714,
+    "p_cu_w": 9.791,
+    "p_mech_loss_w": 10.387,
+    "p_total_w": 20.178,
+    "passed": true,
+    "r_phase_ohm": 0.15,
+    "r_th_c_per_w": 1.3,
+    "tau_s": 2400.0,
+    "temp_30min_c": 38.841,
+    "temp_steady_state_c": 51.231,
+    "torque_rated_nm": 85.0,
+    "torque_rms_nm": 49.051
+   },
+   "right_shoulder_actuator": {
+    "delta_t_ss_c": 35.371,
+    "i_rms_a": 4.659,
+    "kt_nm_per_a": 6.875,
+    "p_cu_w": 7.598,
+    "p_mech_loss_w": 8.479,
+    "p_total_w": 16.078,
+    "passed": true,
+    "r_phase_ohm": 0.35,
+    "r_th_c_per_w": 2.2,
+    "tau_s": 1800.0,
+    "temp_30min_c": 47.359,
+    "temp_steady_state_c": 60.371,
+    "torque_rated_nm": 55.0,
+    "torque_rms_nm": 32.033
+   },
+   "right_wrist_actuator": {
+    "delta_t_ss_c": 31.694,
+    "i_rms_a": 2.437,
+    "kt_nm_per_a": 3.0,
+    "p_cu_w": 5.343,
+    "p_mech_loss_w": 2.58,
+    "p_total_w": 7.923,
+    "passed": true,
+    "r_phase_ohm": 0.9,
+    "r_th_c_per_w": 4.0,
+    "tau_s": 1200.0,
+    "temp_30min_c": 49.622,
+    "temp_steady_state_c": 56.694,
+    "torque_rated_nm": 12.0,
+    "torque_rms_nm": 7.31
+   },
+   "waist_actuator": {
+    "delta_t_ss_c": 28.366,
+    "i_rms_a": 8.187,
+    "kt_nm_per_a": 6.7857,
+    "p_cu_w": 10.055,
+    "p_mech_loss_w": 11.765,
+    "p_total_w": 21.82,
+    "passed": true,
+    "r_phase_ohm": 0.15,
+    "r_th_c_per_w": 1.3,
+    "tau_s": 2400.0,
+    "temp_30min_c": 39.967,
+    "temp_steady_state_c": 53.366,
+    "torque_rated_nm": 95.0,
+    "torque_rms_nm": 55.557
+   }
+  },
+  "ambient_c": 25.0,
+  "assumptions": {
+   "drivetrain_efficiency": 0.85,
+   "duty_mix": "45% light (0.12x rated), 40% work (0.45x rated), 15% burst (0.75x peak), RMS-combined",
+   "motor_classes_by_rated_torque": "small <25Nm, medium <70Nm, large >=70Nm"
+  },
+  "duration_s": 1800.0,
+  "limit_c": 105.0,
+  "passed": true,
+  "worst_actuator": "neck_actuator",
+  "worst_temp_ss_c": 60.521
+ },
+ "torques": {
+  "assumptions": {
+   "ankle_note": "ankle pitch computed but not SF-gated (structural foot/toe torque path)",
+   "cruise_speed_mps": 1.35,
+   "gravity_mps2": 9.81,
+   "reach_payload_kg_per_arm": 5.0,
+   "squat_payload_kg": 10.0
+  },
+  "cases": [
+   {
+    "joints": {
+     "left_ankle_actuator": {
+      "gated": false,
+      "passed": null,
+      "peak_nm": 28.0,
+      "rated_nm": 18.0,
+      "rating_basis": "rated",
+      "rating_nm": 18.0,
+      "required_nm": 21.344598,
+      "safety_factor": 0.8433
+     },
+     "left_elbow_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 65.0,
+      "rated_nm": 38.0,
+      "rating_basis": "rated",
+      "rating_nm": 38.0,
+      "required_nm": 0.338936,
+      "safety_factor": 112.1157
+     },
+     "left_hip_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 185.0,
+      "rated_nm": 110.0,
+      "rating_basis": "rated",
+      "rating_nm": 110.0,
+      "required_nm": 20.653974,
+      "safety_factor": 5.3259
+     },
+     "left_knee_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 145.0,
+      "rated_nm": 85.0,
+      "rating_basis": "rated",
+      "rating_nm": 85.0,
+      "required_nm": 17.770815,
+      "safety_factor": 4.7831
+     },
+     "left_shoulder_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 95.0,
+      "rated_nm": 55.0,
+      "rating_basis": "rated",
+      "rating_nm": 55.0,
+      "required_nm": 3.436443,
+      "safety_factor": 16.0049
+     },
+     "left_wrist_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 22.0,
+      "rated_nm": 12.0,
+      "rating_basis": "rated",
+      "rating_nm": 12.0,
+      "required_nm": 0.052974,
+      "safety_factor": 226.5262
+     },
+     "neck_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 32.0,
+      "rated_nm": 18.0,
+      "rating_basis": "rated",
+      "rating_nm": 18.0,
+      "required_nm": 0.604296,
+      "safety_factor": 29.7867
+     },
+     "right_ankle_actuator": {
+      "gated": false,
+      "passed": null,
+      "peak_nm": 28.0,
+      "rated_nm": 18.0,
+      "rating_basis": "rated",
+      "rating_nm": 18.0,
+      "required_nm": 40.772322,
+      "safety_factor": 0.4415
+     },
+     "right_elbow_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 65.0,
+      "rated_nm": 38.0,
+      "rating_basis": "rated",
+      "rating_nm": 38.0,
+      "required_nm": 0.338936,
+      "safety_factor": 112.1157
+     },
+     "right_hip_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 185.0,
+      "rated_nm": 110.0,
+      "rating_basis": "rated",
+      "rating_nm": 110.0,
+      "required_nm": 20.459736,
+      "safety_factor": 5.3764
+     },
+     "right_knee_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 145.0,
+      "rated_nm": 85.0,
+      "rating_basis": "rated",
+      "rating_nm": 85.0,
+      "required_nm": 37.371195,
+      "safety_factor": 2.2745
+     },
+     "right_shoulder_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 95.0,
+      "rated_nm": 55.0,
+      "rating_basis": "rated",
+      "rating_nm": 55.0,
+      "required_nm": 3.436443,
+      "safety_factor": 16.0049
+     },
+     "right_wrist_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 22.0,
+      "rated_nm": 12.0,
+      "rating_basis": "rated",
+      "rating_nm": 12.0,
+      "required_nm": 0.052974,
+      "safety_factor": 226.5262
+     },
+     "waist_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 165.0,
+      "rated_nm": 95.0,
+      "rating_basis": "rated",
+      "rating_nm": 95.0,
+      "required_nm": 4.930506,
+      "safety_factor": 19.2678
+     }
+    },
+    "name": "standing",
+    "passed": true
+   },
+   {
+    "joints": {
+     "left_ankle_actuator": {
+      "gated": false,
+      "passed": null,
+      "peak_nm": 28.0,
+      "rated_nm": 18.0,
+      "rating_basis": "peak",
+      "rating_nm": 28.0,
+      "required_nm": 28.407308,
+      "safety_factor": 0.9857
+     },
+     "left_elbow_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 65.0,
+      "rated_nm": 38.0,
+      "rating_basis": "peak",
+      "rating_nm": 65.0,
+      "required_nm": 31.66668,
+      "safety_factor": 2.0526
+     },
+     "left_hip_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 185.0,
+      "rated_nm": 110.0,
+      "rating_basis": "peak",
+      "rating_nm": 185.0,
+      "required_nm": 15.983646,
+      "safety_factor": 11.5743
+     },
+     "left_knee_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 145.0,
+      "rated_nm": 85.0,
+      "rating_basis": "peak",
+      "rating_nm": 145.0,
+      "required_nm": 73.916213,
+      "safety_factor": 1.9617
+     },
+     "left_shoulder_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 95.0,
+      "rated_nm": 55.0,
+      "rating_basis": "peak",
+      "rating_nm": 95.0,
+      "required_nm": 61.995851,
+      "safety_factor": 1.5324
+     },
+     "left_wrist_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 22.0,
+      "rated_nm": 12.0,
+      "rating_basis": "peak",
+      "rating_nm": 22.0,
+      "required_nm": 5.22873,
+      "safety_factor": 4.2075
+     },
+     "right_ankle_actuator": {
+      "gated": false,
+      "passed": null,
+      "peak_nm": 28.0,
+      "rated_nm": 18.0,
+      "rating_basis": "peak",
+      "rating_nm": 28.0,
+      "required_nm": 28.407308,
+      "safety_factor": 0.9857
+     },
+     "right_elbow_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 65.0,
+      "rated_nm": 38.0,
+      "rating_basis": "peak",
+      "rating_nm": 65.0,
+      "required_nm": 31.66668,
+      "safety_factor": 2.0526
+     },
+     "right_hip_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 185.0,
+      "rated_nm": 110.0,
+      "rating_basis": "peak",
+      "rating_nm": 185.0,
+      "required_nm": 15.983646,
+      "safety_factor": 11.5743
+     },
+     "right_knee_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 145.0,
+      "rated_nm": 85.0,
+      "rating_basis": "peak",
+      "rating_nm": 145.0,
+      "required_nm": 73.916213,
+      "safety_factor": 1.9617
+     },
+     "right_shoulder_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 95.0,
+      "rated_nm": 55.0,
+      "rating_basis": "peak",
+      "rating_nm": 95.0,
+      "required_nm": 61.995851,
+      "safety_factor": 1.5324
+     },
+     "right_wrist_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 22.0,
+      "rated_nm": 12.0,
+      "rating_basis": "peak",
+      "rating_nm": 22.0,
+      "required_nm": 5.22873,
+      "safety_factor": 4.2075
+     },
+     "waist_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 165.0,
+      "rated_nm": 95.0,
+      "rating_basis": "peak",
+      "rating_nm": 165.0,
+      "required_nm": 117.954982,
+      "safety_factor": 1.3988
+     }
+    },
+    "name": "deep_squat_90deg_payload_10kg",
+    "passed": true
+   },
+   {
+    "joints": {
+     "left_ankle_actuator": {
+      "gated": false,
+      "passed": null,
+      "peak_nm": 28.0,
+      "rated_nm": 18.0,
+      "rating_basis": "peak",
+      "rating_nm": 28.0,
+      "required_nm": 60.850253,
+      "safety_factor": 0.4601
+     },
+     "left_elbow_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 65.0,
+      "rated_nm": 38.0,
+      "rating_basis": "peak",
+      "rating_nm": 65.0,
+      "required_nm": 0.338936,
+      "safety_factor": 191.7769
+     },
+     "left_hip_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 185.0,
+      "rated_nm": 110.0,
+      "rating_basis": "peak",
+      "rating_nm": 185.0,
+      "required_nm": 38.717029,
+      "safety_factor": 4.7783
+     },
+     "left_knee_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 145.0,
+      "rated_nm": 85.0,
+      "rating_basis": "peak",
+      "rating_nm": 145.0,
+      "required_nm": 50.026782,
+      "safety_factor": 2.8984
+     },
+     "left_shoulder_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 95.0,
+      "rated_nm": 55.0,
+      "rating_basis": "peak",
+      "rating_nm": 95.0,
+      "required_nm": 3.436443,
+      "safety_factor": 27.6449
+     },
+     "left_wrist_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 22.0,
+      "rated_nm": 12.0,
+      "rating_basis": "peak",
+      "rating_nm": 22.0,
+      "required_nm": 0.052974,
+      "safety_factor": 415.2981
+     },
+     "neck_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 32.0,
+      "rated_nm": 18.0,
+      "rating_basis": "peak",
+      "rating_nm": 32.0,
+      "required_nm": 0.604296,
+      "safety_factor": 52.9542
+     },
+     "right_ankle_actuator": {
+      "gated": false,
+      "passed": null,
+      "peak_nm": 28.0,
+      "rated_nm": 18.0,
+      "rating_basis": "peak",
+      "rating_nm": 28.0,
+      "required_nm": 0.45126,
+      "safety_factor": 62.0485
+     },
+     "right_elbow_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 65.0,
+      "rated_nm": 38.0,
+      "rating_basis": "peak",
+      "rating_nm": 65.0,
+      "required_nm": 0.338936,
+      "safety_factor": 191.7769
+     },
+     "right_hip_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 185.0,
+      "rated_nm": 110.0,
+      "rating_basis": "peak",
+      "rating_nm": 185.0,
+      "required_nm": 33.716778,
+      "safety_factor": 5.4869
+     },
+     "right_knee_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 145.0,
+      "rated_nm": 85.0,
+      "rating_basis": "peak",
+      "rating_nm": 145.0,
+      "required_nm": 1.9602,
+      "safety_factor": 73.972
+     },
+     "right_shoulder_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 95.0,
+      "rated_nm": 55.0,
+      "rating_basis": "peak",
+      "rating_nm": 95.0,
+      "required_nm": 3.436443,
+      "safety_factor": 27.6449
+     },
+     "right_wrist_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 22.0,
+      "rated_nm": 12.0,
+      "rating_basis": "peak",
+      "rating_nm": 22.0,
+      "required_nm": 0.052974,
+      "safety_factor": 415.2981
+     },
+     "waist_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 165.0,
+      "rated_nm": 95.0,
+      "rating_basis": "peak",
+      "rating_nm": 165.0,
+      "required_nm": 4.930506,
+      "safety_factor": 33.4651
+     }
+    },
+    "name": "single_stance_push_off_1.35mps",
+    "passed": true
+   },
+   {
+    "joints": {
+     "left_ankle_actuator": {
+      "gated": false,
+      "passed": null,
+      "peak_nm": 28.0,
+      "rated_nm": 18.0,
+      "rating_basis": "peak",
+      "rating_nm": 28.0,
+      "required_nm": 21.344598,
+      "safety_factor": 1.3118
+     },
+     "left_elbow_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 65.0,
+      "rated_nm": 38.0,
+      "rating_basis": "peak",
+      "rating_nm": 65.0,
+      "required_nm": 33.46191,
+      "safety_factor": 1.9425
+     },
+     "left_hip_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 185.0,
+      "rated_nm": 110.0,
+      "rating_basis": "peak",
+      "rating_nm": 185.0,
+      "required_nm": 20.653974,
+      "safety_factor": 8.9571
+     },
+     "left_knee_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 145.0,
+      "rated_nm": 85.0,
+      "rating_basis": "peak",
+      "rating_nm": 145.0,
+      "required_nm": 17.770815,
+      "safety_factor": 8.1594
+     },
+     "left_shoulder_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 95.0,
+      "rated_nm": 55.0,
+      "rating_basis": "peak",
+      "rating_nm": 95.0,
+      "required_nm": 63.791081,
+      "safety_factor": 1.4892
+     },
+     "left_wrist_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 22.0,
+      "rated_nm": 12.0,
+      "rating_basis": "peak",
+      "rating_nm": 22.0,
+      "required_nm": 5.22873,
+      "safety_factor": 4.2075
+     },
+     "neck_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 32.0,
+      "rated_nm": 18.0,
+      "rating_basis": "peak",
+      "rating_nm": 32.0,
+      "required_nm": 0.604296,
+      "safety_factor": 52.9542
+     },
+     "right_ankle_actuator": {
+      "gated": false,
+      "passed": null,
+      "peak_nm": 28.0,
+      "rated_nm": 18.0,
+      "rating_basis": "peak",
+      "rating_nm": 28.0,
+      "required_nm": 40.772322,
+      "safety_factor": 0.6867
+     },
+     "right_elbow_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 65.0,
+      "rated_nm": 38.0,
+      "rating_basis": "peak",
+      "rating_nm": 65.0,
+      "required_nm": 33.46191,
+      "safety_factor": 1.9425
+     },
+     "right_hip_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 185.0,
+      "rated_nm": 110.0,
+      "rating_basis": "peak",
+      "rating_nm": 185.0,
+      "required_nm": 20.459736,
+      "safety_factor": 9.0421
+     },
+     "right_knee_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 145.0,
+      "rated_nm": 85.0,
+      "rating_basis": "peak",
+      "rating_nm": 145.0,
+      "required_nm": 37.371195,
+      "safety_factor": 3.88
+     },
+     "right_shoulder_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 95.0,
+      "rated_nm": 55.0,
+      "rating_basis": "peak",
+      "rating_nm": 95.0,
+      "required_nm": 63.791081,
+      "safety_factor": 1.4892
+     },
+     "right_wrist_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 22.0,
+      "rated_nm": 12.0,
+      "rating_basis": "peak",
+      "rating_nm": 22.0,
+      "required_nm": 5.22873,
+      "safety_factor": 4.2075
+     },
+     "waist_actuator": {
+      "gated": true,
+      "passed": true,
+      "peak_nm": 165.0,
+      "rated_nm": 95.0,
+      "rating_basis": "peak",
+      "rating_nm": 165.0,
+      "required_nm": 127.582162,
+      "safety_factor": 1.2933
+     }
+    },
+    "name": "full_reach_carry_5kg_per_arm",
+    "passed": true
+   }
+  ],
+  "passed": true,
+  "robot_type": "humanoid",
+  "sf_required": 1.25,
+  "spec_name": "humanoid_h2_1830",
+  "total_mass_kg": 63.4,
+  "worst_case_per_joint": {
+   "left_ankle_actuator": {
+    "case": "single_stance_push_off_1.35mps",
+    "gated": false,
+    "rating_nm": 28.0,
+    "required_nm": 60.850253,
+    "sf": 0.4601
+   },
+   "left_elbow_actuator": {
+    "case": "full_reach_carry_5kg_per_arm",
+    "gated": true,
+    "rating_nm": 65.0,
+    "required_nm": 33.46191,
+    "sf": 1.9425
+   },
+   "left_hip_actuator": {
+    "case": "single_stance_push_off_1.35mps",
+    "gated": true,
+    "rating_nm": 185.0,
+    "required_nm": 38.717029,
+    "sf": 4.7783
+   },
+   "left_knee_actuator": {
+    "case": "deep_squat_90deg_payload_10kg",
+    "gated": true,
+    "rating_nm": 145.0,
+    "required_nm": 73.916213,
+    "sf": 1.9617
+   },
+   "left_shoulder_actuator": {
+    "case": "full_reach_carry_5kg_per_arm",
+    "gated": true,
+    "rating_nm": 95.0,
+    "required_nm": 63.791081,
+    "sf": 1.4892
+   },
+   "left_wrist_actuator": {
+    "case": "deep_squat_90deg_payload_10kg",
+    "gated": true,
+    "rating_nm": 22.0,
+    "required_nm": 5.22873,
+    "sf": 4.2075
+   },
+   "neck_actuator": {
+    "case": "standing",
+    "gated": true,
+    "rating_nm": 18.0,
+    "required_nm": 0.604296,
+    "sf": 29.7867
+   },
+   "right_ankle_actuator": {
+    "case": "standing",
+    "gated": false,
+    "rating_nm": 18.0,
+    "required_nm": 40.772322,
+    "sf": 0.4415
+   },
+   "right_elbow_actuator": {
+    "case": "full_reach_carry_5kg_per_arm",
+    "gated": true,
+    "rating_nm": 65.0,
+    "required_nm": 33.46191,
+    "sf": 1.9425
+   },
+   "right_hip_actuator": {
+    "case": "standing",
+    "gated": true,
+    "rating_nm": 110.0,
+    "required_nm": 20.459736,
+    "sf": 5.3764
+   },
+   "right_knee_actuator": {
+    "case": "deep_squat_90deg_payload_10kg",
+    "gated": true,
+    "rating_nm": 145.0,
+    "required_nm": 73.916213,
+    "sf": 1.9617
+   },
+   "right_shoulder_actuator": {
+    "case": "full_reach_carry_5kg_per_arm",
+    "gated": true,
+    "rating_nm": 95.0,
+    "required_nm": 63.791081,
+    "sf": 1.4892
+   },
+   "right_wrist_actuator": {
+    "case": "deep_squat_90deg_payload_10kg",
+    "gated": true,
+    "rating_nm": 22.0,
+    "required_nm": 5.22873,
+    "sf": 4.2075
+   },
+   "waist_actuator": {
+    "case": "full_reach_carry_5kg_per_arm",
+    "gated": true,
+    "rating_nm": 165.0,
+    "required_nm": 127.582162,
+    "sf": 1.2933
+   }
+  }
+ },
+ "zmp": {
+  "assumptions": {
+   "forward_accel_mps2": 0.6,
+   "push_impulse_ns": 25.0,
+   "push_model": "LIP capture point shift dv*sqrt(h/g)"
+  },
+  "cases": [
+   {
+    "margin_mm": 98.08,
+    "name": "double_support_static",
+    "note": "CoM projection inside support hull",
+    "passed": true,
+    "zmp_mm": [
+     2.25,
+     -1.92
+    ]
+   },
+   {
+    "margin_mm": 32.74,
+    "name": "double_support_forward_accel",
+    "note": "a=0.6 m/s^2, ZMP shift -h*a/g",
+    "passed": true,
+    "zmp_mm": [
+     2.25,
+     -67.26
+    ]
+   },
+   {
+    "margin_mm": 35.12,
+    "name": "lateral_push_capture",
+    "note": "J=25.0 N.s, dv=0.394 m/s, LIP capture shift",
+    "passed": true,
+    "zmp_mm": [
+     132.38,
+     -1.92
+    ]
+   },
+   {
+    "margin_mm": 32.74,
+    "name": "single_stance_left_gait_shifted",
+    "note": "CoM gait-shifted 80% over stance foot + forward accel",
+    "passed": true,
+    "zmp_mm": [
+     -87.55,
+     -67.26
+    ]
+   }
+  ],
+  "com_height_mm": 1068.37,
+  "com_mm": [
+   2.246,
+   -1.921,
+   1068.368
+  ],
+  "feet": [
+   {
+    "center_mm": [
+     -110,
+     35
+    ],
+    "ref": "left_foot_shell",
+    "size_mm": [
+     115,
+     270
+    ]
+   },
+   {
+    "center_mm": [
+     110,
+     35
+    ],
+    "ref": "right_foot_shell",
+    "size_mm": [
+     115,
+     270
+    ]
+   }
+  ],
+  "hull_mm": [
+   [
+    -167.5,
+    -100.0
+   ],
+   [
+    167.5,
+    -100.0
+   ],
+   [
+    167.5,
+    170.0
+   ],
+   [
+    -167.5,
+    170.0
+   ]
+  ],
+  "passed": true,
+  "static_margin_mm": 98.08,
+  "support_area_mm2": 90450.0,
+  "support_bounds_mm": {
+   "x": [
+    -167.5,
+    167.5
+   ],
+   "y": [
+    -100.0,
+    170.0
+   ]
+  },
+  "tipping_angle_deg": 5.245,
+  "total_mass_kg": 63.4
+ }
+}

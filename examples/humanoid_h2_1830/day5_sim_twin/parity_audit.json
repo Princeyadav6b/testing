@@ -1,0 +1,28 @@
+{
+ "joint_parity": {
+  "extra_in_isaac": [],
+  "extra_in_mjcf": [],
+  "isaac_named_count": 31,
+  "missing_in_isaac": [],
+  "missing_in_mjcf": [],
+  "mjcf_hinge_count": 31,
+  "passed": true,
+  "urdf_revolute_count": 31
+ },
+ "passed": true,
+ "pin_parity": {
+  "missing_in_firmware": [],
+  "passed": true,
+  "u1_net_count": 27
+ },
+ "safety_guards": {
+  "passed": true,
+  "tokens_present": {
+   "cut_all_actuators_safe": true,
+   "estop_exti_isr": true,
+   "thermal_cutoff_105c": true,
+   "watchdog_iwdg": true
+  }
+ },
+ "spec_name": "humanoid_h2_1830"
+}

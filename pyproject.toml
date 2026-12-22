@@ -38,6 +38,7 @@ forgebot-mcp = "mcp_server:main"
 
 [tool.setuptools]
 py-modules = ["forgebot_cli", "mcp_server", "install_skills"]
+packages = ["forgebot_core"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

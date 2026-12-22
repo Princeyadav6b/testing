@@ -18,7 +18,7 @@ One `robot_spec.json` in → anatomy cutaway, manufacturable CAD + URDF, interna
 > firmware on real hardware without native KiCad 9 DRC/ERC (`kicad-cli`), real
 > STM32H743 compilation (`arm-none-eabi-gcc` + CMSIS headers), and bench
 > verification** (current-limited PSU, E-Stop proof, joint jog checks).
-> Those native-tool gates are planned as Fix Sprints 2–3 and are **not yet wired into CI** —
+> Those native-tool gates are planned as follow-up native gates and are **not yet wired into CI** —
 > until they are, every "PASS" below means
 > *internal-consistency PASS*, not hardware-proven correctness.
 
@@ -37,7 +37,7 @@ No install yet? Every command also works module-style from a clone:
 and `python3 -m forgebot_core.doctor`.
 
 `forgebot run` executes the whole closed loop in about a second per robot:
-Day 1–5 pipeline → Day 7 100-rule audit → Day 8 BOM → offline dashboard
+stages 01–05 → 06 100-rule audit → 07 BOM → offline dashboard
 (`00_ForgeBot_Master_Dashboard.html` — open it in any browser, no server).
 
 Try the other flagship robots the same way: `rover_x9_amr`, `cobot_6x_pro`,
@@ -50,13 +50,13 @@ Try the other flagship robots the same way: `rover_x9_amr`, `cobot_6x_pro`,
 ```mermaid
 flowchart TD
     A["robot_spec.json<br/>(parts, mass, DOF, torques, materials)"]
-    B["Day 1 · Anatomy<br/>isometric cutaway HTML<br/>(0 external URLs, 0 NaN)"]
-    C["Day 2 · Mechanical CAD<br/>OBJ / STL / URDF · fastener BOM<br/>connectivity · DFM · interference"]
-    D["Day 3 · EDA<br/>4-layer KiCad PCB + SCH<br/>IPC-2221 power audit · geometric DRC"]
-    E["Day 4 · Physics<br/>torque SF · thermal I²R · battery sag<br/>FEA yield/buckling/deflection · ZMP"]
-    F["Day 5 · Sim-to-Real<br/>MuJoCo MJCF · Isaac Lab 3.0 cfg<br/>STM32H7 firmware · ROS 2<br/>URDF↔MJCF↔Isaac + pin parity gates"]
-    G["Day 7 · 100 Hardware Rules<br/>20 automated checks mapped<br/>80 advisory manual-review rules"]
-    H["Day 8 · BOM & Sourcing<br/>USD (LCSC/DigiKey/Mouser) + INR (Robu.in/Evelta)<br/>custom_scratch · cots_assemble · hybrid_shield"]
+    B["01 · Interactive Anatomy<br/>isometric cutaway HTML<br/>(0 external URLs, 0 NaN)"]
+    C["02 · Mechanical CAD & URDF<br/>OBJ / STL / URDF · fastener BOM<br/>connectivity · DFM · interference"]
+    D["03 · 4-Layer PCB & Power<br/>4-layer KiCad PCB + SCH<br/>IPC-2221 power audit · geometric DRC"]
+    E["04 · Physics, Thermal & FEA<br/>torque SF · thermal I²R · battery sag<br/>FEA yield/buckling/deflection · ZMP"]
+    F["05 · Sim-to-Real Twin<br/>MuJoCo MJCF · Isaac Lab 3.0 cfg<br/>STM32H7 firmware · ROS 2<br/>URDF↔MJCF↔Isaac + pin parity gates"]
+    G["06 · Hardware Rules (100)<br/>20 automated checks mapped<br/>80 advisory manual-review rules"]
+    H["07 · Multi-Vendor BOM & Dashboard<br/>USD (LCSC/DigiKey/Mouser) + INR (Robu.in/Evelta)<br/>custom_scratch · cots_assemble · hybrid_shield"]
     I["Master Engineering Cockpit<br/>00_ForgeBot_Master_Dashboard.html<br/>offline · KPIs · tabs · smoke checklist"]
     J["MCP Server v2 (8 tools)<br/>+ unified forgebot CLI<br/>for 6 AI coding agents"]
 
@@ -67,15 +67,14 @@ flowchart TD
 
 | Stage | Engine | Gate (never weakened to pass) |
 |---|---|---|
-| Day 1 Anatomy | `anatomy_iso_svg.py` | valid spec, self-contained HTML |
-| Day 2 CAD | `parametric_cad_engine.py`, `cad_urdf_exporter.py` | 1 connected component, 0 floating, DFM ≥2 mm walls |
-| Day 3 EDA | `ipc2221_power_audit.py`, `kicad4layer_engine.py` | IPC-2221 trace sizing + **internal** geometric DRC (native `kicad-cli` gate pending — Sprint 3) |
-| Day 4 Physics | `physics_dynamics_engine.py` | gated torque SF ≥ 1.25, thermal, battery, FEA, ZMP |
-| Day 5 Sim twin | `sim_to_real_exporter.py` | internal text parity (joint names / pin sync / safety tokens) |
-| Day 6 Pipeline | `pipeline_runner.py` | `master_verification_report.json`, all 5 stages |
-| Day 7 Rules | `hardware_rules_auditor.py`, `references/hardware_rules_100.md` | 100 rules; automated subset must pass |
-| Day 8 BOM + Dashboard | `bom_sourcing_engine.py`, `dashboard_generator.py` | exact USD↔INR sums, offline dashboard |
-| Day 9 MCP + CLI | `mcp_server.py`, `cli.py` | 8 stdlib MCP tools, one-command CLI |
+| 01 · Interactive Anatomy | `anatomy_iso_svg.py` | valid spec, self-contained HTML |
+| 02 · Mechanical CAD & URDF | `parametric_cad_engine.py`, `cad_urdf_exporter.py` | 1 connected component, 0 floating, DFM ≥2 mm walls |
+| 03 · 4-Layer PCB & Power Integrity | `ipc2221_power_audit.py`, `kicad4layer_engine.py` | IPC-2221 trace sizing + **internal** geometric DRC (native `kicad-cli` gate pending) |
+| 04 · Physics, Thermal & Structural Audit | `physics_dynamics_engine.py` | gated torque SF ≥ 1.25, thermal, battery, FEA, ZMP |
+| 05 · Sim-to-Real Twin & Firmware | `sim_to_real_exporter.py` | internal text parity (joint names / pin sync / safety tokens) |
+| 06 · Hardware Rules & Compliance | `hardware_rules_auditor.py`, `references/hardware_rules_100.md` | 100 rules; automated subset must pass |
+| 07 · Multi-Vendor BOM & Dashboard | `bom_sourcing_engine.py`, `dashboard_generator.py` | exact USD↔INR sums, offline dashboard |
+| Agent interface | `mcp_server.py`, `cli.py` | 8 stdlib MCP tools, one-command CLI |
 
 ---
 
@@ -116,7 +115,7 @@ available as a universal `forgebot_mcp_config.json` snippet.
 |---|---|
 | `forgebot_doctor` | Environment health report (JSON) |
 | `forgebot_list_examples` | Flagship robots with mass/DOF/archetype |
-| `forgebot_run_pipeline` | Day 1–5 closed-loop pipeline run |
+| `forgebot_run_pipeline` | Stages 01–05 closed-loop pipeline run |
 | `forgebot_audit_rules` | 100-rule audit on a pipeline report |
 | `forgebot_generate_bom` | USD/INR Master BOM (3 build modes) |
 | `forgebot_generate_dashboard` | Offline Master Cockpit HTML |
@@ -129,7 +128,7 @@ available as a universal `forgebot_mcp_config.json` snippet.
 
 | Mode | What you buy | Soldering |
 |---|---|---|
-| `custom_scratch` | Day 3 4-layer KiCad PCBA, verified LCSC C-codes (e.g. STM32H743 `C114409`), JLCPCB fab + SMT | SMT assembly (JLCPCB) |
+| `custom_scratch` | Stage-03 4-layer KiCad PCBA, verified LCSC C-codes (e.g. STM32H743 `C114409`), JLCPCB fab + SMT | SMT assembly (JLCPCB) |
 | `cots_assemble` | DevKit + buck/driver/IMU/INA226 breakouts, XT60/JST harness (`08_COTS_Wiring_Guide.md` included) | **zero SMD soldering** |
 | `hybrid_shield` | COTS modules on a header-only carrier PCB | hand headers only |
 
@@ -164,7 +163,7 @@ forgebot_core/            engines (stdlib-only): anatomy, CAD, URDF,
                           dashboard, MCP server, unified CLI
 examples/                 4 flagship robots, each with pipeline_out/
 references/               hardware_rules_100.md (MECH/EDA/PHYS/SIM)
-tests/                    Day 1 → Day 10 suites (285+ tests)
+tests/                    all stage suites (285+ tests)
 .github/workflows/ci.yml  Python 3.10–3.12 matrix + CLI smoke test
 forgebot_cli.py           thin root wrapper (`python3 forgebot_cli.py ...`)
 pyproject.toml            v11.0.0 packaging, zero runtime dependencies
@@ -182,7 +181,7 @@ pyproject.toml            v11.0.0 packaging, zero runtime dependencies
   by internal text-parity audits; a live MuJoCo step test runs only
   when `mujoco` is installed. **Native KiCad 9 DRC/ERC and real
   `arm-none-eabi-gcc` firmware compilation gates are not yet in CI**
-  (Fix Sprints 2–3) — generated PCB/firmware files must be treated
+  — generated PCB/firmware files must be treated
   as conceptual until those gates pass.
 - **BOM prices are deterministic estimates** from fixed unit-price
   tables (LCSC/DigiKey/Mouser USD; Robu.in/Evelta INR via FX) — exact

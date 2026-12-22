@@ -20,6 +20,10 @@ jobs:
         run: pip install -e ".[dev]"
       - name: Run test suite
         run: pytest -v
+      - name: Firmware syntax check (real g++ + CMSIS stub)
+        run: |
+          python3 -c "import json; from forgebot_core.kicad4layer_engine import build_board_design; from forgebot_core.sim_to_real_exporter import generate_stm32h7_firmware; spec=json.load(open('examples/humanoid_h2_1830/robot_spec.json')); open('/tmp/fw.cpp','w').write(generate_stm32h7_firmware(spec, build_board_design(spec))['05_stm32h7_firmware.cpp'])"
+          g++ -std=c++17 -fsyntax-only -Wall -Wextra -Werror -I tools/cmsis_stub /tmp/fw.cpp
       - name: forgebot doctor check
         run: python3 -m forgebot_core.doctor --json
       - name: One-command CLI smoke test

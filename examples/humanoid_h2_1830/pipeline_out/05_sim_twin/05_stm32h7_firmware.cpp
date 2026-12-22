@@ -8,6 +8,7 @@
 // the software mirrors of the Day-4 thermal/battery audits.
 // ============================================================
 #include <Arduino.h>
+#include "stm32h7xx.h"  // STM32H743 CMSIS device header
 #include <stdint.h>
 
 // ---- Safety limits (Day-4 thermal + Day-3 power budget) ----
@@ -69,7 +70,7 @@ static const U1PadBinding kU1PadMap[] = {
     {"T12", "NRST"},
     {"B12", "NRST"},
 };
-static const int kU1PadCount =
+[[maybe_unused]] static const int kU1PadCount =
     (int)(sizeof(kU1PadMap) / sizeof(kU1PadMap[0]));
 
 // ---- Bus pin bindings (resolved from the U1 net map) ----
@@ -127,29 +128,58 @@ void cut_all_actuators_safe() {
   }
 }
 
-extern "C" void EXTI15_10_IRQHandler(void) {
-  if (EXTI->PR & ESTOP_EXTI_LINE) {
-    EXTI->PR = ESTOP_EXTI_LINE;  // clear pending bit
+extern "C" void EXTI0_IRQHandler(void) {
+  if (EXTI->PR1 & ESTOP_EXTI_LINE) {
+    EXTI->PR1 = ESTOP_EXTI_LINE;  // clear pending (H7 register is PR1)
     cut_all_actuators_safe();
   }
 }
 
 // ---- ~5 ms independent watchdog (LSI 32 kHz, /4, RLR=40) ----
 static void watchdog_init_5ms() {
-  IWDG->KR = 0xCCCC;  // unlock
-  IWDG->KR = 0x5555;  // enable register access
-  IWDG->PR = 0;       // prescaler /4
-  IWDG->RLR = 40;     // (40+1)*4/32000 s ~= 5.1 ms window
-  IWDG->KR = 0xAAAA;  // reload + start
+  IWDG1->KR = 0xCCCC;  // unlock
+  IWDG1->KR = 0x5555;  // enable register access
+  IWDG1->PR = 0;       // prescaler /4
+  IWDG1->RLR = 40;     // (40+1)*4/32000 s ~= 5.1 ms window
+  IWDG1->KR = 0xAAAA;  // reload + start
 }
-static inline void watchdog_feed() { IWDG->KR = 0xAAAA; }
+static inline void watchdog_feed() { IWDG1->KR = 0xAAAA; }
 
-// ---- Peripheral init stubs (bind to HAL handles) ----
+// ---- Peripheral init (CMSIS registers, STM32H743) ----
 static void bmi088_init_spi() { /* SPI1 @ GPIO pads above */ }
 static void ina226_init_i2c() { /* I2C1 @ 400 kHz */ }
-static void fdcan1_init() { /* FDCAN1 1 Mbit/s arbitration, 4 Mbit/s data (CAN-FD) */ }
+static void estop_exti_init() {
+  // Route EXTI line 0 (E-Stop input) to port A via SYSCFG EXTICR.
+  SYSCFG->EXTICR[0] &= ~(0xFu << 0);
+  SYSCFG->EXTICR[0] |= (0u << 0);  // PA0 = E-Stop EXTI input
+  EXTI->IMR1 |= ESTOP_EXTI_LINE;   // unmask line 0
+  EXTI->FTSR1 |= ESTOP_EXTI_LINE;  // falling edge (E-Stop press)
+  EXTI->PR1 = ESTOP_EXTI_LINE;     // clear any stale pending bit
+  NVIC_EnableIRQ(EXTI0_IRQn);
+}
+static void fdcan1_init() {
+  // FDCAN1: 1 Mbit/s arbitration, 4 Mbit/s data (CAN-FD).
+  FDCAN1->CCCR |= (1u << 0);  // request INIT mode
+  FDCAN1->NBTP = 0x06000A03u;  // nominal timing (1 Mbit/s @ 80 MHz)
+  FDCAN1->TXBC = (31u << 16) | (32u << 0);  // 32 TX buffers @ RAM 0
+  FDCAN1->CCCR &= ~(1u << 0);  // leave INIT mode
+}
 static void usb_otg_fs_init() { /* USB-C device, CDC console */ }
-static void fdcan_send_zero_torque(uint8_t can_id) { (void)can_id; }
+static void fdcan_send_zero_torque(uint8_t can_id) {
+  // 1) Hardware first: PC13 is the actuator-driver enable line
+  //    (high = enabled). Reset it via BSRR so drivers are OFF
+  //    even if the CAN frame below is lost or delayed.
+  GPIOC->BSRR = (1u << 13) << 16;  // PC13 low = drivers disabled
+  // 2) Zero-torque CAN-FD frame to this actuator node (FDCAN RAM).
+  const uint32_t buffer = (uint32_t)(can_id & 0x1Fu);
+  volatile uint32_t* tx_element =
+      (volatile uint32_t*)(uintptr_t)(0x52000000u + buffer * 16u);
+  tx_element[0] = ((uint32_t)(can_id & 0x7FFu) << 18);  // std ID
+  tx_element[1] = (8u << 16);  // DLC = 8 bytes
+  tx_element[2] = 0u;  // torque command 0.0 (axis 1)
+  tx_element[3] = 0u;  // torque command 0.0 (axis 2 / config)
+  FDCAN1->TXBAR = (1u << buffer);  // request transmission
+}
 
 // ---- Day-4 mirrors: thermal + current foldback ----
 static void apply_safety_foldback() {
@@ -187,6 +217,7 @@ void setup() {
   ina226_init_i2c();
   fdcan1_init();
   usb_otg_fs_init();
+  estop_exti_init();
   watchdog_init_5ms();
   g_armed = true;
 }

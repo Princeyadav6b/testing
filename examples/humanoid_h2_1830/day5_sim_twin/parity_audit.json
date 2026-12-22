@@ -1,5 +1,6 @@
 {
  "joint_parity": {
+  "expected_count": 31,
   "extra_in_isaac": [],
   "extra_in_mjcf": [],
   "isaac_named_count": 31,

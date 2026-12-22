@@ -33,50 +33,6 @@ INIT_JOINT_POS = {'left_ankle_actuator_joint_pitch': 0.26, 'left_knee_actuator_j
 
 
 @configclass
-class ForgeBotHumanoidCfg(ManagerBasedRLEnvCfg):
-    """Bipedal locomotion task on the ForgeBot MJCF (newton_mjwarp)."""
-
-    sim: sim_utils.SimulationCfg = sim_utils.SimulationCfg(
-        dt=1.0 / 200.0, render_interval=4, physics_engine="newton_mjwarp",
-    )
-
-    robot: ArticulationCfg = ArticulationCfg(
-        spawn=sim_utils.MjcfFileCfg(
-            mjcf_path=ROBOT_MJCF_PATH,
-            contact_props={"material_props": {"friction": 1.0}}),
-        init_state=ArticulationCfg.InitialStateCfg(
-            pos=(0.0, 0.0, 0.96),
-            joint_pos=INIT_JOINT_POS,
-            joint_vel={}),
-        actuators={
-    "left_ankle_actuator": ImplicitActuatorCfg(joint_names_expr=['left_ankle_actuator_joint_pitch', 'left_ankle_actuator_joint_roll'], stiffness=42.0, damping=4.2, effort_limit=28.0),
-    "left_elbow_actuator": ImplicitActuatorCfg(joint_names_expr=['left_elbow_actuator_joint_pitch'], stiffness=97.5, damping=9.75, effort_limit=65.0),
-    "left_hip_actuator": ImplicitActuatorCfg(joint_names_expr=['left_hip_actuator_joint_roll', 'left_hip_actuator_joint_pitch', 'left_hip_actuator_joint_yaw'], stiffness=277.5, damping=27.75, effort_limit=185.0),
-    "left_knee_actuator": ImplicitActuatorCfg(joint_names_expr=['left_knee_actuator_joint_pitch'], stiffness=217.5, damping=21.75, effort_limit=145.0),
-    "left_shoulder_actuator": ImplicitActuatorCfg(joint_names_expr=['left_shoulder_actuator_joint_roll', 'left_shoulder_actuator_joint_pitch', 'left_shoulder_actuator_joint_yaw'], stiffness=142.5, damping=14.25, effort_limit=95.0),
-    "left_wrist_actuator": ImplicitActuatorCfg(joint_names_expr=['left_wrist_actuator_joint_roll', 'left_wrist_actuator_joint_pitch', 'left_wrist_actuator_joint_yaw'], stiffness=33.0, damping=3.3, effort_limit=22.0),
-    "neck_actuator": ImplicitActuatorCfg(joint_names_expr=['neck_actuator_joint_pitch', 'neck_actuator_joint_yaw'], stiffness=48.0, damping=4.8, effort_limit=32.0),
-    "right_ankle_actuator": ImplicitActuatorCfg(joint_names_expr=['right_ankle_actuator_joint_pitch', 'right_ankle_actuator_joint_roll'], stiffness=42.0, damping=4.2, effort_limit=28.0),
-    "right_elbow_actuator": ImplicitActuatorCfg(joint_names_expr=['right_elbow_actuator_joint_pitch'], stiffness=97.5, damping=9.75, effort_limit=65.0),
-    "right_hip_actuator": ImplicitActuatorCfg(joint_names_expr=['right_hip_actuator_joint_roll', 'right_hip_actuator_joint_pitch', 'right_hip_actuator_joint_yaw'], stiffness=277.5, damping=27.75, effort_limit=185.0),
-    "right_knee_actuator": ImplicitActuatorCfg(joint_names_expr=['right_knee_actuator_joint_pitch'], stiffness=217.5, damping=21.75, effort_limit=145.0),
-    "right_shoulder_actuator": ImplicitActuatorCfg(joint_names_expr=['right_shoulder_actuator_joint_roll', 'right_shoulder_actuator_joint_pitch', 'right_shoulder_actuator_joint_yaw'], stiffness=142.5, damping=14.25, effort_limit=95.0),
-    "right_wrist_actuator": ImplicitActuatorCfg(joint_names_expr=['right_wrist_actuator_joint_roll', 'right_wrist_actuator_joint_pitch', 'right_wrist_actuator_joint_yaw'], stiffness=33.0, damping=3.3, effort_limit=22.0),
-    "waist_actuator": ImplicitActuatorCfg(joint_names_expr=['waist_actuator_joint_yaw', 'waist_actuator_joint_pitch', 'waist_actuator_joint_roll'], stiffness=247.5, damping=24.75, effort_limit=165.0),
-        },
-    )
-
-    rewards = RewardsCfg = None
-
-    def __post_init__(self):
-        self.decimation = 4            # 200 Hz physics / 50 Hz policy
-        self.episode_length_s = 20.0
-        self.viewer.eye = (2.5, 2.5, 1.6)
-        self.sim.nconmax = 40
-        self.sim.njmax = 160
-
-
-@configclass
 class RewardsCfg:
     """Bipedal locomotion reward terms (Isaac Lab manager terms)."""
 
@@ -94,3 +50,48 @@ class RewardsCfg:
         func="feet_air_time", weight=0.25,
         params={"threshold": 0.4})
     lin_vel_z_l2 = RewardTermCfg(func="lin_vel_z_l2", weight=-0.5)
+
+
+@configclass
+class ForgeBotHumanoidCfg(ManagerBasedRLEnvCfg):
+    """Bipedal locomotion task on the ForgeBot MJCF (newton_mjwarp)."""
+
+    sim: sim_utils.SimulationCfg = sim_utils.SimulationCfg(
+        dt=1.0 / 200.0, render_interval=4, physics_engine="newton_mjwarp",
+    )
+
+    robot: ArticulationCfg = ArticulationCfg(
+        spawn=sim_utils.MjcfFileCfg(
+            mjcf_path=ROBOT_MJCF_PATH,
+            contact_props={"material_props": {"friction": 1.0}}),
+        init_state=ArticulationCfg.InitialStateCfg(
+            pos=(0.0, 0.0, 0.96),
+            joint_pos=INIT_JOINT_POS,
+            joint_vel={}),
+        actuators={
+    "left_ankle_actuator": ImplicitActuatorCfg(joint_names_expr=['left_ankle_actuator_joint_pitch', 'left_ankle_actuator_joint_roll'], stiffness=157.5, damping=15.75, effort_limit=105.0),
+    "left_elbow_actuator": ImplicitActuatorCfg(joint_names_expr=['left_elbow_actuator_joint_pitch'], stiffness=97.5, damping=9.75, effort_limit=65.0),
+    "left_hip_actuator": ImplicitActuatorCfg(joint_names_expr=['left_hip_actuator_joint_roll', 'left_hip_actuator_joint_pitch', 'left_hip_actuator_joint_yaw'], stiffness=277.5, damping=27.75, effort_limit=185.0),
+    "left_knee_actuator": ImplicitActuatorCfg(joint_names_expr=['left_knee_actuator_joint_pitch'], stiffness=217.5, damping=21.75, effort_limit=145.0),
+    "left_shoulder_actuator": ImplicitActuatorCfg(joint_names_expr=['left_shoulder_actuator_joint_roll', 'left_shoulder_actuator_joint_pitch', 'left_shoulder_actuator_joint_yaw'], stiffness=142.5, damping=14.25, effort_limit=95.0),
+    "left_wrist_actuator": ImplicitActuatorCfg(joint_names_expr=['left_wrist_actuator_joint_roll', 'left_wrist_actuator_joint_pitch', 'left_wrist_actuator_joint_yaw'], stiffness=33.0, damping=3.3, effort_limit=22.0),
+    "neck_actuator": ImplicitActuatorCfg(joint_names_expr=['neck_actuator_joint_pitch', 'neck_actuator_joint_yaw'], stiffness=48.0, damping=4.8, effort_limit=32.0),
+    "right_ankle_actuator": ImplicitActuatorCfg(joint_names_expr=['right_ankle_actuator_joint_pitch', 'right_ankle_actuator_joint_roll'], stiffness=157.5, damping=15.75, effort_limit=105.0),
+    "right_elbow_actuator": ImplicitActuatorCfg(joint_names_expr=['right_elbow_actuator_joint_pitch'], stiffness=97.5, damping=9.75, effort_limit=65.0),
+    "right_hip_actuator": ImplicitActuatorCfg(joint_names_expr=['right_hip_actuator_joint_roll', 'right_hip_actuator_joint_pitch', 'right_hip_actuator_joint_yaw'], stiffness=277.5, damping=27.75, effort_limit=185.0),
+    "right_knee_actuator": ImplicitActuatorCfg(joint_names_expr=['right_knee_actuator_joint_pitch'], stiffness=217.5, damping=21.75, effort_limit=145.0),
+    "right_shoulder_actuator": ImplicitActuatorCfg(joint_names_expr=['right_shoulder_actuator_joint_roll', 'right_shoulder_actuator_joint_pitch', 'right_shoulder_actuator_joint_yaw'], stiffness=142.5, damping=14.25, effort_limit=95.0),
+    "right_wrist_actuator": ImplicitActuatorCfg(joint_names_expr=['right_wrist_actuator_joint_roll', 'right_wrist_actuator_joint_pitch', 'right_wrist_actuator_joint_yaw'], stiffness=33.0, damping=3.3, effort_limit=22.0),
+    "waist_actuator": ImplicitActuatorCfg(joint_names_expr=['waist_actuator_joint_yaw', 'waist_actuator_joint_pitch', 'waist_actuator_joint_roll'], stiffness=247.5, damping=24.75, effort_limit=165.0),
+        },
+    )
+
+    rewards: RewardsCfg = RewardsCfg()
+
+    def __post_init__(self):
+        self.decimation = 4            # 200 Hz physics / 50 Hz policy
+        self.episode_length_s = 20.0
+        self.viewer.eye = (2.5, 2.5, 1.6)
+        # Solver buffers nconmax=40 / njmax=160 are set via SIM_PHYSICS.
+
+

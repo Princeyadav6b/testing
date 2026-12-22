@@ -13,10 +13,10 @@
       <inertial pos="0 0 0" mass="3.2" diaginertia="0.016986667 0.036053333 0.042586667"/>
       <geom name="geom_pelvis_frame" type="box" size="0.17 0.105 0.07" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
       <body name="axis_dummy_2" pos="-0.11 0 -0.125">
-        <joint name="left_hip_actuator_joint_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-185 185"/>
+        <joint name="left_hip_actuator_joint_roll" type="hinge" axis="0 1 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-185 185"/>
         <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
         <body name="axis_dummy_3" pos="0 0 0">
-          <joint name="left_hip_actuator_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-185 185"/>
+          <joint name="left_hip_actuator_joint_pitch" type="hinge" axis="1 0 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-185 185"/>
           <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
           <body name="left_hip_actuator" pos="0 0 0">
             <joint name="left_hip_actuator_joint_yaw" type="hinge" axis="0 0 1" range="-3 3" limited="true" actuatorfrcrange="-185 185"/>
@@ -26,17 +26,17 @@
               <inertial pos="0 0 0" mass="2.35" diaginertia="0.025458333 0.025458333 0.00564"/>
               <geom name="geom_left_thigh_frame" type="box" size="0.06 0.06 0.17" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
               <body name="left_knee_actuator" pos="0 0 -0.225">
-                <joint name="left_knee_actuator_joint_pitch" type="hinge" axis="0 1 0" range="0 2.4" limited="true" actuatorfrcrange="-145 145"/>
+                <joint name="left_knee_actuator_joint_pitch" type="hinge" axis="1 0 0" range="0 2.4" limited="true" actuatorfrcrange="-145 145"/>
                 <inertial pos="0 0 0" mass="1.45" diaginertia="0.002512578 0.002984583 0.003304036"/>
                 <geom name="geom_left_knee_actuator" type="box" size="0.0625 0.0625 0.055" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                 <body name="left_shin_frame" pos="0 0 -0.215">
                   <inertial pos="0 0 0" mass="1.85" diaginertia="0.017825521 0.017825521 0.004077708"/>
                   <geom name="geom_left_shin_frame" type="box" size="0.0575 0.0575 0.16" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                   <body name="axis_dummy_1" pos="0 0 -0.225">
-                    <joint name="left_ankle_actuator_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-28 28"/>
+                    <joint name="left_ankle_actuator_joint_pitch" type="hinge" axis="1 0 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-105 105"/>
                     <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
                     <body name="left_ankle_actuator" pos="0 0 0">
-                      <joint name="left_ankle_actuator_joint_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-28 28"/>
+                      <joint name="left_ankle_actuator_joint_roll" type="hinge" axis="0 1 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-105 105"/>
                       <inertial pos="0 0 0" mass="0.95" diaginertia="0.002309688 0.002507604 0.001385417"/>
                       <geom name="geom_left_ankle_actuator" type="box" size="0.05 0.05 0.085" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                       <body name="left_foot_shell" pos="0 0.035 -0.11">
@@ -60,10 +60,10 @@
         </body>
       </body>
       <body name="axis_dummy_5" pos="0.11 0 -0.125">
-        <joint name="right_hip_actuator_joint_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-185 185"/>
+        <joint name="right_hip_actuator_joint_roll" type="hinge" axis="0 1 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-185 185"/>
         <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
         <body name="axis_dummy_6" pos="0 0 0">
-          <joint name="right_hip_actuator_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-185 185"/>
+          <joint name="right_hip_actuator_joint_pitch" type="hinge" axis="1 0 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-185 185"/>
           <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
           <body name="right_hip_actuator" pos="0 0 0">
             <joint name="right_hip_actuator_joint_yaw" type="hinge" axis="0 0 1" range="-3 3" limited="true" actuatorfrcrange="-185 185"/>
@@ -73,17 +73,17 @@
               <inertial pos="0 0 0" mass="2.35" diaginertia="0.025458333 0.025458333 0.00564"/>
               <geom name="geom_right_thigh_frame" type="box" size="0.06 0.06 0.17" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
               <body name="right_knee_actuator" pos="0 0 -0.225">
-                <joint name="right_knee_actuator_joint_pitch" type="hinge" axis="0 1 0" range="0 2.4" limited="true" actuatorfrcrange="-145 145"/>
+                <joint name="right_knee_actuator_joint_pitch" type="hinge" axis="1 0 0" range="0 2.4" limited="true" actuatorfrcrange="-145 145"/>
                 <inertial pos="0 0 0" mass="1.45" diaginertia="0.002512578 0.002984583 0.003304036"/>
                 <geom name="geom_right_knee_actuator" type="box" size="0.0625 0.0625 0.055" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                 <body name="right_shin_frame" pos="0 0 -0.215">
                   <inertial pos="0 0 0" mass="1.85" diaginertia="0.017825521 0.017825521 0.004077708"/>
                   <geom name="geom_right_shin_frame" type="box" size="0.0575 0.0575 0.16" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                   <body name="axis_dummy_4" pos="0 0 -0.225">
-                    <joint name="right_ankle_actuator_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-28 28"/>
+                    <joint name="right_ankle_actuator_joint_pitch" type="hinge" axis="1 0 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-105 105"/>
                     <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
                     <body name="right_ankle_actuator" pos="0 0 0">
-                      <joint name="right_ankle_actuator_joint_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-28 28"/>
+                      <joint name="right_ankle_actuator_joint_roll" type="hinge" axis="0 1 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-105 105"/>
                       <inertial pos="0 0 0" mass="0.95" diaginertia="0.002309688 0.002507604 0.001385417"/>
                       <geom name="geom_right_ankle_actuator" type="box" size="0.05 0.05 0.085" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                       <body name="right_foot_shell" pos="0 0.035 -0.11">
@@ -110,20 +110,20 @@
         <joint name="waist_actuator_joint_yaw" type="hinge" axis="0 0 1" range="-3 3" limited="true" actuatorfrcrange="-165 165"/>
         <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
         <body name="axis_dummy_16" pos="0 0 0">
-          <joint name="waist_actuator_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-165 165"/>
+          <joint name="waist_actuator_joint_pitch" type="hinge" axis="1 0 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-165 165"/>
           <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
           <body name="waist_actuator" pos="0 0 0">
-            <joint name="waist_actuator_joint_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-165 165"/>
+            <joint name="waist_actuator_joint_roll" type="hinge" axis="0 1 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-165 165"/>
             <inertial pos="0 0 0" mass="2.4" diaginertia="0.00663375 0.011625 0.01525875"/>
             <geom name="geom_waist_actuator" type="box" size="0.1125 0.0925 0.05" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
             <body name="torso_frame" pos="0 -0.008 0.16">
               <inertial pos="0 0 0" mass="3.8" diaginertia="0.026758333 0.043826667 0.039931667"/>
               <geom name="geom_torso_frame" type="box" size="0.15 0.095 0.11" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
               <body name="axis_dummy_7" pos="-0.238 0.008 0.07">
-                <joint name="left_shoulder_actuator_joint_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-95 95"/>
+                <joint name="left_shoulder_actuator_joint_roll" type="hinge" axis="0 1 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-95 95"/>
                 <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
                 <body name="axis_dummy_8" pos="0 0 0">
-                  <joint name="left_shoulder_actuator_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-95 95"/>
+                  <joint name="left_shoulder_actuator_joint_pitch" type="hinge" axis="1 0 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-95 95"/>
                   <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
                   <body name="left_shoulder_actuator" pos="0 0 0">
                     <joint name="left_shoulder_actuator_joint_yaw" type="hinge" axis="0 0 1" range="-3 3" limited="true" actuatorfrcrange="-95 95"/>
@@ -137,7 +137,7 @@
                         <geom name="geom_left_upperarm_shell" type="box" size="0.06 0.014 0.0975" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                       </body>
                       <body name="left_elbow_actuator" pos="0 0 -0.155">
-                        <joint name="left_elbow_actuator_joint_pitch" type="hinge" axis="0 1 0" range="0 2.4" limited="true" actuatorfrcrange="-65 65"/>
+                        <joint name="left_elbow_actuator_joint_pitch" type="hinge" axis="1 0 0" range="0 2.4" limited="true" actuatorfrcrange="-65 65"/>
                         <inertial pos="0 0 0" mass="1.05" diaginertia="0.001450312 0.001715 0.001852813"/>
                         <geom name="geom_left_elbow_actuator" type="box" size="0.055 0.055 0.05" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                         <body name="left_forearm_frame" pos="0 0 -0.185">
@@ -148,10 +148,10 @@
                             <geom name="geom_left_forearm_shell" type="box" size="0.055 0.014 0.12" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                           </body>
                           <body name="axis_dummy_9" pos="0 0 -0.175">
-                            <joint name="left_wrist_actuator_joint_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-22 22"/>
+                            <joint name="left_wrist_actuator_joint_roll" type="hinge" axis="0 1 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-22 22"/>
                             <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
                             <body name="axis_dummy_10" pos="0 0 0">
-                              <joint name="left_wrist_actuator_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-22 22"/>
+                              <joint name="left_wrist_actuator_joint_pitch" type="hinge" axis="1 0 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-22 22"/>
                               <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
                               <body name="left_wrist_actuator" pos="0 0 0">
                                 <joint name="left_wrist_actuator_joint_yaw" type="hinge" axis="0 0 1" range="-3 3" limited="true" actuatorfrcrange="-22 22"/>
@@ -171,10 +171,10 @@
                 </body>
               </body>
               <body name="axis_dummy_11" pos="0.238 0.008 0.07">
-                <joint name="right_shoulder_actuator_joint_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-95 95"/>
+                <joint name="right_shoulder_actuator_joint_roll" type="hinge" axis="0 1 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-95 95"/>
                 <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
                 <body name="axis_dummy_12" pos="0 0 0">
-                  <joint name="right_shoulder_actuator_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-95 95"/>
+                  <joint name="right_shoulder_actuator_joint_pitch" type="hinge" axis="1 0 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-95 95"/>
                   <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
                   <body name="right_shoulder_actuator" pos="0 0 0">
                     <joint name="right_shoulder_actuator_joint_yaw" type="hinge" axis="0 0 1" range="-3 3" limited="true" actuatorfrcrange="-95 95"/>
@@ -188,7 +188,7 @@
                         <geom name="geom_right_upperarm_shell" type="box" size="0.06 0.014 0.0975" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                       </body>
                       <body name="right_elbow_actuator" pos="0 0 -0.155">
-                        <joint name="right_elbow_actuator_joint_pitch" type="hinge" axis="0 1 0" range="0 2.4" limited="true" actuatorfrcrange="-65 65"/>
+                        <joint name="right_elbow_actuator_joint_pitch" type="hinge" axis="1 0 0" range="0 2.4" limited="true" actuatorfrcrange="-65 65"/>
                         <inertial pos="0 0 0" mass="1.05" diaginertia="0.001450312 0.001715 0.001852813"/>
                         <geom name="geom_right_elbow_actuator" type="box" size="0.055 0.055 0.05" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                         <body name="right_forearm_frame" pos="0 0 -0.185">
@@ -199,10 +199,10 @@
                             <geom name="geom_right_forearm_shell" type="box" size="0.055 0.014 0.12" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
                           </body>
                           <body name="axis_dummy_13" pos="0 0 -0.175">
-                            <joint name="right_wrist_actuator_joint_roll" type="hinge" axis="1 0 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-22 22"/>
+                            <joint name="right_wrist_actuator_joint_roll" type="hinge" axis="0 1 0" range="-1.57 1.57" limited="true" actuatorfrcrange="-22 22"/>
                             <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
                             <body name="axis_dummy_14" pos="0 0 0">
-                              <joint name="right_wrist_actuator_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-22 22"/>
+                              <joint name="right_wrist_actuator_joint_pitch" type="hinge" axis="1 0 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-22 22"/>
                               <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
                               <body name="right_wrist_actuator" pos="0 0 0">
                                 <joint name="right_wrist_actuator_joint_yaw" type="hinge" axis="0 0 1" range="-3 3" limited="true" actuatorfrcrange="-22 22"/>
@@ -246,7 +246,7 @@
                 <geom name="geom_imu_sensor_pod" type="box" size="0.032 0.032 0.032" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
               </body>
               <body name="axis_dummy_17" pos="0 0.008 0.15">
-                <joint name="neck_actuator_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-32 32"/>
+                <joint name="neck_actuator_joint_pitch" type="hinge" axis="1 0 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-32 32"/>
                 <inertial pos="0 0 0" mass="0.000001" diaginertia="0.000001 0.000001 0.000001"/>
                 <body name="neck_actuator" pos="0 0 0">
                   <joint name="neck_actuator_joint_yaw" type="hinge" axis="0 0 1" range="-3 3" limited="true" actuatorfrcrange="-32 32"/>
@@ -281,14 +281,14 @@
     </body>
   </worldbody>
   <actuator>
-    <motor name="m_left_ankle_actuator_joint_pitch" joint="left_ankle_actuator_joint_pitch" gear="1" ctrllimited="true" ctrlrange="-28 28"/>
-    <motor name="m_left_ankle_actuator_joint_roll" joint="left_ankle_actuator_joint_roll" gear="1" ctrllimited="true" ctrlrange="-28 28"/>
+    <motor name="m_left_ankle_actuator_joint_pitch" joint="left_ankle_actuator_joint_pitch" gear="1" ctrllimited="true" ctrlrange="-105 105"/>
+    <motor name="m_left_ankle_actuator_joint_roll" joint="left_ankle_actuator_joint_roll" gear="1" ctrllimited="true" ctrlrange="-105 105"/>
     <motor name="m_left_knee_actuator_joint_pitch" joint="left_knee_actuator_joint_pitch" gear="1" ctrllimited="true" ctrlrange="-145 145"/>
     <motor name="m_left_hip_actuator_joint_roll" joint="left_hip_actuator_joint_roll" gear="1" ctrllimited="true" ctrlrange="-185 185"/>
     <motor name="m_left_hip_actuator_joint_pitch" joint="left_hip_actuator_joint_pitch" gear="1" ctrllimited="true" ctrlrange="-185 185"/>
     <motor name="m_left_hip_actuator_joint_yaw" joint="left_hip_actuator_joint_yaw" gear="1" ctrllimited="true" ctrlrange="-185 185"/>
-    <motor name="m_right_ankle_actuator_joint_pitch" joint="right_ankle_actuator_joint_pitch" gear="1" ctrllimited="true" ctrlrange="-28 28"/>
-    <motor name="m_right_ankle_actuator_joint_roll" joint="right_ankle_actuator_joint_roll" gear="1" ctrllimited="true" ctrlrange="-28 28"/>
+    <motor name="m_right_ankle_actuator_joint_pitch" joint="right_ankle_actuator_joint_pitch" gear="1" ctrllimited="true" ctrlrange="-105 105"/>
+    <motor name="m_right_ankle_actuator_joint_roll" joint="right_ankle_actuator_joint_roll" gear="1" ctrllimited="true" ctrlrange="-105 105"/>
     <motor name="m_right_knee_actuator_joint_pitch" joint="right_knee_actuator_joint_pitch" gear="1" ctrllimited="true" ctrlrange="-145 145"/>
     <motor name="m_right_hip_actuator_joint_roll" joint="right_hip_actuator_joint_roll" gear="1" ctrllimited="true" ctrlrange="-185 185"/>
     <motor name="m_right_hip_actuator_joint_pitch" joint="right_hip_actuator_joint_pitch" gear="1" ctrllimited="true" ctrlrange="-185 185"/>

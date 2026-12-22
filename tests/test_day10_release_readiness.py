@@ -68,9 +68,10 @@ def test_readme_mermaid_architecture():
     text = _read("README.md")
     assert "```mermaid" in text
     assert "flowchart TD" in text
-    for stage in ("Day 1", "Day 2", "Day 3", "Day 4", "Day 5",
-                  "Day 7", "Day 8", "robot_spec.json",
-                  "Master Engineering Cockpit"):
+    for stage in ("01 · Interactive Anatomy", "02 · Mechanical CAD",
+                  "03 · 4-Layer PCB", "04 · Physics", "05 · Sim-to-Real",
+                  "06 · Hardware Rules", "07 · Multi-Vendor BOM",
+                  "robot_spec.json", "Master Engineering Cockpit"):
         assert stage in text
 
 

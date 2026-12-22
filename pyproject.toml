@@ -23,5 +23,8 @@ forgebot = "forgebot_core.cli:main"
 Homepage = "https://github.com/Princeyadav6b/testing"
 Repository = "https://github.com/Princeyadav6b/testing"
 
+[tool.setuptools]
+include-package-data = true
+
 [tool.setuptools.packages.find]
 include = ["forgebot_core*"]

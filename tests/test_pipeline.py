@@ -5,6 +5,8 @@ import subprocess
 import sys
 import zipfile
 
+import pytest
+
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SKILLS_ROOT = os.path.join(REPO_ROOT, "skills")
 
@@ -27,6 +29,8 @@ def test_installer_lists_all_7_skills():
 
 
 def test_physics_and_convex_hull():
+    pytest.importorskip("matplotlib")
+    pytest.importorskip("numpy")
     from spec_10_physics_verifier import run_pre_design_physics, run_post_design_physics
     from cad_23_archetype_builders import build_rover_spec, build_multirotor_spec
 
@@ -46,6 +50,9 @@ def test_physics_and_convex_hull():
 
 
 def test_cad_zero_floating_parts(tmp_path):
+    pytest.importorskip("cadquery")
+    pytest.importorskip("trimesh")
+    pytest.importorskip("numpy")
     from cad_23_archetype_builders import build_rover_spec
     from export_cad import export_step_brep
     from cad_26_mesh_format_exporters import export_pbr_glb
@@ -64,6 +71,7 @@ def test_cad_zero_floating_parts(tmp_path):
 
 
 def test_kicad_zero_net_crossings(tmp_path):
+    pytest.importorskip("matplotlib")
     from eda_31b_smart_component_selector import build_pro_circuit_spec
     from export_kicad import export_kicad_pcb, export_kicad_sch
 
@@ -89,6 +97,8 @@ def test_firmware_has_real_cutoff_and_rx():
 
 
 def test_full_end_to_end_pipeline_zip(tmp_path):
+    for _mod in ("matplotlib", "numpy", "PIL", "reportlab", "cadquery", "trimesh"):
+        pytest.importorskip(_mod)
     out_zip = tmp_path / "rover_x9_full.zip"
     runner = os.path.join(SKILLS_ROOT, "forgebot-orchestrator", "scripts", "run_forgebot.py")
     proc = subprocess.run(

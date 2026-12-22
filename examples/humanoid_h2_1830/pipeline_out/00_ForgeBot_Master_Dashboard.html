@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<title>ForgeBot Master Dashboard — humanoid_h2_1830</title>
+<style>:root{--bg:#0f141b;--panel:#171e29;--ink:#e8eef7;--dim:#9fb0c3;
+--accent:#4cc38a;--warn:#f5a623;--bad:#f2555a;--line:#2a3648}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,
+"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:22px 28px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 6px;font-size:24px}header p{margin:0;color:var(--dim)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;padding:16px 28px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+padding:10px 14px;min-width:140px}.kpi .v{font-size:19px;font-weight:700}
+.kpi .k{font-size:11px;color:var(--dim);text-transform:uppercase;
+letter-spacing:.06em}
+nav.tabs{display:flex;gap:8px;padding:0 28px;flex-wrap:wrap}
+nav.tabs button{background:var(--panel);color:var(--ink);border:1px solid
+var(--line);border-radius:8px 8px 0 0;padding:9px 14px;cursor:pointer}
+nav.tabs button.active{border-bottom-color:var(--panel);color:var(--accent)}
+main{padding:0 28px 28px}.tabpage{display:none;background:var(--panel);
+border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:18px}
+.tabpage.active{display:block}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;
+vertical-align:top;font-size:14px}th{color:var(--dim);font-size:12px;
+text-transform:uppercase;letter-spacing:.05em}
+.pill{border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.pill.pass{background:#12352a;color:var(--accent)}
+.pill.fail{background:#3a1518;color:var(--bad)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}.small{font-size:12px}
+.dim{color:var(--dim)}.ok{color:var(--accent);font-weight:700}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.controls button,.controls select{background:#0f141b;color:var(--ink);
+border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+body[data-cur="USD"] .cur-inr{display:none}
+body[data-cur="INR"] .cur-usd{display:none}
+.check{list-style:none;padding:0}.check li{padding:7px 4px;
+border-bottom:1px solid var(--line)}
+.check label{cursor:pointer}.check input{margin-right:10px;transform:scale(1.25)}
+.progress{font-weight:700;color:var(--accent)}</style>
+</head>
+<body data-cur="USD">
+<header>
+<h1>ForgeBot Master Engineering Cockpit — humanoid_h2_1830</h1>
+<p>Archetype: humanoid ·
+Pipeline: <span class="ok">ALL GATES PASS</span> ·
+BOM mode: custom_scratch · FX: Rs84.0 per USD ·
+Offline single-file dashboard (no network resources).</p>
+</header>
+<section class="kpis"><div class="kpi"><div class="k">Mass</div><div class="v">63.4 kg</div></div><div class="kpi"><div class="k">DOF</div><div class="v">31</div></div><div class="kpi"><div class="k">Battery runtime</div><div class="v">1.273 h</div></div><div class="kpi"><div class="k">Worst torque SF</div><div class="v">1.293</div></div><div class="kpi"><div class="k">DRC violations</div><div class="v">0</div></div><div class="kpi"><div class="k">Parity score</div><div class="v">1.0</div></div><div class="kpi"><div class="k">100-rule compliance</div><div class="v">20 passed / 0 failed / 80 advisory</div></div><div class="kpi"><div class="k">Master BOM USD</div><div class="v">$3089.07</div></div><div class="kpi"><div class="k">Master BOM INR</div><div class="v">Rs259481.88</div></div></section>
+<nav class="tabs">
+<button data-tab="gates" class="active" onclick="showTab('gates')">Domain Gates (Day 1–5)</button>
+<button data-tab="rules" onclick="showTab('rules')">100-Rule Audit</button>
+<button data-tab="bom" onclick="showTab('bom')">Master BOM (USD/INR)</button>
+<button data-tab="smoke" onclick="showTab('smoke')">Bench Smoke-Test Checklist</button>
+</nav>
+<main>
+<section id="tab-gates" class="tabpage active">
+<h2>Domain Gates Summary (Day 1–5)</h2>
+<table><thead><tr><th>Domain</th><th>Status</th><th>Evidence</th><th>Artifacts</th></tr></thead>
+<tbody>
+<tr><td>Day 1 — Anatomy</td><td><span class="pill pass">PASS</span></td><td>bytes=97606, external URLs=0, missing-value count=0</td><td class="mono small">01_anatomy.html</td></tr>
+<tr><td>Day 2 — Mechanical CAD</td><td><span class="pill pass">PASS</span></td><td>parts=47, components=1, floating=[], severe interference=0, fasteners=136</td><td class="mono small">02_mechanical_audit.json, 02_humanoid_h2_1830.obj, 02_humanoid_h2_1830.stl, 02_humanoid_h2_1830.urdf</td></tr>
+<tr><td>Day 3 — EDA / 4-Layer PCB</td><td><span class="pill pass">PASS</span></td><td>DRC violations=0, shorts=0, angle violations=0, fit=True, envelope=chest_pcb</td><td class="mono small">03_Main_Controller.kicad_sch, 03_Main_Controller_4L.kicad_pcb, 03_PCB_4Layer_Preview.html, jlcpcb_bom.csv, jlcpcb_cpl.csv</td></tr>
+<tr><td>Day 4 — Physics / Thermal / FEA</td><td><span class="pill pass">PASS</span></td><td>robot type=humanoid, worst torque SF=1.293, runtime=1.273 h, peak sag=48.07 V, worst motor neck_actuator 60.521 C, FEA=True, ZMP=True (feet)</td><td class="mono small">04_Physics_FEA_Dashboard.html, physics_audit.json</td></tr>
+<tr><td>Day 5 — Sim Twin / Firmware</td><td><span class="pill pass">PASS</span></td><td>joints=31, parity=1.0, pins=True, safety=True</td><td class="mono small">05_isaaclab3_env_cfg.py, 05_platformio.ini, 05_robot_mujoco.xml, 05_ros2_bringup.py, 05_stm32h7_firmware.cpp, parity_audit.json</td></tr>
+</tbody></table>
+</section>
+<section id="tab-rules" class="tabpage">
+<h2>100-Rule Audit Breakdown</h2>
+<p>20 automated rules passed, 0 failed, 80 rules require manual review out of 100 total.</p>
+<table><thead><tr><th>Section</th><th>Rules</th><th>Automated passed</th>
+<th>Automated failed</th><th>Advisory (manual review)</th></tr></thead>
+<tbody><tr><td>MECH</td><td>25</td><td>3</td><td>0</td><td>22</td></tr>
+<tr><td>EDA</td><td>30</td><td>4</td><td>0</td><td>26</td></tr>
+<tr><td>PHYS</td><td>25</td><td>8</td><td>0</td><td>17</td></tr>
+<tr><td>SIM</td><td>20</td><td>5</td><td>0</td><td>15</td></tr></tbody></table>
+<h3>Automated checks</h3>
+<table><thead><tr><th>Rule</th><th>Status</th><th>Evidence</th></tr></thead>
+<tbody><tr><td class="mono">MECH-002</td><td><span class="pill pass">PASS</span></td><td>Day2 connectivity: components=1, floating=[], passed=True</td></tr>
+<tr><td class="mono">MECH-005</td><td><span class="pill pass">PASS</span></td><td>min part dimension=24.0 mm (spec), Day2 passed=True</td></tr>
+<tr><td class="mono">MECH-009</td><td><span class="pill pass">PASS</span></td><td>Day2 severe_interference_count=0</td></tr>
+<tr><td class="mono">EDA-002</td><td><span class="pill pass">PASS</span></td><td>Day3 DRC (ground-return proxy): drc_passed=True, violations=0</td></tr>
+<tr><td class="mono">EDA-003</td><td><span class="pill pass">PASS</span></td><td>Day3 DRC violations=0 (IPC-2221 copper/DRC gate)</td></tr>
+<tr><td class="mono">EDA-018</td><td><span class="pill pass">PASS</span></td><td>Day3 geometric DRC incl. shorts/clearance (mounting keep-out proxy): violations=0</td></tr>
+<tr><td class="mono">EDA-025</td><td><span class="pill pass">PASS</span></td><td>Day3 board fit + artifacts (test-point/envelope proxy): fit_passed=True</td></tr>
+<tr><td class="mono">PHYS-001</td><td><span class="pill pass">PASS</span></td><td>worst gated torque SF=1.293 (required &gt;= 1.25)</td></tr>
+<tr><td class="mono">PHYS-002</td><td><span class="pill pass">PASS</span></td><td>Day4 worst motor steady-state temp=60.521 C (limit 105 C)</td></tr>
+<tr><td class="mono">PHYS-004</td><td><span class="pill pass">PASS</span></td><td>Day4 peak sag voltage=48.07 V (brownout threshold 42.0 V)</td></tr>
+<tr><td class="mono">PHYS-005</td><td><span class="pill pass">PASS</span></td><td>Day4 battery runtime_h=1.273</td></tr>
+<tr><td class="mono">PHYS-006</td><td><span class="pill pass">PASS</span></td><td>Day4 FEA passed=True (deflection &lt;= L/180 gate)</td></tr>
+<tr><td class="mono">PHYS-007</td><td><span class="pill pass">PASS</span></td><td>Day4 FEA passed=True (yield SF&gt;=2 + buckling)</td></tr>
+<tr><td class="mono">PHYS-008</td><td><span class="pill pass">PASS</span></td><td>Day4 ZMP passed=True</td></tr>
+<tr><td class="mono">PHYS-009</td><td><span class="pill pass">PASS</span></td><td>Day4 ZMP/CoM gate (tipping proxy): zmp_passed=True</td></tr>
+<tr><td class="mono">SIM-001</td><td><span class="pill pass">PASS</span></td><td>Day5 generation enforces positive diaginertia floor; day5 passed=True</td></tr>
+<tr><td class="mono">SIM-002</td><td><span class="pill pass">PASS</span></td><td>parity_score=1.0, joint_parity_passed=True</td></tr>
+<tr><td class="mono">SIM-007</td><td><span class="pill pass">PASS</span></td><td>Day5 pin_parity_passed=True (PCB&lt;-&gt;firmware 1-to-1 sync)</td></tr>
+<tr><td class="mono">SIM-008</td><td><span class="pill pass">PASS</span></td><td>Day5 safety_guards_passed=True (E-Stop ISR + watchdog tokens)</td></tr>
+<tr><td class="mono">SIM-019</td><td><span class="pill pass">PASS</span></td><td>Day1+Day5 gates passed (artifact version/parity proxy): day1=True, day5=True</td></tr></tbody></table>
+</section>
+<section id="tab-bom" class="tabpage">
+<h2>Interactive Master BOM — custom_scratch</h2>
+<div class="controls">
+<button data-cur-btn="USD" class="active" onclick="setCurrency('USD')">USD</button>
+<button data-cur-btn="INR" onclick="setCurrency('INR')">INR</button>
+<select onchange="filterBom(this.value)"><option value="ALL">All categories</option><option value="Mechanical">Mechanical</option><option value="Actuators">Actuators</option><option value="Electronics / PCBA">Electronics / PCBA</option><option value="Power &amp; Battery">Power &amp; Battery</option><option value="Compute &amp; Sensors">Compute &amp; Sensors</option><option value="Fasteners">Fasteners</option></select>
+<span><span class="cur-usd">Grand total: <strong>$3089.07</strong></span>
+<span class="cur-inr">Grand total: <strong>Rs259481.88</strong></span></span>
+</div>
+<table><thead><tr><th>Category</th><th>Subtotal USD</th><th>Subtotal INR</th><th>Lines</th></tr></thead>
+<tbody><tr><td>Mechanical</td><td>$893.1</td><td>Rs75020.4</td><td>25</td></tr><tr><td>Actuators</td><td>$1415.0</td><td>Rs118860.0</td><td>8</td></tr><tr><td>Electronics / PCBA</td><td>$125.83</td><td>Rs10569.72</td><td>33</td></tr><tr><td>Power &amp; Battery</td><td>$404.2</td><td>Rs33952.8</td><td>3</td></tr><tr><td>Compute &amp; Sensors</td><td>$218.0</td><td>Rs18312.0</td><td>3</td></tr><tr><td>Fasteners</td><td>$32.94</td><td>Rs2766.96</td><td>5</td></tr></tbody></table>
+<table id="bom-table"><thead><tr><th>Line</th><th>Category</th><th>Item</th>
+<th>Qty</th><th>Vendor / SKU</th><th>Unit price</th><th>Line total</th></tr></thead>
+<tbody>
+<tr data-category="Mechanical"><td class="mono">BOM-001</td><td>Mechanical</td><td>left_foot_shell<div class="small dim">Left foot shell / sole plate (toe toward +Y).</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-FOOT-SHELL</span></td><td><span class="cur-usd">$35.9</span><span class="cur-inr">Rs3015.6</span></td><td><span class="cur-usd">$35.9</span><span class="cur-inr">Rs3015.6</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-002</td><td>Mechanical</td><td>left_shin_frame<div class="small dim">Left shin structural frame.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-SHIN-FRAME</span></td><td><span class="cur-usd">$39.3</span><span class="cur-inr">Rs3301.2</span></td><td><span class="cur-usd">$39.3</span><span class="cur-inr">Rs3301.2</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-003</td><td>Mechanical</td><td>left_shin_shell<div class="small dim">Left shin front shell panel (fades in X-Ray mode).</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-SHIN-SHELL</span></td><td><span class="cur-usd">$24.0</span><span class="cur-inr">Rs2016.0</span></td><td><span class="cur-usd">$24.0</span><span class="cur-inr">Rs2016.0</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-004</td><td>Mechanical</td><td>left_thigh_frame<div class="small dim">Left thigh structural frame.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-THIGH-FRAME</span></td><td><span class="cur-usd">$48.3</span><span class="cur-inr">Rs4057.2</span></td><td><span class="cur-usd">$48.3</span><span class="cur-inr">Rs4057.2</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-005</td><td>Mechanical</td><td>left_thigh_shell<div class="small dim">Left thigh front shell panel.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-THIGH-SHELL</span></td><td><span class="cur-usd">$19.3</span><span class="cur-inr">Rs1621.2</span></td><td><span class="cur-usd">$19.3</span><span class="cur-inr">Rs1621.2</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-006</td><td>Mechanical</td><td>right_foot_shell<div class="small dim">Right foot shell / sole plate (toe toward +Y).</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-FOOT-SHELL</span></td><td><span class="cur-usd">$35.9</span><span class="cur-inr">Rs3015.6</span></td><td><span class="cur-usd">$35.9</span><span class="cur-inr">Rs3015.6</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-007</td><td>Mechanical</td><td>right_shin_frame<div class="small dim">Right shin structural frame.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-SHIN-FRAME</span></td><td><span class="cur-usd">$39.3</span><span class="cur-inr">Rs3301.2</span></td><td><span class="cur-usd">$39.3</span><span class="cur-inr">Rs3301.2</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-008</td><td>Mechanical</td><td>right_shin_shell<div class="small dim">Right shin front shell panel (fades in X-Ray mode).</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-SHIN-SHELL</span></td><td><span class="cur-usd">$24.0</span><span class="cur-inr">Rs2016.0</span></td><td><span class="cur-usd">$24.0</span><span class="cur-inr">Rs2016.0</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-009</td><td>Mechanical</td><td>right_thigh_frame<div class="small dim">Right thigh structural frame.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-THIGH-FRAME</span></td><td><span class="cur-usd">$48.3</span><span class="cur-inr">Rs4057.2</span></td><td><span class="cur-usd">$48.3</span><span class="cur-inr">Rs4057.2</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-010</td><td>Mechanical</td><td>right_thigh_shell<div class="small dim">Right thigh front shell panel.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-THIGH-SHELL</span></td><td><span class="cur-usd">$19.3</span><span class="cur-inr">Rs1621.2</span></td><td><span class="cur-usd">$19.3</span><span class="cur-inr">Rs1621.2</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-011</td><td>Mechanical</td><td>left_upperarm_frame<div class="small dim">Left upper-arm structural frame.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-UPPERARM-FRAME</span></td><td><span class="cur-usd">$29.4</span><span class="cur-inr">Rs2469.6</span></td><td><span class="cur-usd">$29.4</span><span class="cur-inr">Rs2469.6</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-012</td><td>Mechanical</td><td>left_upperarm_shell<div class="small dim">Left upper-arm front shell panel.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-UPPERARM-SHELL</span></td><td><span class="cur-usd">$20.4</span><span class="cur-inr">Rs1713.6</span></td><td><span class="cur-usd">$20.4</span><span class="cur-inr">Rs1713.6</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-013</td><td>Mechanical</td><td>left_forearm_frame<div class="small dim">Left forearm structural frame.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-FOREARM-FRAME</span></td><td><span class="cur-usd">$24.9</span><span class="cur-inr">Rs2091.6</span></td><td><span class="cur-usd">$24.9</span><span class="cur-inr">Rs2091.6</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-014</td><td>Mechanical</td><td>left_forearm_shell<div class="small dim">Left forearm front shell panel.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-FOREARM-SHELL</span></td><td><span class="cur-usd">$13.7</span><span class="cur-inr">Rs1150.8</span></td><td><span class="cur-usd">$13.7</span><span class="cur-inr">Rs1150.8</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-015</td><td>Mechanical</td><td>left_hand_gripper<div class="small dim">Left gripper palm block.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-HAND-GRIPPER</span></td><td><span class="cur-usd">$55.75</span><span class="cur-inr">Rs4683.0</span></td><td><span class="cur-usd">$55.75</span><span class="cur-inr">Rs4683.0</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-016</td><td>Mechanical</td><td>right_upperarm_frame<div class="small dim">Right upper-arm structural frame.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-UPPERARM-FRAME</span></td><td><span class="cur-usd">$29.4</span><span class="cur-inr">Rs2469.6</span></td><td><span class="cur-usd">$29.4</span><span class="cur-inr">Rs2469.6</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-017</td><td>Mechanical</td><td>right_upperarm_shell<div class="small dim">Right upper-arm front shell panel.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-UPPERARM-SHELL</span></td><td><span class="cur-usd">$20.4</span><span class="cur-inr">Rs1713.6</span></td><td><span class="cur-usd">$20.4</span><span class="cur-inr">Rs1713.6</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-018</td><td>Mechanical</td><td>right_forearm_frame<div class="small dim">Right forearm structural frame.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-FOREARM-FRAME</span></td><td><span class="cur-usd">$24.9</span><span class="cur-inr">Rs2091.6</span></td><td><span class="cur-usd">$24.9</span><span class="cur-inr">Rs2091.6</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-019</td><td>Mechanical</td><td>right_forearm_shell<div class="small dim">Right forearm front shell panel.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-FOREARM-SHELL</span></td><td><span class="cur-usd">$13.7</span><span class="cur-inr">Rs1150.8</span></td><td><span class="cur-usd">$13.7</span><span class="cur-inr">Rs1150.8</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-020</td><td>Mechanical</td><td>right_hand_gripper<div class="small dim">Right gripper palm block.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-HAND-GRIPPER</span></td><td><span class="cur-usd">$55.75</span><span class="cur-inr">Rs4683.0</span></td><td><span class="cur-usd">$55.75</span><span class="cur-inr">Rs4683.0</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-021</td><td>Mechanical</td><td>pelvis_frame<div class="small dim">Pelvis structural frame joining both hips.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-PELVIS-FRAME</span></td><td><span class="cur-usd">$63.6</span><span class="cur-inr">Rs5342.4</span></td><td><span class="cur-usd">$63.6</span><span class="cur-inr">Rs5342.4</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-022</td><td>Mechanical</td><td>torso_frame<div class="small dim">Torso / spine structural frame.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-TORSO-FRAME</span></td><td><span class="cur-usd">$74.4</span><span class="cur-inr">Rs6249.6</span></td><td><span class="cur-usd">$74.4</span><span class="cur-inr">Rs6249.6</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-023</td><td>Mechanical</td><td>torso_shell_front<div class="small dim">Torso front shell — fades to 15% in X-Ray mode to reveal chest PCB and battery.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-TORSO-SHELL</span></td><td><span class="cur-usd">$44.4</span><span class="cur-inr">Rs3729.6</span></td><td><span class="cur-usd">$44.4</span><span class="cur-inr">Rs3729.6</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-024</td><td>Mechanical</td><td>torso_shell_back<div class="small dim">Torso back shell panel.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-TORSO-SHELL-BACK</span></td><td><span class="cur-usd">$37.2</span><span class="cur-inr">Rs3124.8</span></td><td><span class="cur-usd">$37.2</span><span class="cur-inr">Rs3124.8</span></td></tr>
+<tr data-category="Mechanical"><td class="mono">BOM-025</td><td>Mechanical</td><td>head_shell<div class="small dim">Head shell; top face at exactly z = 1830 mm.</div></td><td>1</td><td>Custom fab (JLCPCB mech partner) <span class="mono small">FAB-HEAD-SHELL</span></td><td><span class="cur-usd">$51.6</span><span class="cur-inr">Rs4334.4</span></td><td><span class="cur-usd">$51.6</span><span class="cur-inr">Rs4334.4</span></td></tr>
+<tr data-category="Actuators"><td class="mono">BOM-026</td><td>Actuators</td><td>ankle_actuator actuator (rated 18 Nm / peak 28 Nm)<div class="small dim">Left ankle 2-DOF actuator (pitch + roll).; Right ankle 2-DOF actuator (pitch + roll).</div></td><td>2</td><td>DigiKey <span class="mono small">DGK-ACT-28NM</span></td><td><span class="cur-usd">$42.0</span><span class="cur-inr">Rs3528.0</span></td><td><span class="cur-usd">$84.0</span><span class="cur-inr">Rs7056.0</span></td></tr>
+<tr data-category="Actuators"><td class="mono">BOM-027</td><td>Actuators</td><td>knee_actuator actuator (rated 85 Nm / peak 145 Nm)<div class="small dim">Left knee pitch actuator.; Right knee pitch actuator.</div></td><td>2</td><td>DigiKey <span class="mono small">DGK-ACT-145NM</span></td><td><span class="cur-usd">$135.0</span><span class="cur-inr">Rs11340.0</span></td><td><span class="cur-usd">$270.0</span><span class="cur-inr">Rs22680.0</span></td></tr>
+<tr data-category="Actuators"><td class="mono">BOM-028</td><td>Actuators</td><td>hip_actuator actuator (rated 110 Nm / peak 185 Nm)<div class="small dim">Left hip 3-DOF actuator.; Right hip 3-DOF actuator.</div></td><td>2</td><td>DigiKey <span class="mono small">DGK-ACT-185NM</span></td><td><span class="cur-usd">$185.0</span><span class="cur-inr">Rs15540.0</span></td><td><span class="cur-usd">$370.0</span><span class="cur-inr">Rs31080.0</span></td></tr>
+<tr data-category="Actuators"><td class="mono">BOM-029</td><td>Actuators</td><td>shoulder_actuator actuator (rated 55 Nm / peak 95 Nm)<div class="small dim">Left shoulder 3-DOF actuator.; Right shoulder 3-DOF actuator.</div></td><td>2</td><td>DigiKey <span class="mono small">DGK-ACT-95NM</span></td><td><span class="cur-usd">$95.0</span><span class="cur-inr">Rs7980.0</span></td><td><span class="cur-usd">$190.0</span><span class="cur-inr">Rs15960.0</span></td></tr>
+<tr data-category="Actuators"><td class="mono">BOM-030</td><td>Actuators</td><td>elbow_actuator actuator (rated 38 Nm / peak 65 Nm)<div class="small dim">Left elbow pitch actuator.; Right elbow pitch actuator.</div></td><td>2</td><td>DigiKey <span class="mono small">DGK-ACT-65NM</span></td><td><span class="cur-usd">$95.0</span><span class="cur-inr">Rs7980.0</span></td><td><span class="cur-usd">$190.0</span><span class="cur-inr">Rs15960.0</span></td></tr>
+<tr data-category="Actuators"><td class="mono">BOM-031</td><td>Actuators</td><td>wrist_actuator actuator (rated 12 Nm / peak 22 Nm)<div class="small dim">Left wrist 3-DOF actuator.; Right wrist 3-DOF actuator.</div></td><td>2</td><td>DigiKey <span class="mono small">DGK-ACT-22NM</span></td><td><span class="cur-usd">$42.0</span><span class="cur-inr">Rs3528.0</span></td><td><span class="cur-usd">$84.0</span><span class="cur-inr">Rs7056.0</span></td></tr>
+<tr data-category="Actuators"><td class="mono">BOM-032</td><td>Actuators</td><td>waist_actuator actuator (rated 95 Nm / peak 165 Nm)<div class="small dim">Waist 3-DOF actuator stack.</div></td><td>1</td><td>DigiKey <span class="mono small">DGK-ACT-165NM</span></td><td><span class="cur-usd">$185.0</span><span class="cur-inr">Rs15540.0</span></td><td><span class="cur-usd">$185.0</span><span class="cur-inr">Rs15540.0</span></td></tr>
+<tr data-category="Actuators"><td class="mono">BOM-033</td><td>Actuators</td><td>neck_actuator actuator (rated 18 Nm / peak 32 Nm)<div class="small dim">Neck 2-DOF actuator (pitch + yaw).</div></td><td>1</td><td>DigiKey <span class="mono small">DGK-ACT-32NM</span></td><td><span class="cur-usd">$42.0</span><span class="cur-inr">Rs3528.0</span></td><td><span class="cur-usd">$42.0</span><span class="cur-inr">Rs3528.0</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-034</td><td>Electronics / PCBA</td><td>XT60 48V (XT60PW-M)<div class="small dim">48V battery input XT60</div></td><td>1</td><td>LCSC <span class="mono small">C2905670</span></td><td><span class="cur-usd">$1.8</span><span class="cur-inr">Rs151.2</span></td><td><span class="cur-usd">$1.8</span><span class="cur-inr">Rs151.2</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-035</td><td>Electronics / PCBA</td><td>2A (0451.250NR)<div class="small dim">48V main fuse</div></td><td>1</td><td>LCSC <span class="mono small">C70562</span></td><td><span class="cur-usd">$0.6</span><span class="cur-inr">Rs50.4</span></td><td><span class="cur-usd">$0.6</span><span class="cur-inr">Rs50.4</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-036</td><td>Electronics / PCBA</td><td>AO3400 (AO3400)<div class="small dim">Pre-charge MOSFET</div></td><td>1</td><td>LCSC <span class="mono small">C15127</span></td><td><span class="cur-usd">$0.22</span><span class="cur-inr">Rs18.48</span></td><td><span class="cur-usd">$0.22</span><span class="cur-inr">Rs18.48</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-037</td><td>Electronics / PCBA</td><td>10R 2512 Precharge (RL2512-10R)<div class="small dim">Pre-charge resistor</div></td><td>1</td><td>LCSC <span class="mono small">C116621</span></td><td><span class="cur-usd">$0.28</span><span class="cur-inr">Rs23.52</span></td><td><span class="cur-usd">$0.28</span><span class="cur-inr">Rs23.52</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-038</td><td>Electronics / PCBA</td><td>E-STOP (KF301-2P)<div class="small dim">E-stop loop header</div></td><td>1</td><td>LCSC <span class="mono small">C114505</span></td><td><span class="cur-usd">$0.45</span><span class="cur-inr">Rs37.8</span></td><td><span class="cur-usd">$0.45</span><span class="cur-inr">Rs37.8</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-039</td><td>Electronics / PCBA</td><td>48V OUT (KF301-2P)<div class="small dim">48V motor power output</div></td><td>1</td><td>LCSC <span class="mono small">C114505</span></td><td><span class="cur-usd">$0.45</span><span class="cur-inr">Rs37.8</span></td><td><span class="cur-usd">$0.45</span><span class="cur-inr">Rs37.8</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-040</td><td>Electronics / PCBA</td><td>USB-C (TYPE-C-16P)<div class="small dim">USB-C device/debug</div></td><td>1</td><td>LCSC <span class="mono small">C165948</span></td><td><span class="cur-usd">$0.85</span><span class="cur-inr">Rs71.4</span></td><td><span class="cur-usd">$0.85</span><span class="cur-inr">Rs71.4</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-041</td><td>Electronics / PCBA</td><td>USBLC6-2SC6 (USBLC6-2SC6)<div class="small dim">USB ESD protection</div></td><td>1</td><td>LCSC <span class="mono small">C7519</span></td><td><span class="cur-usd">$1.1</span><span class="cur-inr">Rs92.4</span></td><td><span class="cur-usd">$1.1</span><span class="cur-inr">Rs92.4</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-042</td><td>Electronics / PCBA</td><td>FAN 12V (KF301-2P)<div class="small dim">Cooling fan header</div></td><td>1</td><td>LCSC <span class="mono small">C114505</span></td><td><span class="cur-usd">$0.45</span><span class="cur-inr">Rs37.8</span></td><td><span class="cur-usd">$0.45</span><span class="cur-inr">Rs37.8</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-043</td><td>Electronics / PCBA</td><td>EtherCAT (RJ45-8P)<div class="small dim">EtherCAT port header</div></td><td>1</td><td>LCSC <span class="mono small">C136605</span></td><td><span class="cur-usd">$2.4</span><span class="cur-inr">Rs201.6</span></td><td><span class="cur-usd">$2.4</span><span class="cur-inr">Rs201.6</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-044</td><td>Electronics / PCBA</td><td>CAN-FD1 (KF301-4P)<div class="small dim">CAN-FD bus 1 header</div></td><td>1</td><td>LCSC <span class="mono small">C114508</span></td><td><span class="cur-usd">$0.45</span><span class="cur-inr">Rs37.8</span></td><td><span class="cur-usd">$0.45</span><span class="cur-inr">Rs37.8</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-045</td><td>Electronics / PCBA</td><td>CAN-FD2 (KF301-4P)<div class="small dim">CAN-FD bus 2 header</div></td><td>1</td><td>LCSC <span class="mono small">C114508</span></td><td><span class="cur-usd">$0.45</span><span class="cur-inr">Rs37.8</span></td><td><span class="cur-usd">$0.45</span><span class="cur-inr">Rs37.8</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-046</td><td>Electronics / PCBA</td><td>SWD (PZ254V-11-05P)<div class="small dim">SWD debug header</div></td><td>1</td><td>LCSC <span class="mono small">C132430</span></td><td><span class="cur-usd">$0.45</span><span class="cur-inr">Rs37.8</span></td><td><span class="cur-usd">$0.45</span><span class="cur-inr">Rs37.8</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-047</td><td>Electronics / PCBA</td><td>STM32H743VIT6 (STM32H743VIT6)<div class="small dim">Main MCU STM32H7 480MHz</div></td><td>1</td><td>LCSC <span class="mono small">C114409</span></td><td><span class="cur-usd">$12.8</span><span class="cur-inr">Rs1075.2</span></td><td><span class="cur-usd">$12.8</span><span class="cur-inr">Rs1075.2</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-048</td><td>Electronics / PCBA</td><td>BMI088 (BMI088)<div class="small dim">6-axis IMU BMI088</div></td><td>1</td><td>LCSC <span class="mono small">C194919</span></td><td><span class="cur-usd">$11.4</span><span class="cur-inr">Rs957.6</span></td><td><span class="cur-usd">$11.4</span><span class="cur-inr">Rs957.6</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-049</td><td>Electronics / PCBA</td><td>TPS54560DDAR (TPS54560DDAR)<div class="small dim">48V-&gt;12V buck 5A</div></td><td>1</td><td>LCSC <span class="mono small">C31966</span></td><td><span class="cur-usd">$3.9</span><span class="cur-inr">Rs327.6</span></td><td><span class="cur-usd">$3.9</span><span class="cur-inr">Rs327.6</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-050</td><td>Electronics / PCBA</td><td>MP2315 (MP2315GJ)<div class="small dim">12V-&gt;5V buck</div></td><td>1</td><td>LCSC <span class="mono small">C192761</span></td><td><span class="cur-usd">$2.2</span><span class="cur-inr">Rs184.8</span></td><td><span class="cur-usd">$2.2</span><span class="cur-inr">Rs184.8</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-051</td><td>Electronics / PCBA</td><td>AP2112K-3.3 (AP2112K-3.3TRG1)<div class="small dim">5V-&gt;3.3V LDO 600mA</div></td><td>1</td><td>LCSC <span class="mono small">C51118</span></td><td><span class="cur-usd">$0.65</span><span class="cur-inr">Rs54.6</span></td><td><span class="cur-usd">$0.65</span><span class="cur-inr">Rs54.6</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-052</td><td>Electronics / PCBA</td><td>INA226AIDGSR (INA226AIDGSR)<div class="small dim">48V current/power monitor</div></td><td>1</td><td>LCSC <span class="mono small">C49851</span></td><td><span class="cur-usd">$4.6</span><span class="cur-inr">Rs386.4</span></td><td><span class="cur-usd">$4.6</span><span class="cur-inr">Rs386.4</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-053</td><td>Electronics / PCBA</td><td>2mR 2512 Kelvin (RL2512-2mR)<div class="small dim">2512 shunt 2mOhm</div></td><td>1</td><td>LCSC <span class="mono small">C100311</span></td><td><span class="cur-usd">$0.28</span><span class="cur-inr">Rs23.52</span></td><td><span class="cur-usd">$0.28</span><span class="cur-inr">Rs23.52</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-054</td><td>Electronics / PCBA</td><td>TJA1051T/CM,118 (TJA1051T/CM,118)<div class="small dim">CAN-FD transceiver 5Mbps</div></td><td>1</td><td>LCSC <span class="mono small">C2859133</span></td><td><span class="cur-usd">$3.1</span><span class="cur-inr">Rs260.4</span></td><td><span class="cur-usd">$3.1</span><span class="cur-inr">Rs260.4</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-055</td><td>Electronics / PCBA</td><td>4.7uH (SRN4018-4R7)<div class="small dim">TPS54560 output inductor</div></td><td>1</td><td>LCSC <span class="mono small">C137690</span></td><td><span class="cur-usd">$3.9</span><span class="cur-inr">Rs327.6</span></td><td><span class="cur-usd">$3.9</span><span class="cur-inr">Rs327.6</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-056</td><td>Electronics / PCBA</td><td>SS54 (SS54_C2905717)<div class="small dim">Buck catch diode</div></td><td>1</td><td>LCSC <span class="mono small">C2905717</span></td><td><span class="cur-usd">$0.35</span><span class="cur-inr">Rs29.4</span></td><td><span class="cur-usd">$0.35</span><span class="cur-inr">Rs29.4</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-057</td><td>Electronics / PCBA</td><td>22uF 0805 (CL21A226MAQNNNC)<div class="small dim">Buck input bulk</div></td><td>1</td><td>LCSC <span class="mono small">C470370</span></td><td><span class="cur-usd">$0.35</span><span class="cur-inr">Rs29.4</span></td><td><span class="cur-usd">$0.35</span><span class="cur-inr">Rs29.4</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-058</td><td>Electronics / PCBA</td><td>47uF 0805 (CL21A476MQYNNNC)<div class="small dim">Buck output bulk</div></td><td>1</td><td>LCSC <span class="mono small">C159357</span></td><td><span class="cur-usd">$0.35</span><span class="cur-inr">Rs29.4</span></td><td><span class="cur-usd">$0.35</span><span class="cur-inr">Rs29.4</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-059</td><td>Electronics / PCBA</td><td>10K 0603 (0603WAF1002T5E)<div class="small dim">Buck feedback upper</div></td><td>1</td><td>LCSC <span class="mono small">C25804</span></td><td><span class="cur-usd">$0.04</span><span class="cur-inr">Rs3.36</span></td><td><span class="cur-usd">$0.04</span><span class="cur-inr">Rs3.36</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-060</td><td>Electronics / PCBA</td><td>1K 0603 (0603WAF1001T5E)<div class="small dim">Buck feedback lower</div></td><td>1</td><td>LCSC <span class="mono small">C21190</span></td><td><span class="cur-usd">$0.04</span><span class="cur-inr">Rs3.36</span></td><td><span class="cur-usd">$0.04</span><span class="cur-inr">Rs3.36</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-061</td><td>Electronics / PCBA</td><td>120R 0603 Term (0603WAF1200T5E)<div class="small dim">CAN termination 120R</div></td><td>1</td><td>LCSC <span class="mono small">C100731</span></td><td><span class="cur-usd">$0.04</span><span class="cur-inr">Rs3.36</span></td><td><span class="cur-usd">$0.04</span><span class="cur-inr">Rs3.36</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-062</td><td>Electronics / PCBA</td><td>25MHz (X503225MSB2GI)<div class="small dim">MCU crystal 25MHz</div></td><td>1</td><td>LCSC <span class="mono small">C12659</span></td><td><span class="cur-usd">$0.55</span><span class="cur-inr">Rs46.2</span></td><td><span class="cur-usd">$0.55</span><span class="cur-inr">Rs46.2</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-063</td><td>Electronics / PCBA</td><td>18pF 0603 (CL10C180JB8NNNC)<div class="small dim">Crystal load</div></td><td>2</td><td>LCSC <span class="mono small">C16792</span></td><td><span class="cur-usd">$0.55</span><span class="cur-inr">Rs46.2</span></td><td><span class="cur-usd">$1.1</span><span class="cur-inr">Rs92.4</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-064</td><td>Electronics / PCBA</td><td>100nF 0603 (CL10B104KB8NNNC)<div class="small dim">MCU decoupling</div></td><td>6</td><td>LCSC <span class="mono small">C14663</span></td><td><span class="cur-usd">$0.08</span><span class="cur-inr">Rs6.72</span></td><td><span class="cur-usd">$0.48</span><span class="cur-inr">Rs40.32</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-065</td><td>Electronics / PCBA</td><td>4-layer main controller PCB (150x100 mm, JLCPCB)<div class="small dim">Bare 4-layer board from Day 3 KiCad design</div></td><td>1</td><td>JLCPCB <span class="mono small">JLC-4L-150X100</span></td><td><span class="cur-usd">$24.0</span><span class="cur-inr">Rs2016.0</span></td><td><span class="cur-usd">$24.0</span><span class="cur-inr">Rs2016.0</span></td></tr>
+<tr data-category="Electronics / PCBA"><td class="mono">BOM-066</td><td>Electronics / PCBA</td><td>SMT PCBA assembly (JLCPCB, Day 3 BOM)<div class="small dim">Turnkey SMT assembly for the Day 3 component set</div></td><td>1</td><td>JLCPCB <span class="mono small">JLC-SMT-ASSEMBLY</span></td><td><span class="cur-usd">$45.75</span><span class="cur-inr">Rs3843.0</span></td><td><span class="cur-usd">$45.75</span><span class="cur-inr">Rs3843.0</span></td></tr>
+<tr data-category="Power &amp; Battery"><td class="mono">BOM-067</td><td>Power &amp; Battery</td><td>main_battery<div class="small dim">Main traction battery pack inside the torso.</div></td><td>1</td><td>DigiKey <span class="mono small">DGK-BAT-MAIN-BATTERY</span></td><td><span class="cur-usd">$222.0</span><span class="cur-inr">Rs18648.0</span></td><td><span class="cur-usd">$222.0</span><span class="cur-inr">Rs18648.0</span></td></tr>
+<tr data-category="Compute &amp; Sensors"><td class="mono">BOM-068</td><td>Compute &amp; Sensors</td><td>imu_sensor_pod<div class="small dim">Chest IMU pod (spherical sensor housing protruding from the front shell).</div></td><td>1</td><td>Mouser <span class="mono small">MOU-SEN-IMU-SENSOR-POD</span></td><td><span class="cur-usd">$24.0</span><span class="cur-inr">Rs2016.0</span></td><td><span class="cur-usd">$24.0</span><span class="cur-inr">Rs2016.0</span></td></tr>
+<tr data-category="Compute &amp; Sensors"><td class="mono">BOM-069</td><td>Compute &amp; Sensors</td><td>head_sensor_bar<div class="small dim">Stereo camera / sensor bar on the front of the head.</div></td><td>1</td><td>Mouser <span class="mono small">MOU-SEN-HEAD-SENSOR-BAR</span></td><td><span class="cur-usd">$45.0</span><span class="cur-inr">Rs3780.0</span></td><td><span class="cur-usd">$45.0</span><span class="cur-inr">Rs3780.0</span></td></tr>
+<tr data-category="Compute &amp; Sensors"><td class="mono">BOM-070</td><td>Compute &amp; Sensors</td><td>head_lidar_puck<div class="small dim">LiDAR puck centred on top of the head (top face flush with z = 1830 mm).</div></td><td>1</td><td>Mouser <span class="mono small">MOU-SEN-HEAD-LIDAR-PUCK</span></td><td><span class="cur-usd">$149.0</span><span class="cur-inr">Rs12516.0</span></td><td><span class="cur-usd">$149.0</span><span class="cur-inr">Rs12516.0</span></td></tr>
+<tr data-category="Power &amp; Battery"><td class="mono">BOM-071</td><td>Power &amp; Battery</td><td>backpack_battery<div class="small dim">Backpack auxiliary battery behind the torso back shell.</div></td><td>1</td><td>DigiKey <span class="mono small">DGK-BAT-BACKPACK-BATTERY</span></td><td><span class="cur-usd">$164.2</span><span class="cur-inr">Rs13792.8</span></td><td><span class="cur-usd">$164.2</span><span class="cur-inr">Rs13792.8</span></td></tr>
+<tr data-category="Power &amp; Battery"><td class="mono">BOM-072</td><td>Power &amp; Battery</td><td>cable_harness_torso harness<div class="small dim">Main torso cable harness conduit along the spine.</div></td><td>1</td><td>DigiKey <span class="mono small">DGK-HAR-CABLE-HARNESS-TORSO</span></td><td><span class="cur-usd">$18.0</span><span class="cur-inr">Rs1512.0</span></td><td><span class="cur-usd">$18.0</span><span class="cur-inr">Rs1512.0</span></td></tr>
+<tr data-category="Fasteners"><td class="mono">BOM-073</td><td>Fasteners</td><td>M3 socket-head bolts (Class 12.9, threadlocked)<div class="small dim">pitch 0.5 mm, tightening torque 1.29 Nm</div></td><td>66</td><td>Mouser <span class="mono small">MOU-M3-BOLT</span></td><td><span class="cur-usd">$0.12</span><span class="cur-inr">Rs10.08</span></td><td><span class="cur-usd">$7.92</span><span class="cur-inr">Rs665.28</span></td></tr>
+<tr data-category="Fasteners"><td class="mono">BOM-074</td><td>Fasteners</td><td>M4 socket-head bolts (Class 12.9, threadlocked)<div class="small dim">pitch 0.7 mm, tightening torque 2.95 Nm</div></td><td>28</td><td>Mouser <span class="mono small">MOU-M4-BOLT</span></td><td><span class="cur-usd">$0.18</span><span class="cur-inr">Rs15.12</span></td><td><span class="cur-usd">$5.04</span><span class="cur-inr">Rs423.36</span></td></tr>
+<tr data-category="Fasteners"><td class="mono">BOM-075</td><td>Fasteners</td><td>M5 socket-head bolts (Class 12.9, threadlocked)<div class="small dim">pitch 0.8 mm, tightening torque 5.9 Nm</div></td><td>24</td><td>Mouser <span class="mono small">MOU-M5-BOLT</span></td><td><span class="cur-usd">$0.26</span><span class="cur-inr">Rs21.84</span></td><td><span class="cur-usd">$6.24</span><span class="cur-inr">Rs524.16</span></td></tr>
+<tr data-category="Fasteners"><td class="mono">BOM-076</td><td>Fasteners</td><td>M6 socket-head bolts (Class 12.9, threadlocked)<div class="small dim">pitch 1.0 mm, tightening torque 10.1 Nm</div></td><td>18</td><td>Mouser <span class="mono small">MOU-M6-BOLT</span></td><td><span class="cur-usd">$0.38</span><span class="cur-inr">Rs31.92</span></td><td><span class="cur-usd">$6.84</span><span class="cur-inr">Rs574.56</span></td></tr>
+<tr data-category="Fasteners"><td class="mono">BOM-077</td><td>Fasteners</td><td>Threadlocker + washer assortment kit<div class="small dim">Medium-strength threadlocker and flat/spring washers</div></td><td>1</td><td>DigiKey <span class="mono small">DGK-THREADLOCK-KIT</span></td><td><span class="cur-usd">$6.9</span><span class="cur-inr">Rs579.6</span></td><td><span class="cur-usd">$6.9</span><span class="cur-inr">Rs579.6</span></td></tr>
+</tbody></table>
+</section>
+<section id="tab-smoke" class="tabpage">
+<h2>Interactive Bench Smoke-Test Bring-Up Checklist</h2>
+<p class="progress" id="smoke-progress">0 checks passed</p>
+<ul class="check">
+<li><label><input type="checkbox" class="smoke-check">Visual inspection: structure, harness routing, strain relief, no pinched cables at rotating joints</label></li>
+<li><label><input type="checkbox" class="smoke-check">E-Stop proof test: pressing E-Stop cuts actuator power independently of the controller and planner</label></li>
+<li><label><input type="checkbox" class="smoke-check">First power from a current-limited bench PSU (start 0.2 A limit), battery disconnected</label></li>
+<li><label><input type="checkbox" class="smoke-check">Rail check unloaded: 48 V / 12 V / 5 V / 3V3 measured at the distribution point, polarity verified</label></li>
+<li><label><input type="checkbox" class="smoke-check">Raise PSU limit in steps (0.2 A -&gt; 1 A -&gt; full) watching current telemetry for unexpected draw</label></li>
+<li><label><input type="checkbox" class="smoke-check">Firmware flashed; watchdog heartbeat alive; releasing the heartbeat forces the safe braked state</label></li>
+<li><label><input type="checkbox" class="smoke-check">Joint jog test: all 31 DOF moved ± small angle inside hard stops, direction verified per joint</label></li>
+<li><label><input type="checkbox" class="smoke-check">CAN-FD bus scan: every actuator/driver node answers at its configured ID, terminations at both ends only</label></li>
+<li><label><input type="checkbox" class="smoke-check">IMU stationary check: bias/noise sane, axes match silkscreen</label></li>
+<li><label><input type="checkbox" class="smoke-check">Current-limited torque click test: one joint at low current limit, direction and sign verified</label></li>
+<li><label><input type="checkbox" class="smoke-check">Sim-twin replay smoke: commanded vs measured logs diffed against MJCF/URDF parity expectations</label></li>
+<li><label><input type="checkbox" class="smoke-check">Thermal soak: 10 min representative duty, motor temperatures logged against the 105 C firmware cutoff</label></li>
+<li><label><input type="checkbox" class="smoke-check">Fastener witness-mark inspection after first motion: re-torque anything that moved</label></li>
+<li><label><input type="checkbox" class="smoke-check">Re-run the master pipeline and confirm the verification report is still all PASS before untethered operation</label></li>
+</ul>
+</section>
+</main>
+<script>function showTab(id){
+  document.querySelectorAll('.tabpage').forEach(function(el){
+    el.classList.toggle('active', el.id === 'tab-' + id);});
+  document.querySelectorAll('nav.tabs button').forEach(function(el){
+    el.classList.toggle('active', el.dataset.tab === id);});
+}
+function setCurrency(cur){
+  document.body.dataset.cur = cur;
+  document.querySelectorAll('[data-cur-btn]').forEach(function(el){
+    el.classList.toggle('active', el.dataset.curBtn === cur);});
+}
+function filterBom(cat){
+  document.querySelectorAll('#bom-table tbody tr').forEach(function(row){
+    row.style.display = (cat === 'ALL' || row.dataset.category === cat)
+      ? '' : 'none';});
+}
+function updateProgress(){
+  var boxes = document.querySelectorAll('.smoke-check');
+  var done = 0;
+  boxes.forEach(function(b){ if (b.checked) done++; });
+  document.getElementById('smoke-progress').textContent =
+    done + ' / ' + boxes.length + ' checks passed';
+}
+document.querySelectorAll('.smoke-check').forEach(function(b){
+  b.addEventListener('change', updateProgress);});
+updateProgress();</script>
+</body>
+</html>

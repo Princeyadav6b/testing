@@ -6,7 +6,10 @@ build-backend = "setuptools.build_meta"
 name = "forgebot-os"
 version = "11.0.0"
 description = "ForgeBot-OS: stdlib-only multi-domain robotics verification pipeline (CAD, 4-layer PCB, physics, sim-to-real) with MCP server, hardware-rules auditor, BOM sourcing and master dashboard."
+readme = "README.md"
 requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["robotics", "cad", "kicad", "pcb", "physics", "mujoco", "isaac-lab", "mcp", "bom", "verification"]
 dependencies = []
 
 [project.optional-dependencies]
@@ -15,6 +18,10 @@ sim = ["mujoco"]
 
 [project.scripts]
 forgebot = "forgebot_core.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Princeyadav6b/testing"
+Repository = "https://github.com/Princeyadav6b/testing"
 
 [tool.setuptools.packages.find]
 include = ["forgebot_core*"]

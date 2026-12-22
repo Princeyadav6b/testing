@@ -1,104 +1,191 @@
-# ForgeBot-OS v10.0.0
+# ForgeBot-OS v11.0.0
 
-**Open-Source Modular Robotics Engineering Pipeline, Agent Skills Suite & MCP Server**
+**The zero-dependency, closed-loop Hardware, Mechanical CAD, 4-Layer KiCad PCB, Physics/FEA, Sim-to-Real & Multi-Vendor BOM verification engine for humans and AI coding agents.**
 
-ForgeBot-OS turns structured robot specifications into verified, CAD-ready, KiCad-ready, and ROS 2-ready engineering packages in one deterministic Python pipeline—usable from the CLI, as an Agent Skills suite (Antigravity / Gemini / Claude), or as an official **Model Context Protocol (MCP)** server.
+One `robot_spec.json` in → anatomy cutaway, manufacturable CAD + URDF, DRC-clean 4-layer PCB, physics/thermal/battery/FEA/ZMP audit, MuJoCo MJCF + Isaac Lab 3.0 + STM32H7 firmware with a cross-domain parity gate, a 100-rule hardware audit, a USD/INR Master BOM, and one offline engineering dashboard out. Pure Python 3 standard library at runtime — clone, run, verify.
 
----
-
-## Quickstart (Runs in < 60 Seconds)
-
-```bash
-git clone https://github.com/Princeyadav6b/testing.git forgebot-os
-cd forgebot-os
-pip install -r requirements.txt
-
-# Run the complete end-to-end example robot (Stage 0 -> Stage 5 -> Verified ZIP)
-python skills/forgebot-orchestrator/scripts/run_forgebot.py \
-  --example rover_x9 \
-  --mode custom_scratch \
-  --out-zip out/rover_x9_package.zip
-```
-
-Want step-by-step confirmation gates in your terminal after each stage? Add `--interactive`:
-
-```bash
-python skills/forgebot-orchestrator/scripts/run_forgebot.py \
-  --example rover_x9 --interactive --out-zip out/rover_x9_package.zip
-```
-
-Install as a Python CLI (`forgebot`) and install all **7** agent skills + dependencies:
-
-```bash
-pip install -e ".[mcp,dev]"
-python install_skills.py --install-deps
-```
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Runtime deps](https://img.shields.io/badge/Runtime%20deps-ZERO-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-285%2B_passing-brightgreen)
+![4-Layer DRC](https://img.shields.io/badge/4--Layer%20DRC-0_violations-success)
+![MCP tools](https://img.shields.io/badge/MCP%20tools-8-orange)
+![AI agents](https://img.shields.io/badge/AI%20agents-6-purple)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ---
 
-## MCP Server Integration (Antigravity / Claude Desktop / Cursor)
-
-ForgeBot-OS ships with a built-in MCP server (`mcp_server.py`) using the official `mcp` Python SDK (`FastMCP`).
-
-- **Tools**: `resolve_build_mode`, `verify_robot_physics`, `generate_robot_cad`, `generate_kicad_pcb`, `run_full_pipeline`
-- **Resources**: `forgebot://schemas/design`, `forgebot://schemas/cad`, `forgebot://schemas/circuit`, `forgebot://schemas/firmware`
-- **Prompt**: `design_robot_step_by_step`
-
-Add to your MCP client config (`claude_desktop_config.json` / Cursor MCP / Antigravity):
-
-```json
-{
-  "mcpServers": {
-    "forgebot-os": {
-      "command": "python",
-      "args": ["/path/to/forgebot-os/mcp_server.py", "--transport", "stdio"]
-    }
-  }
-}
-```
-
-Or run over Streamable HTTP:
+## ⚡ 60-Second Quickstart
 
 ```bash
-python mcp_server.py --transport streamable-http --port 8765
+pip install -e .
+forgebot doctor
+forgebot run humanoid_h2_1830 -o out/humanoid --mode cots_assemble --currency INR --with-dashboard
 ```
+
+No install yet? Every command also works module-style from a clone:
+`python3 -m forgebot_core.cli run humanoid_h2_1830 -o out/humanoid --with-dashboard`
+and `python3 -m forgebot_core.doctor`.
+
+`forgebot run` executes the whole closed loop in about a second per robot:
+Day 1–5 pipeline → Day 7 100-rule audit → Day 8 BOM → offline dashboard
+(`00_ForgeBot_Master_Dashboard.html` — open it in any browser, no server).
+
+Try the other flagship robots the same way: `rover_x9_amr`, `cobot_6x_pro`,
+`quadruped_q4_dog` — names and file paths are interchangeable everywhere.
 
 ---
 
-## Architecture & What Each Stage Produces
+## 🏗️ Architecture: one spec, five gated domains, full traceability
 
-| Stage | Skill / Module | Verified Outputs |
+```mermaid
+flowchart TD
+    A["robot_spec.json<br/>(parts, mass, DOF, torques, materials)"]
+    B["Day 1 · Anatomy<br/>isometric cutaway HTML<br/>(0 external URLs, 0 NaN)"]
+    C["Day 2 · Mechanical CAD<br/>OBJ / STL / URDF · fastener BOM<br/>connectivity · DFM · interference"]
+    D["Day 3 · EDA<br/>4-layer KiCad PCB + SCH<br/>IPC-2221 power audit · geometric DRC"]
+    E["Day 4 · Physics<br/>torque SF · thermal I²R · battery sag<br/>FEA yield/buckling/deflection · ZMP"]
+    F["Day 5 · Sim-to-Real<br/>MuJoCo MJCF · Isaac Lab 3.0 cfg<br/>STM32H7 firmware · ROS 2<br/>URDF↔MJCF↔Isaac + pin parity gates"]
+    G["Day 7 · 100 Hardware Rules<br/>20 automated checks mapped<br/>80 advisory manual-review rules"]
+    H["Day 8 · BOM & Sourcing<br/>USD (LCSC/DigiKey/Mouser) + INR (Robu.in/Evelta)<br/>custom_scratch · cots_assemble · hybrid_shield"]
+    I["Master Engineering Cockpit<br/>00_ForgeBot_Master_Dashboard.html<br/>offline · KPIs · tabs · smoke checklist"]
+    J["MCP Server v2 (8 tools)<br/>+ unified forgebot CLI<br/>for 6 AI coding agents"]
+
+    A --> B --> C --> D --> E --> F --> G --> H --> I
+    J -.-> A
+    J -.-> I
+```
+
+| Stage | Engine | Gate (never weakened to pass) |
 |---|---|---|
-| **Step 0** | `forgebot-build-mode-advisor` | Resolves `cots_assemble`, `custom_scratch`, or `hybrid_shield` policy & COTS wiring guide |
-| **Step 1** | `forgebot-spec-architect` | Archetype physics gate (`rover`, `cobot_arm`, `humanoid`, `multirotor`), analytical Euler-Bernoulli beam stress estimate (7 materials), 2D convex-hull CoM stability, 5-panel Preview PNG & Spec/BOM PDF |
-| **Step 2** | `forgebot-cad-studio` | Zero-gap B-Rep AP214 STEP (**Creo Z-Up** + **SOLIDWORKS Y-Up**), metallic PBR `.glb`, Blender Cycles render script, A3 2D Blueprint PDF, `.obj`, `.wrl`, `.dxf`, `.stl`, Studio PNG & FK GIF |
-| **Step 3** | `forgebot-eda-architect` | 30+ verified KiCad 9/10 3D STEP footprints, smart component selector, collision-free net-wired SMD synthesis, 4-edge perimeter placer, 45-deg router, true 1-to-1 Preview PNG, `.kicad_pcb`, `.kicad_sch`, JLCPCB CPL CSV & Harness CSV |
-| **Step 4** | `forgebot-firmware-twin` | Pin-synced C++ starter firmware (real `cut_all_actuators_safe()`, serial `CMD`/`PING` watchdog re-arm, E-Stop ISR), `platformio.ini`, SI-meter ROS 2 / Gazebo URDF & bring-up bridge |
-| **Step 5** | `forgebot-manufacturing-qa` | Slicer plan, fastener kit, bench PSU smoke-test protocol, FMEA matrix & printable QA checklist |
+| Day 1 Anatomy | `anatomy_iso_svg.py` | valid spec, self-contained HTML |
+| Day 2 CAD | `parametric_cad_engine.py`, `cad_urdf_exporter.py` | 1 connected component, 0 floating, DFM ≥2 mm walls |
+| Day 3 EDA | `ipc2221_power_audit.py`, `kicad4layer_engine.py` | IPC-2221 trace sizing, **0 DRC violations** |
+| Day 4 Physics | `physics_dynamics_engine.py` | gated torque SF ≥ 1.25, thermal, battery, FEA, ZMP |
+| Day 5 Sim twin | `sim_to_real_exporter.py` | joint/pin/safety **parity = 1.0** |
+| Day 6 Pipeline | `pipeline_runner.py` | `master_verification_report.json`, all 5 stages |
+| Day 7 Rules | `hardware_rules_auditor.py`, `references/hardware_rules_100.md` | 100 rules; automated subset must pass |
+| Day 8 BOM + Dashboard | `bom_sourcing_engine.py`, `dashboard_generator.py` | exact USD↔INR sums, offline dashboard |
+| Day 9 MCP + CLI | `mcp_server.py`, `cli.py` | 8 stdlib MCP tools, one-command CLI |
 
 ---
 
-## Engineering Honesty & Verification Scope
+## 📊 Verified Benchmarks — 4 flagship robots, live-pipeline numbers
 
-We deliberately avoid overclaiming what automated scripts can guarantee before physical fabrication:
+Generated by the actual pipeline/BOM engines from the committed specs
+(re-run `forgebot run <robot>` to reproduce every cell):
 
-- **Physics & Stress**: Step 1 computes closed-form analytical kinematics, tire-traction-capped gradeability, multirotor TWR/hover power, 2D convex-hull CoM tipping angles, and Euler-Bernoulli beam bending estimates. Always validate safety-critical structures in **SOLIDWORKS Simulation** or **PTC Creo Simulate** before machining.
-- **PCB DRC**: The built-in Python verifier (`eda_38_drc_erc_verifier.py`) performs a geometric same-layer net-crossing and S-expression balance pre-check, and provides `run_kicad_cli_drc(pcb_path)` to invoke native `kicad-cli pcb drc`. Always run KiCad's native DRC and inspect clearances before ordering PCBs.
-- **BOM Pricing**: BOM tables format and sum the component costs provided in your `design.json` (no hidden web scraping).
-- **Firmware**: Generated `04_Firmware_Main.cpp` is a bench-testable starter skeleton with actuator safe-cutoff and serial watchdog re-arm; test on a current-limited bench PSU with wheels elevated before full power.
+| Robot | Archetype | Mass (kg) | DOF | Battery (h) | Worst torque SF | DRC violations | Parity | 100-rule audit | Custom BOM USD / INR | COTS BOM USD / INR |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `humanoid_h2_1830` | humanoid | 63.4 | 31 | 1.273 | 1.293 | 0 | 1.0 | 20✓ / 0✗ / 80 advisory | $3,089.07 / ₹259,481.88 | $3,461.84 / ₹290,794.56 |
+| `rover_x9_amr` | rover | 47.1 | 4 | 3.338 | 11.412 | 0 | 1.0 | 20✓ / 0✗ / 80 advisory | $1,602.93 / ₹134,646.12 | $1,645.00 / ₹138,180.00 |
+| `cobot_6x_pro` | cobot_arm | 22.6 | 6 | 1.764 | 1.371 | 0 | 1.0 | 20✓ / 0✗ / 80 advisory | $1,295.53 / ₹108,824.52 | $1,462.10 / ₹122,816.40 |
+| `quadruped_q4_dog` | quadruped | 20.2 | 12 | 2.879 | 4.529 | 0 | 1.0 | 20✓ / 0✗ / 80 advisory | $1,504.13 / ₹126,346.92 | $1,745.40 / ₹146,613.60 |
+
+Humanoid H2: 1830 mm, 31 revolute joints, 136 fasteners, 37-component
+4-layer board with 27/27 firmware pin parity. Every robot: 1 connected
+mechanical component, 0 floating parts, 0 DRC violations, parity 1.0.
 
 ---
 
-## Running Tests
+## 🤖 AI-Agent Ready: 6 agents, 8 MCP tools, zero-friction setup
 
 ```bash
-pytest -v
+forgebot install --agent all --dry-run   # targets all six agents below (preview only)
+forgebot install --agent cursor          # write native MCP config + ForgeBot skill file
+python3 -m forgebot_core.mcp_server      # stdio MCP server (pure stdlib, no pip package needed)
 ```
 
-Includes unit tests for the 7-skill installer, convex-hull physics & FEA, Creo + SolidWorks STEP & PBR GLB generation, 0-net-crossing KiCad PCB routing, firmware safe-cutoff/RX verification, and a full end-to-end `rover_x9` ZIP pipeline test.
+Supported agents: `antigravity`, `claude-code`, `codex`, `cursor`, `opencode`, `gemini` — or the agent value `all` for every agent at once.
+
+Generated configs merge safely into existing agent files and are also
+available as a universal `forgebot_mcp_config.json` snippet.
+
+| MCP tool | What it does |
+|---|---|
+| `forgebot_doctor` | Environment health report (JSON) |
+| `forgebot_list_examples` | Flagship robots with mass/DOF/archetype |
+| `forgebot_run_pipeline` | Day 1–5 closed-loop pipeline run |
+| `forgebot_audit_rules` | 100-rule audit on a pipeline report |
+| `forgebot_generate_bom` | USD/INR Master BOM (3 build modes) |
+| `forgebot_generate_dashboard` | Offline Master Cockpit HTML |
+| `forgebot_audit_pcb_power` | IPC-2221 trace-width / ΔT calculation |
+| `forgebot_install_agent` | Skill + MCP config installer (dry-run by default) |
 
 ---
 
-## License
+## 🛠️ Build modes & dual-currency sourcing
 
-MIT License — see [LICENSE](LICENSE).
+| Mode | What you buy | Soldering |
+|---|---|---|
+| `custom_scratch` | Day 3 4-layer KiCad PCBA, verified LCSC C-codes (e.g. STM32H743 `C114409`), JLCPCB fab + SMT | SMT assembly (JLCPCB) |
+| `cots_assemble` | DevKit + buck/driver/IMU/INA226 breakouts, XT60/JST harness (`08_COTS_Wiring_Guide.md` included) | **zero SMD soldering** |
+| `hybrid_shield` | COTS modules on a header-only carrier PCB | hand headers only |
+
+Prices are computed in **USD** (LCSC / DigiKey / Mouser / JLCPCB) and
+**INR** (Robu.in / Evelta / LCSC) simultaneously at a caller-set FX rate
+(`--fx-inr`, default 84.0), with exact `sum(qty × unit) = grand total`
+accounting in both currencies.
+
+---
+
+## ⚖️ Honest comparison
+
+| Capability | ForgeBot-OS v11 | Typical KiCad/MCP generators | Manual CAD+PCB+sim workflow |
+|---|---|---|---|
+| Anatomy cutaway from one spec | ✓ | — | manual renders |
+| Mechanical audit + OBJ/STL/URDF + fasteners | ✓ | — | separate CAD sessions |
+| 4-layer KiCad + IPC-2221 sizing + geometric DRC | ✓ | partial (board gen) | manual checks |
+| Closed-loop torque/thermal/FEA/ZMP physics gates | ✓ | — | spreadsheet-by-hand |
+| Sim-to-real parity gate (URDF↔MJCF↔Isaac↔pins) | ✓ | rare | ad-hoc |
+| 100 curated hardware rules, 20 machine-checked | ✓ | rule lists vary | tribal knowledge |
+| Multi-vendor BOM USD + INR, 3 build modes | ✓ | single-vendor BOMs | manual spreadsheets |
+| Zero-dependency MCP server + unified CLI | ✓ (stdlib) | usually pip packages | n/a |
+
+---
+
+## 📁 Repository layout
+
+```
+forgebot_core/            engines (stdlib-only): anatomy, CAD, URDF,
+                          IPC-2221, KiCad, physics, sim exporter,
+                          pipeline, doctor, rules auditor, BOM,
+                          dashboard, MCP server, unified CLI
+examples/                 4 flagship robots, each with pipeline_out/
+references/               hardware_rules_100.md (MECH/EDA/PHYS/SIM)
+tests/                    Day 1 → Day 10 suites (285+ tests)
+.github/workflows/ci.yml  Python 3.10–3.12 matrix + CLI smoke test
+forgebot_cli.py           thin root wrapper (`python3 forgebot_cli.py ...`)
+pyproject.toml            v11.0.0 packaging, zero runtime dependencies
+```
+
+## 🔍 Honest scope & verification notes
+
+- **Automated vs advisory:** of the 100 hardware rules, **20 are
+  machine-checked** against pipeline evidence on every run; the other
+  **80 require manual design review** and are reported as advisory —
+  never silently counted as passed.
+- **Optional external toolchains** (probed by `forgebot doctor`, never
+  required): `kicad-cli`, `mujoco`, `blender`, `pio` (PlatformIO),
+  `ros2`, `pytest`, `git`. Sim artifacts are validated as XML/AST and
+  by parity audits; a live MuJoCo step test runs only when `mujoco`
+  is installed.
+- **BOM prices are deterministic estimates** from fixed unit-price
+  tables (LCSC/DigiKey/Mouser USD; Robu.in/Evelta INR via FX) — exact
+  arithmetic, but **re-verify live prices before ordering**.
+- **Thresholds are gates, not knobs:** if a design fails SF/DRC/ZMP/
+  parity, ForgeBot reports FAIL. Fixes belong in the design or spec.
+- CI (`.github/workflows/ci.yml`) runs the full suite on Python
+  3.10/3.11/3.12 plus `doctor --json` and a one-command CLI smoke run.
+
+## 🧪 Develop
+
+```bash
+pip install -e ".[dev]"
+pytest -q
+python3 -m forgebot_core.doctor --json
+forgebot run cobot_6x_pro -o out/cobot --with-dashboard
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for adding robots and the
+stdlib-only / never-weaken-thresholds rules. Licensed under the
+[MIT License](LICENSE).

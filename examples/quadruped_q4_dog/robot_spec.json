@@ -1,0 +1,665 @@
+{
+ "schema": "forgebot-os.robot_spec.v1",
+ "name": "quadruped_q4_dog",
+ "title": "Quadruped Q4 Dog \u2014 12-DOF quadruped robot",
+ "archetype": "quadruped",
+ "units": "mm",
+ "coordinate_frame": {
+  "x": "lateral (+X to robot left)",
+  "y": "forward (+Y toward robot front)",
+  "z": "up (+Z)",
+  "origin": "ground centre below torso, z=0 at foot soles",
+  "pos_mm_semantics": "centre of each part"
+ },
+ "ground_z_mm": 0,
+ "parts": [
+  {
+   "name": "torso_frame",
+   "category": "frame",
+   "subsystem": "torso",
+   "layer": "frame",
+   "shape": "box",
+   "material": "carbon_fiber",
+   "pos_mm": [
+    0,
+    0,
+    520
+   ],
+   "size_mm": [
+    300,
+    620,
+    220
+   ],
+   "mass_kg": 2.8,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Torso monocoque spine."
+  },
+  {
+   "name": "torso_shell_top",
+   "category": "shell",
+   "subsystem": "torso",
+   "layer": "shell",
+   "shape": "box",
+   "material": "pearl_titanium",
+   "pos_mm": [
+    0,
+    0,
+    652
+   ],
+   "size_mm": [
+    320,
+    560,
+    50
+   ],
+   "mass_kg": 1.2,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Top deck shell."
+  },
+  {
+   "name": "chest_pcb",
+   "category": "electronics",
+   "subsystem": "torso",
+   "layer": "internal",
+   "shape": "box",
+   "material": "pcb_green",
+   "pos_mm": [
+    0,
+    240,
+    520
+   ],
+   "size_mm": [
+    180,
+    12,
+    150
+   ],
+   "mass_kg": 0.7,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Main controller PCB (Day-3 4-layer board envelope)."
+  },
+  {
+   "name": "torso_battery",
+   "category": "battery",
+   "subsystem": "torso",
+   "layer": "internal",
+   "shape": "box",
+   "material": "battery_emerald",
+   "pos_mm": [
+    0,
+    -120,
+    500
+   ],
+   "size_mm": [
+    220,
+    240,
+    160
+   ],
+   "mass_kg": 3.0,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Torso traction battery."
+  },
+  {
+   "name": "lidar_puck_sensor",
+   "category": "sensor",
+   "subsystem": "torso",
+   "layer": "sensor",
+   "shape": "cylinder",
+   "material": "cyan_sensor",
+   "pos_mm": [
+    0,
+    230,
+    698
+   ],
+   "size_mm": [
+    100,
+    100,
+    50
+   ],
+   "mass_kg": 0.5,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Top LiDAR puck."
+  },
+  {
+   "name": "head_sensor_bar",
+   "category": "sensor",
+   "subsystem": "torso",
+   "layer": "sensor",
+   "shape": "box",
+   "material": "cyan_sensor",
+   "pos_mm": [
+    0,
+    325,
+    560
+   ],
+   "size_mm": [
+    220,
+    40,
+    90
+   ],
+   "mass_kg": 0.4,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Front depth-camera bar."
+  },
+  {
+   "name": "front_left_hip_actuator",
+   "category": "actuator",
+   "subsystem": "legs",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "anodized_orange",
+   "pos_mm": [
+    -205,
+    210,
+    470
+   ],
+   "size_mm": [
+    130,
+    110,
+    130
+   ],
+   "mass_kg": 0.95,
+   "dof_info": {
+    "dof": 2,
+    "axes": [
+     "roll",
+     "pitch"
+    ],
+    "torque_nm_rated": 38,
+    "torque_nm_peak": 60
+   },
+   "description": "front_left hip roll+pitch actuator."
+  },
+  {
+   "name": "front_left_thigh_frame",
+   "category": "frame",
+   "subsystem": "legs",
+   "layer": "frame",
+   "shape": "box",
+   "material": "carbon_fiber",
+   "pos_mm": [
+    -250,
+    210,
+    380
+   ],
+   "size_mm": [
+    80,
+    100,
+    220
+   ],
+   "mass_kg": 0.7,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "front_left thigh link."
+  },
+  {
+   "name": "front_left_knee_actuator",
+   "category": "actuator",
+   "subsystem": "legs",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "gunmetal",
+   "pos_mm": [
+    -250,
+    210,
+    240
+   ],
+   "size_mm": [
+    85,
+    95,
+    80
+   ],
+   "mass_kg": 0.5,
+   "dof_info": {
+    "dof": 1,
+    "axes": [
+     "pitch"
+    ],
+    "torque_nm_rated": 30,
+    "torque_nm_peak": 48
+   },
+   "description": "front_left knee pitch actuator."
+  },
+  {
+   "name": "front_left_shin_frame",
+   "category": "frame",
+   "subsystem": "legs",
+   "layer": "frame",
+   "shape": "box",
+   "material": "carbon_fiber",
+   "pos_mm": [
+    -250,
+    210,
+    130
+   ],
+   "size_mm": [
+    65,
+    75,
+    160
+   ],
+   "mass_kg": 0.45,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "front_left shin link."
+  },
+  {
+   "name": "front_left_foot_shell",
+   "category": "shell",
+   "subsystem": "legs",
+   "layer": "shell",
+   "shape": "box",
+   "material": "gunmetal",
+   "pos_mm": [
+    -250,
+    215,
+    28
+   ],
+   "size_mm": [
+    95,
+    120,
+    55
+   ],
+   "mass_kg": 0.3,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "front_left foot pad."
+  },
+  {
+   "name": "rear_left_hip_actuator",
+   "category": "actuator",
+   "subsystem": "legs",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "anodized_orange",
+   "pos_mm": [
+    -205,
+    -210,
+    470
+   ],
+   "size_mm": [
+    130,
+    110,
+    130
+   ],
+   "mass_kg": 0.95,
+   "dof_info": {
+    "dof": 2,
+    "axes": [
+     "roll",
+     "pitch"
+    ],
+    "torque_nm_rated": 38,
+    "torque_nm_peak": 60
+   },
+   "description": "rear_left hip roll+pitch actuator."
+  },
+  {
+   "name": "rear_left_thigh_frame",
+   "category": "frame",
+   "subsystem": "legs",
+   "layer": "frame",
+   "shape": "box",
+   "material": "carbon_fiber",
+   "pos_mm": [
+    -250,
+    -210,
+    380
+   ],
+   "size_mm": [
+    80,
+    100,
+    220
+   ],
+   "mass_kg": 0.7,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "rear_left thigh link."
+  },
+  {
+   "name": "rear_left_knee_actuator",
+   "category": "actuator",
+   "subsystem": "legs",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "gunmetal",
+   "pos_mm": [
+    -250,
+    -210,
+    240
+   ],
+   "size_mm": [
+    85,
+    95,
+    80
+   ],
+   "mass_kg": 0.5,
+   "dof_info": {
+    "dof": 1,
+    "axes": [
+     "pitch"
+    ],
+    "torque_nm_rated": 30,
+    "torque_nm_peak": 48
+   },
+   "description": "rear_left knee pitch actuator."
+  },
+  {
+   "name": "rear_left_shin_frame",
+   "category": "frame",
+   "subsystem": "legs",
+   "layer": "frame",
+   "shape": "box",
+   "material": "carbon_fiber",
+   "pos_mm": [
+    -250,
+    -210,
+    130
+   ],
+   "size_mm": [
+    65,
+    75,
+    160
+   ],
+   "mass_kg": 0.45,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "rear_left shin link."
+  },
+  {
+   "name": "rear_left_foot_shell",
+   "category": "shell",
+   "subsystem": "legs",
+   "layer": "shell",
+   "shape": "box",
+   "material": "gunmetal",
+   "pos_mm": [
+    -250,
+    -205,
+    28
+   ],
+   "size_mm": [
+    95,
+    120,
+    55
+   ],
+   "mass_kg": 0.3,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "rear_left foot pad."
+  },
+  {
+   "name": "front_right_hip_actuator",
+   "category": "actuator",
+   "subsystem": "legs",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "anodized_orange",
+   "pos_mm": [
+    205,
+    210,
+    470
+   ],
+   "size_mm": [
+    130,
+    110,
+    130
+   ],
+   "mass_kg": 0.95,
+   "dof_info": {
+    "dof": 2,
+    "axes": [
+     "roll",
+     "pitch"
+    ],
+    "torque_nm_rated": 38,
+    "torque_nm_peak": 60
+   },
+   "description": "front_right hip roll+pitch actuator."
+  },
+  {
+   "name": "front_right_thigh_frame",
+   "category": "frame",
+   "subsystem": "legs",
+   "layer": "frame",
+   "shape": "box",
+   "material": "carbon_fiber",
+   "pos_mm": [
+    250,
+    210,
+    380
+   ],
+   "size_mm": [
+    80,
+    100,
+    220
+   ],
+   "mass_kg": 0.7,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "front_right thigh link."
+  },
+  {
+   "name": "front_right_knee_actuator",
+   "category": "actuator",
+   "subsystem": "legs",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "gunmetal",
+   "pos_mm": [
+    250,
+    210,
+    240
+   ],
+   "size_mm": [
+    85,
+    95,
+    80
+   ],
+   "mass_kg": 0.5,
+   "dof_info": {
+    "dof": 1,
+    "axes": [
+     "pitch"
+    ],
+    "torque_nm_rated": 30,
+    "torque_nm_peak": 48
+   },
+   "description": "front_right knee pitch actuator."
+  },
+  {
+   "name": "front_right_shin_frame",
+   "category": "frame",
+   "subsystem": "legs",
+   "layer": "frame",
+   "shape": "box",
+   "material": "carbon_fiber",
+   "pos_mm": [
+    250,
+    210,
+    130
+   ],
+   "size_mm": [
+    65,
+    75,
+    160
+   ],
+   "mass_kg": 0.45,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "front_right shin link."
+  },
+  {
+   "name": "front_right_foot_shell",
+   "category": "shell",
+   "subsystem": "legs",
+   "layer": "shell",
+   "shape": "box",
+   "material": "gunmetal",
+   "pos_mm": [
+    250,
+    215,
+    28
+   ],
+   "size_mm": [
+    95,
+    120,
+    55
+   ],
+   "mass_kg": 0.3,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "front_right foot pad."
+  },
+  {
+   "name": "rear_right_hip_actuator",
+   "category": "actuator",
+   "subsystem": "legs",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "anodized_orange",
+   "pos_mm": [
+    205,
+    -210,
+    470
+   ],
+   "size_mm": [
+    130,
+    110,
+    130
+   ],
+   "mass_kg": 0.95,
+   "dof_info": {
+    "dof": 2,
+    "axes": [
+     "roll",
+     "pitch"
+    ],
+    "torque_nm_rated": 38,
+    "torque_nm_peak": 60
+   },
+   "description": "rear_right hip roll+pitch actuator."
+  },
+  {
+   "name": "rear_right_thigh_frame",
+   "category": "frame",
+   "subsystem": "legs",
+   "layer": "frame",
+   "shape": "box",
+   "material": "carbon_fiber",
+   "pos_mm": [
+    250,
+    -210,
+    380
+   ],
+   "size_mm": [
+    80,
+    100,
+    220
+   ],
+   "mass_kg": 0.7,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "rear_right thigh link."
+  },
+  {
+   "name": "rear_right_knee_actuator",
+   "category": "actuator",
+   "subsystem": "legs",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "gunmetal",
+   "pos_mm": [
+    250,
+    -210,
+    240
+   ],
+   "size_mm": [
+    85,
+    95,
+    80
+   ],
+   "mass_kg": 0.5,
+   "dof_info": {
+    "dof": 1,
+    "axes": [
+     "pitch"
+    ],
+    "torque_nm_rated": 30,
+    "torque_nm_peak": 48
+   },
+   "description": "rear_right knee pitch actuator."
+  },
+  {
+   "name": "rear_right_shin_frame",
+   "category": "frame",
+   "subsystem": "legs",
+   "layer": "frame",
+   "shape": "box",
+   "material": "carbon_fiber",
+   "pos_mm": [
+    250,
+    -210,
+    130
+   ],
+   "size_mm": [
+    65,
+    75,
+    160
+   ],
+   "mass_kg": 0.45,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "rear_right shin link."
+  },
+  {
+   "name": "rear_right_foot_shell",
+   "category": "shell",
+   "subsystem": "legs",
+   "layer": "shell",
+   "shape": "box",
+   "material": "gunmetal",
+   "pos_mm": [
+    250,
+    -205,
+    28
+   ],
+   "size_mm": [
+    95,
+    120,
+    55
+   ],
+   "mass_kg": 0.3,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "rear_right foot pad."
+  }
+ ],
+ "expected": {
+  "height_mm": 723.0,
+  "total_mass_kg": 20.2,
+  "total_dof": 12,
+  "part_count": 26
+ }
+}

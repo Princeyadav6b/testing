@@ -1,0 +1,87 @@
+{
+ "archetype": "cobot_arm",
+ "battery_runtime_h": 1.764,
+ "dof_count": 6,
+ "drc_violations": 0,
+ "parity_score": 1.0,
+ "part_count": 12,
+ "passed": true,
+ "pipeline_runtime_s": 0.702,
+ "robot_type": "cobot_arm",
+ "spec_name": "cobot_6x_pro",
+ "stages": {
+  "day1_anatomy": {
+   "artifact": "01_anatomy.html",
+   "bytes": 36686,
+   "external_urls": 0,
+   "nan_count": 0,
+   "passed": true
+  },
+  "day2_mechanical": {
+   "artifacts": [
+    "02_mechanical_audit.json",
+    "02_cobot_6x_pro.obj",
+    "02_cobot_6x_pro.stl",
+    "02_cobot_6x_pro.urdf"
+   ],
+   "connected_components": 1,
+   "floating_parts": [],
+   "part_count": 12,
+   "passed": true,
+   "severe_interference_count": 0,
+   "total_fasteners": 36
+  },
+  "day3_eda": {
+   "artifacts": [
+    "03_Main_Controller.kicad_sch",
+    "03_Main_Controller_4L.kicad_pcb",
+    "03_PCB_4Layer_Preview.html",
+    "jlcpcb_bom.csv",
+    "jlcpcb_cpl.csv"
+   ],
+   "components": 37,
+   "drc_angle_violations": 0,
+   "drc_checked_pairs": 43767,
+   "drc_passed": true,
+   "drc_shorts": 0,
+   "drc_violations": 0,
+   "fit_passed": true,
+   "passed": true,
+   "pcb_envelope_part": "base_pcb"
+  },
+  "day4_physics": {
+   "artifacts": [
+    "04_Physics_FEA_Dashboard.html",
+    "physics_audit.json"
+   ],
+   "battery_peak_sag_v": 48.387,
+   "battery_runtime_h": 1.764,
+   "fea_passed": true,
+   "passed": true,
+   "robot_type": "cobot_arm",
+   "worst_motor": "base_actuator",
+   "worst_motor_temp_ss_c": 64.594,
+   "worst_torque_safety_factor": 1.371,
+   "zmp_contact_kind": "base",
+   "zmp_passed": true
+  },
+  "day5_sim_twin": {
+   "artifacts": [
+    "05_isaaclab3_env_cfg.py",
+    "05_platformio.ini",
+    "05_robot_mujoco.xml",
+    "05_ros2_bringup.py",
+    "05_stm32h7_firmware.cpp",
+    "parity_audit.json"
+   ],
+   "joint_parity_passed": true,
+   "parity_score": 1.0,
+   "passed": true,
+   "pin_parity_passed": true,
+   "revolute_joints": 6,
+   "safety_guards_passed": true
+  }
+ },
+ "total_mass_kg": 22.6,
+ "worst_torque_safety_factor": 1.371
+}

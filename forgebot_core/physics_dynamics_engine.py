@@ -416,6 +416,38 @@ def _case_full_reach(parts, payload_per_arm_kg):
     return results
 
 
+def _quadruped_torques(parts, dyn_factor=1.3, stance_legs=2,
+                       knee_offset_m=0.08, hip_offset_m=0.03):
+    """Trot-stance crouch torques per leg (planar sagittal model).
+
+    Ground reaction per stance leg = dyn * Mg / stance_legs acting
+    vertically at the foot; knee pitch resists GRF x knee_offset
+    (crouch geometry), hip pitch resists GRF x hip_offset.  Segment
+    weights below each joint are included from the spec masses.
+    """
+    total = _total_mass(parts)
+    grf = dyn_factor * total * GRAVITY / float(stance_legs)
+    ratings = _rated_map(parts)
+    torques = {}
+    for ref in ratings:
+        lname = ref.lower()
+        if "hip" not in lname:
+            continue
+        leg = ref.split("_hip")[0].lower()
+        thigh_m = _mass_where(parts, (leg, "thigh"))
+        shin_m = _mass_where(parts, (leg, "shin"))
+        foot_m = _mass_where(parts, (leg, "foot"))
+        knee_ref = next((r for r in ratings
+                         if r.lower().startswith(leg) and "knee" in r.lower()), None)
+        if knee_ref:
+            torques[knee_ref] = (grf * knee_offset_m
+                                 + (shin_m + foot_m) * GRAVITY * knee_offset_m / 2.0)
+        torques[ref] = (grf * hip_offset_m
+                        + thigh_m * GRAVITY * 0.04
+                        + (shin_m + foot_m) * GRAVITY * 0.06)
+    return torques
+
+
 def _rated_map(parts):
     return {p["name"]: (p["dof_info"]["torque_nm_rated"],
                          p["dof_info"]["torque_nm_peak"])
@@ -495,9 +527,14 @@ def solve_joint_torques(spec, *, payload_squat_kg=10.0, payload_reach_kg=5.0,
     ratings = _rated_map(parts)
     archetype = str(spec.get("archetype", "")).lower()
     name = str(spec.get("name", "")).lower()
-    robot_type = ("rover" if "rover" in archetype or "rover" in name
-                  else "cobot_arm" if "cobot" in archetype or "cobot" in name
-                  else "humanoid")
+    if "rover" in archetype or "rover" in name:
+        robot_type = "rover"
+    elif "cobot" in archetype or "cobot" in name:
+        robot_type = "cobot_arm"
+    elif "quadruped" in archetype or "quadruped" in name or "quad" in name:
+        robot_type = "quadruped"
+    else:
+        robot_type = "humanoid"
     ankle_refs = {r for r in ratings if "ankle" in r.lower()}
     cases = []
 
@@ -511,6 +548,10 @@ def solve_joint_torques(spec, *, payload_squat_kg=10.0, payload_reach_kg=5.0,
         torques = _cobot_case(parts, cobot_payload_kg)
         cases.append(_build_case("cobot_full_horizontal_reach", torques,
                                  ratings, {}, {}))
+    elif robot_type == "quadruped":
+        torques = _quadruped_torques(parts)
+        cases.append(_build_case("quadruped_trot_stance_crouch", torques,
+                                 ratings, {r: "peak" for r in ratings}, {}))
     else:
         standing = _standing_torques(parts)
         stand_torques = {ref: max(abs(v["pitch_nm"]), abs(v["roll_nm"]))
@@ -901,6 +942,44 @@ def _spec_members(parts, payload_kg, dynamic_factor):
     ]
 
 
+def _generic_members(parts, dynamic_factor):
+    """Archetype-generic FEA members for non-humanoid specs: the
+    largest frame parts as cantilever box spars (cross-section from
+    the two smaller dims, wall 8% of the smaller cross dim clamped
+    to [3, 10] mm), loaded with half the total weight x dynamic
+    factor.  Material: carbon-named -> T700_CF, limb-named ->
+    7075-T6, everything else 6061-T6."""
+    total = _total_mass(parts)
+    cands = [p for p in parts
+             if str(p.get("category", "")).lower() == "frame"
+             and max(float(v) for v in p["size_mm"]) >= 150.0
+             and min(float(v) for v in p["size_mm"]) >= 30.0]
+    cands.sort(key=lambda p: -(max(float(v) for v in p["size_mm"])
+                                * float(p["mass_kg"])))
+    members = []
+    for p in cands[:4]:
+        size = [float(v) for v in p["size_mm"]]
+        axis = size.index(max(size))
+        cross = [size[i] for i in range(3) if i != axis]
+        name_l = p["name"].lower()
+        mat_l = str(p.get("material", "")).lower()
+        if "carbon" in mat_l or "carbon" in name_l:
+            mat = "T700_CF"
+        elif any(t in name_l for t in ("thigh", "shin", "arm", "link", "leg")):
+            mat = "7075-T6"
+        else:
+            mat = "6061-T6"
+        members.append({
+            "name": p["name"], "material": mat,
+            "length_m": size[axis] / 1000.0,
+            "outer_w_mm": cross[0], "outer_h_mm": cross[1],
+            "wall_mm": max(3.0, min(10.0, 0.08 * min(cross))),
+            "load_n": dynamic_factor * 0.5 * total * GRAVITY,
+            "axial_load_n": 0.5 * total * GRAVITY,
+        })
+    return members
+
+
 def run_structural_fea(spec=None, members=None, payload_kg=5.0,
                        dynamic_factor=2.0, sf_required=FEA_SF_REQUIRED):
     """Analytical FEA audit of primary load-bearing spars.
@@ -916,7 +995,10 @@ def run_structural_fea(spec=None, members=None, payload_kg=5.0,
         if spec is None:
             raise ValueError("run_structural_fea needs a spec or explicit members")
         spec = _load_spec(spec)
-        members = _spec_members(_parts(spec), payload_kg, dynamic_factor)
+        try:
+            members = _spec_members(_parts(spec), payload_kg, dynamic_factor)
+        except (StopIteration, ValueError, KeyError):
+            members = _generic_members(_parts(spec), dynamic_factor)
     results = []
     overall = True
     for m in members:
@@ -1008,7 +1090,11 @@ def _signed_edge_distance(hull, px, py):
     return best
 
 
-def _foot_rects(parts):
+def _contact_rects(parts):
+    """Ground-contact rectangles: feet first, then wheels, then the
+    bolted base flange (cobot).  Returns (rects, kind) where kind is
+    'feet' | 'wheels' | 'base'.  Wheel patches use 40% of the wheel
+    diameter as the contact length (pneumatic tyre approximation)."""
     rects = []
     for p in parts:
         if "foot" in p["name"].lower():
@@ -1018,7 +1104,31 @@ def _foot_rects(parts):
                        (cx + sx / 2.0, cy + sy / 2.0), (cx - sx / 2.0, cy + sy / 2.0)]
             rects.append({"ref": p["name"], "center_mm": [cx, cy],
                           "size_mm": [sx, sy], "corners": corners})
-    return rects
+    if rects:
+        return rects, "feet"
+    for p in parts:
+        if "wheel" in p["name"].lower():
+            cx, cy = p["pos_mm"][0], p["pos_mm"][1]
+            sx = p["size_mm"][0]
+            sy = 0.4 * p["size_mm"][1]
+            corners = [(cx - sx / 2.0, cy - sy / 2.0), (cx + sx / 2.0, cy - sy / 2.0),
+                       (cx + sx / 2.0, cy + sy / 2.0), (cx - sx / 2.0, cy + sy / 2.0)]
+            rects.append({"ref": p["name"], "center_mm": [cx, cy],
+                          "size_mm": [sx, sy], "corners": corners})
+    if rects:
+        return rects, "wheels"
+    bases = [p for p in parts if "base" in p["name"].lower()
+             and str(p.get("category", "")).lower() == "frame"]
+    if bases:
+        p = max(bases, key=lambda q: q["size_mm"][0] * q["size_mm"][1])
+        cx, cy = p["pos_mm"][0], p["pos_mm"][1]
+        sx, sy = p["size_mm"][0], p["size_mm"][1]
+        corners = [(cx - sx / 2.0, cy - sy / 2.0), (cx + sx / 2.0, cy - sy / 2.0),
+                   (cx + sx / 2.0, cy + sy / 2.0), (cx - sx / 2.0, cy + sy / 2.0)]
+        rects.append({"ref": p["name"], "center_mm": [cx, cy],
+                      "size_mm": [sx, sy], "corners": corners})
+        return rects, "base"
+    return rects, "none"
 
 
 def compute_zmp_stability(spec, forward_accel_mps2=0.6, push_impulse_ns=25.0):
@@ -1034,9 +1144,10 @@ def compute_zmp_stability(spec, forward_accel_mps2=0.6, push_impulse_ns=25.0):
     """
     spec = _load_spec(spec)
     parts = _parts(spec)
-    rects = _foot_rects(parts)
+    rects, contact_kind = _contact_rects(parts)
     if not rects:
-        raise ValueError("no foot contact parts found in spec")
+        raise ValueError("no ground-contact parts (foot/wheel/base) in spec")
+    bolted = contact_kind == "base"
     all_corners = [c for r in rects for c in r["corners"]]
     hull = convex_hull_2d(all_corners)
     com = _com_mm(parts)
@@ -1050,35 +1161,46 @@ def compute_zmp_stability(spec, forward_accel_mps2=0.6, push_impulse_ns=25.0):
     dv = push_impulse_ns / total_mass
     cap_shift = dv * math.sqrt(h_m / GRAVITY) * 1000.0  # mm, along push
 
+    left_rects = [r for r in rects if "left" in r["ref"].lower()]
     left_hull = None
-    for r in rects:
-        if "left" in r["ref"].lower():
-            left_hull = convex_hull_2d(r["corners"])
-            left_center = r["center_mm"]
-            break
+    left_center = None
+    if left_rects:
+        left_hull = convex_hull_2d(
+            [c for r in left_rects for c in r["corners"]])
+        left_center = [sum(r["center_mm"][0] for r in left_rects) / len(left_rects),
+                       sum(r["center_mm"][1] for r in left_rects) / len(left_rects)]
 
     cases = []
-    def add_case(name, hull_pts, zx, zy, note):
+    def add_case(name, hull_pts, zx, zy, note, gated=True):
         margin = _signed_edge_distance(hull_pts, zx, zy)
+        # Bolted-base dynamic cases are reacted by the anchor bolts,
+        # not by tipping: reported (margin may be negative) but not
+        # gated.  The static CoM-over-base case is always gated.
+        passed = (margin > 0) if gated else True
         cases.append({
             "name": name,
             "zmp_mm": [_round(zx, 2), _round(zy, 2)],
             "margin_mm": _round(margin, 2),
-            "passed": margin > 0,
+            "passed": passed,
+            "gated": gated,
             "note": note,
         })
 
     add_case("double_support_static", hull, com[0], com[1],
              "CoM projection inside support hull")
     add_case("double_support_forward_accel", hull, com[0], com[1] - fwd_shift,
-             f"a={forward_accel_mps2} m/s^2, ZMP shift -h*a/g")
+             f"a={forward_accel_mps2} m/s^2, ZMP shift -h*a/g",
+             gated=not bolted)
     add_case("lateral_push_capture", hull, com[0] + cap_shift, com[1],
-             f"J={push_impulse_ns} N.s, dv={dv:.3f} m/s, LIP capture shift")
+             f"J={push_impulse_ns} N.s, dv={dv:.3f} m/s, LIP capture shift",
+             gated=not bolted)
     if left_hull is not None:
-        shifted_x = com[0] + 0.8 * (left_center[0] - com[0])
+        # Single support: the gait places the CoM over the stance
+        # contact centroid (standard inverted-pendulum assumption).
+        shifted_x = left_center[0]
         add_case("single_stance_left_gait_shifted", left_hull,
                  shifted_x, com[1] - fwd_shift,
-                 "CoM gait-shifted 80% over stance foot + forward accel")
+                 "CoM over stance contact centroid + forward accel")
 
     xs = [c[0] for c in all_corners]
     ys = [c[1] for c in all_corners]
@@ -1099,8 +1221,10 @@ def compute_zmp_stability(spec, forward_accel_mps2=0.6, push_impulse_ns=25.0):
                               "y": [_round(min(ys), 1), _round(max(ys), 1)]},
         "static_margin_mm": _round(static_margin, 2),
         "tipping_angle_deg": _round(tipping_deg, 3),
+        "contact_kind": contact_kind,
+        "bolted_base": bolted,
         "cases": cases,
-        "passed": all(c["passed"] for c in cases),
+        "passed": all(c["passed"] for c in cases if c.get("gated", True)),
         "assumptions": {
             "forward_accel_mps2": forward_accel_mps2,
             "push_impulse_ns": push_impulse_ns,

@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="cobot_6x_pro">
+  <material name="gunmetal">
+    <color rgba="0.5804 0.6392 0.7216 1" />
+  </material>
+  <material name="carbon_fiber">
+    <color rgba="0.3922 0.4549 0.5451 1" />
+  </material>
+  <material name="anodized_orange">
+    <color rgba="0.9922 0.7294 0.4549 1" />
+  </material>
+  <material name="pcb_green">
+    <color rgba="0.5255 0.9373 0.6745 1" />
+  </material>
+  <material name="battery_emerald">
+    <color rgba="0.4314 0.9059 0.7176 1" />
+  </material>
+  <link name="base_flange_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="5.500000" />
+      <inertia ixx="0.20515" ixy="0" ixz="0" iyy="0.20515" iyz="0" izz="0.3971" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.380000" length="0.120000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.380000" length="0.120000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="base_column_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.200000" />
+      <inertia ixx="0.04159833333" ixy="0" ixz="0" iyy="0.04159833333" iyz="0" izz="0.033" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.300000 0.300000 0.370000" />
+      </geometry>
+      <material name="carbon_fiber" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.300000 0.300000 0.370000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="base_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.200000" />
+      <inertia ixx="0.00903375" ixy="0" ixz="0" iyy="0.01167375" iyz="0" izz="0.01848" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.082500" length="0.240000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.082500" length="0.240000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="base_pcb">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.600000" />
+      <inertia ixx="0.0016272" ixy="0" ixz="0" iyy="0.003065" iyz="0" izz="0.0014522" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.170000 0.012000 0.180000" />
+      </geometry>
+      <material name="pcb_green" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.170000 0.012000 0.180000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="base_battery">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.400000" />
+      <inertia ixx="0.00866" ixy="0" ixz="0" iyy="0.01378" iyz="0" izz="0.01088" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.200000 0.120000 0.170000" />
+      </geometry>
+      <material name="battery_emerald" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.200000 0.120000 0.170000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="shoulder_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.400000" />
+      <inertia ixx="0.00984" ixy="0" ixz="0" iyy="0.01032" iyz="0" izz="0.01248" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.090000" length="0.180000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.090000" length="0.180000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="upperarm_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2.000000" />
+      <inertia ixx="0.008566666667" ixy="0" ixz="0" iyy="0.03708333333" iyz="0" izz="0.03601666667" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.440000 0.150000 0.170000" />
+      </geometry>
+      <material name="carbon_fiber" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.440000 0.150000 0.170000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="elbow_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.500000" />
+      <inertia ixx="0.005109375" ixy="0" ixz="0" iyy="0.005159375" iyz="0" izz="0.00485" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.082500" length="0.140000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.082500" length="0.140000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="forearm_frame">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.500000" />
+      <inertia ixx="0.00425" ixy="0" ixz="0" iyy="0.03125" iyz="0" izz="0.0306" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.480000 0.120000 0.140000" />
+      </geometry>
+      <material name="carbon_fiber" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.480000 0.120000 0.140000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wrist_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="1.000000" />
+      <inertia ixx="0.00228125" ixy="0" ixz="0" iyy="0.002233333333" iyz="0" izz="0.002064583333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.067500" length="0.110000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.067500" length="0.110000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="tool_flange_actuator">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.700000" />
+      <inertia ixx="0.00105875" ixy="0" ixz="0" iyy="0.0009027083333" iyz="0" izz="0.0009027083333" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.055000" length="0.080000" />
+      </geometry>
+      <material name="anodized_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 1.570796 0" />
+      <geometry>
+        <cylinder radius="0.055000" length="0.080000" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gripper_tool">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.600000" />
+      <inertia ixx="0.001125" ixy="0" ixz="0" iyy="0.00153" iyz="0" izz="0.001845" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.150000 0.120000 0.090000" />
+      </geometry>
+      <material name="gunmetal" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.150000 0.120000 0.090000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="base_column_frame_joint" type="fixed">
+    <origin xyz="0.000000 0.000000 0.240000" rpy="0 0 0" />
+    <parent link="base_flange_frame" />
+    <child link="base_column_frame" />
+  </joint>
+  <joint name="base_actuator_joint_yaw" type="revolute">
+    <origin xyz="0.000000 0.000000 0.190000" rpy="0 0 0" />
+    <parent link="base_column_frame" />
+    <child link="base_actuator" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-3.000000" upper="3.000000" effort="300.000000" velocity="2.500000" />
+  </joint>
+  <joint name="base_pcb_joint" type="fixed">
+    <origin xyz="0.000000 0.140000 0.000000" rpy="0 0 0" />
+    <parent link="base_column_frame" />
+    <child link="base_pcb" />
+  </joint>
+  <joint name="base_battery_joint" type="fixed">
+    <origin xyz="0.000000 -0.080000 -0.040000" rpy="0 0 0" />
+    <parent link="base_column_frame" />
+    <child link="base_battery" />
+  </joint>
+  <joint name="shoulder_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.120000 0.000000 0.500000" rpy="0 0 0" />
+    <parent link="base_flange_frame" />
+    <child link="shoulder_actuator" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="260.000000" velocity="2.500000" />
+  </joint>
+  <joint name="upperarm_frame_joint" type="fixed">
+    <origin xyz="0.308000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="shoulder_actuator" />
+    <child link="upperarm_frame" />
+  </joint>
+  <joint name="elbow_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.282000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="upperarm_frame" />
+    <child link="elbow_actuator" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="0.000000" upper="2.400000" effort="130.000000" velocity="2.500000" />
+  </joint>
+  <joint name="forearm_frame_joint" type="fixed">
+    <origin xyz="0.305000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="elbow_actuator" />
+    <child link="forearm_frame" />
+  </joint>
+  <link name="axis_dummy_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.000001" />
+      <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09" />
+    </inertial>
+  </link>
+  <joint name="wrist_actuator_joint_pitch" type="revolute">
+    <origin xyz="0.285000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="forearm_frame" />
+    <child link="axis_dummy_1" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.600000" upper="2.600000" effort="65.000000" velocity="2.500000" />
+  </joint>
+  <joint name="wrist_actuator_joint_roll" type="revolute">
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="axis_dummy_1" />
+    <child link="wrist_actuator" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="65.000000" velocity="2.500000" />
+  </joint>
+  <joint name="tool_flange_actuator_joint_roll" type="revolute">
+    <origin xyz="0.375000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="forearm_frame" />
+    <child link="tool_flange_actuator" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-1.570000" upper="1.570000" effort="40.000000" velocity="2.500000" />
+  </joint>
+  <joint name="gripper_tool_joint" type="fixed">
+    <origin xyz="0.200000 0.000000 0.000000" rpy="0 0 0" />
+    <parent link="wrist_actuator" />
+    <child link="gripper_tool" />
+  </joint>
+</robot>

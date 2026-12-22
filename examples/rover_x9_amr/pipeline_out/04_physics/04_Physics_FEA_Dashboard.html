@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeBot Day 4 — Physics / FEA Dashboard</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; color: #1a1a2e; background:#f7f7fa; }
+  h1 { font-size: 22px; } h2 { font-size: 16px; margin-top: 28px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 14px 0; }
+  table { border-collapse: collapse; font-size: 13px; }
+  th, td { border: 1px solid #ccc; padding: 5px 9px; text-align: left; }
+  .badge { padding: 2px 10px; border-radius: 10px; color: #fff; font-weight: 600; }
+  .pass { color: #1e8449; } .fail { color: #c0392b; }
+  span.badge.pass { background: #27ae60; color:#fff; }
+  span.badge.fail { background: #c0392b; color:#fff; }
+  .meta { color: #555; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>ForgeBot Day 4 — Full Physics &amp; FEA Audit <span class="badge pass">PASS</span></h1>
+<p class="meta">Spec: rover_x9_amr · mass 47.1 kg ·
+Torques <span class="badge pass">PASS</span> · Thermals <span class="badge pass">PASS</span> ·
+Battery <span class="badge pass">PASS</span> · FEA <span class="badge pass">PASS</span> ·
+ZMP <span class="badge pass">PASS</span></p>
+
+<div class="card">
+<h2>Joint torque vs rating (worst gated case per joint, SF ≥ 1.25)</h2>
+<svg width="760" height="206" viewBox="0 0 760 206" role="img" aria-label="Joint torque vs rating">
+<text x="142" y="20" text-anchor="end" font-size="11">left_front_wheel_drive</text>
+<rect x="150" y="8" width="43.4" height="15" fill="#e67e22"><title>required 4.8 Nm (rover_slope_15deg)</title></rect>
+<rect x="150" y="26" width="495.2" height="15" fill="#27ae60"><title>rating 55.0 Nm</title></rect>
+<text x="651.2380952380952" y="38" font-size="11">SF 11.41 of 55 Nm</text>
+<text x="142" y="64" text-anchor="end" font-size="11">left_rear_wheel_drive</text>
+<rect x="150" y="52" width="43.4" height="15" fill="#e67e22"><title>required 4.8 Nm (rover_slope_15deg)</title></rect>
+<rect x="150" y="70" width="495.2" height="15" fill="#27ae60"><title>rating 55.0 Nm</title></rect>
+<text x="651.2380952380952" y="82" font-size="11">SF 11.41 of 55 Nm</text>
+<text x="142" y="108" text-anchor="end" font-size="11">right_front_wheel_drive</text>
+<rect x="150" y="96" width="43.4" height="15" fill="#e67e22"><title>required 4.8 Nm (rover_slope_15deg)</title></rect>
+<rect x="150" y="114" width="495.2" height="15" fill="#27ae60"><title>rating 55.0 Nm</title></rect>
+<text x="651.2380952380952" y="126" font-size="11">SF 11.41 of 55 Nm</text>
+<text x="142" y="152" text-anchor="end" font-size="11">right_rear_wheel_drive</text>
+<rect x="150" y="140" width="43.4" height="15" fill="#e67e22"><title>required 4.8 Nm (rover_slope_15deg)</title></rect>
+<rect x="150" y="158" width="495.2" height="15" fill="#27ae60"><title>rating 55.0 Nm</title></rect>
+<text x="651.2380952380952" y="170" font-size="11">SF 11.41 of 55 Nm</text>
+<rect x="0" y="184" width="12" height="10" fill="#e67e22"/><text x="18" y="194" font-size="11">required (worst case)</text>
+<rect x="200" y="184" width="12" height="10" fill="#27ae60"/><text x="218" y="194" font-size="11">rating</text>
+</svg>
+</div>
+
+<div class="card">
+<h2>Motor thermals — worst: left_front_wheel_drive at
+56.5 °C steady-state (limit 105 °C)</h2>
+<table><thead><tr><th>Actuator</th><th>T (30 min)</th><th>T (steady)</th>
+<th>P<sub>total</sub></th><th>Result</th></tr></thead>
+<tbody><tr><td>left_front_wheel_drive</td><td>44.9 °C</td><td>56.5 °C</td><td>14.3 W</td><td class="pass">PASS</td></tr><tr><td>left_rear_wheel_drive</td><td>44.9 °C</td><td>56.5 °C</td><td>14.3 W</td><td class="pass">PASS</td></tr><tr><td>right_front_wheel_drive</td><td>44.9 °C</td><td>56.5 °C</td><td>14.3 W</td><td class="pass">PASS</td></tr><tr><td>right_rear_wheel_drive</td><td>44.9 °C</td><td>56.5 °C</td><td>14.3 W</td><td class="pass">PASS</td></tr></tbody></table>
+</div>
+
+<div class="card">
+<h2>Battery mission — runtime 3.34 h
+(required 1.00 h), peak sag
+48.7 V at 10% SOC (brownout &gt; 42 V)</h2>
+<svg width="760" height="240" viewBox="0 0 760 240" role="img" aria-label="Battery discharge curve"><line x1="46" y1="214" x2="714" y2="214" stroke="#999"/><line x1="46" y1="14" x2="46" y2="214" stroke="#999"/><polyline points="46.0,26.4 46.5,26.5 49.6,26.7 52.8,26.9 55.9,27.2 59.0,27.4 62.2,27.7 65.3,28.8 68.4,29.5 71.6,30.2 74.7,30.9 77.9,31.6 81.0,32.3 84.1,33.0 87.3,33.6 90.4,34.3 93.5,35.0 96.7,35.7 99.8,36.4 102.9,37.1 106.1,37.8 109.2,38.5 112.3,39.2 115.5,39.9 118.6,40.6 121.7,41.3 124.9,42.0 128.0,42.7 131.1,43.4 134.3,44.1 137.4,44.8 140.5,45.5 143.7,46.2 146.8,46.8 149.9,48.9 153.1,50.0 156.2,50.9 159.3,51.8 162.5,52.6 165.6,53.5 168.7,54.4 171.9,55.3 175.0,56.2 178.1,57.0 181.3,57.9 184.4,58.8 187.5,59.7 190.7,60.6 193.8,61.4 196.9,62.3 200.1,63.2 203.2,64.1 206.3,65.0 209.5,65.8 212.6,66.7 215.7,68.3 218.9,69.4 222.0,70.5 225.1,71.6 228.3,72.7 231.4,73.8 234.5,72.0 237.7,72.2 240.8,72.3 243.9,72.5 247.1,72.6 250.2,72.8 253.3,73.8 256.5,74.2 259.6,74.7 262.8,74.9 265.9,75.1 269.0,75.3 272.2,75.4 275.3,75.6 278.4,75.7 281.6,75.9 284.7,76.1 287.8,76.2 291.0,76.4 294.1,76.6 297.2,76.7 300.4,76.9 303.5,77.1 306.6,77.2 309.8,77.4 312.9,77.5 316.0,77.7 319.2,77.9 322.3,78.0 325.4,78.2 328.6,78.3 331.7,78.5 334.8,78.7 338.0,80.1 341.1,80.4 344.2,80.8 347.4,81.1 350.5,81.4 353.6,81.7 356.8,82.0 359.9,82.4 363.0,82.7 366.2,83.0 369.3,83.4 372.4,83.7 375.6,84.0 378.7,84.3 381.8,84.6 385.0,85.0 388.1,85.3 391.2,85.6 394.4,85.9 397.5,86.3 400.6,86.6 403.8,87.6 406.9,88.0 410.0,88.4 413.2,88.8 416.3,89.2 419.4,89.6 422.6,87.2 425.7,87.3 428.8,87.3 432.0,87.4 435.1,87.4 438.2,87.5 441.4,88.4 444.5,88.6 447.6,88.7 450.8,88.9 453.9,89.1 457.0,89.2 460.2,89.4 463.3,89.5 466.4,89.7 469.6,89.9 472.7,90.0 475.8,90.2 479.0,90.3 482.1,90.5 485.2,90.7 488.4,90.8 491.5,91.0 494.6,91.2 497.8,91.3 500.9,91.5 504.0,91.6 507.2,91.8 510.3,92.0 513.4,92.1 516.6,92.3 519.7,92.5 522.8,92.6 526.0,94.1 529.1,94.4 532.2,94.7 535.4,95.0 538.5,95.3 541.6,95.7 544.8,96.3 547.9,97.0 551.0,97.6 554.2,98.2 557.3,98.9 560.4,99.5 563.6,100.2 566.7,100.8 569.8,101.5 573.0,102.1 576.1,102.8 579.2,103.4 582.4,104.1 585.5,104.7 588.6,105.4 591.8,107.3 594.9,109.1 598.0,110.8 601.2,112.5 604.3,114.3 607.4,116.0 610.6,114.8 613.7,115.0 616.8,115.3 620.0,115.5 623.1,115.7 626.3,116.0 629.4,117.1 632.5,117.8 635.7,118.5 638.8,119.2 641.9,119.9 645.1,120.6 648.2,121.3 651.3,122.0 654.5,122.7 657.6,123.4 660.7,124.1 663.9,124.8 667.0,125.8 670.1,127.6 673.3,129.5 676.4,131.3 679.5,133.2 682.7,135.0 685.8,136.9 688.9,138.7 692.1,140.6 695.2,142.4 698.3,144.3 701.5,146.1 704.6,148.0 707.7,149.8 710.9,151.7 714.0,155.4" fill="none" stroke="#2471a3" stroke-width="2"/><polyline points="46.0,14.0 46.5,14.0 49.6,14.3 52.8,14.5 55.9,14.7 59.0,14.9 62.2,15.2 65.3,15.5 68.4,16.1 71.6,16.8 74.7,17.4 77.9,18.1 81.0,18.8 84.1,19.4 87.3,20.1 90.4,20.8 93.5,21.4 96.7,22.1 99.8,22.7 102.9,23.4 106.1,24.1 109.2,24.7 112.3,25.4 115.5,26.0 118.6,26.7 121.7,27.4 124.9,28.0 128.0,28.7 131.1,29.4 134.3,30.0 137.4,30.7 140.5,31.3 143.7,32.0 146.8,32.7 149.9,33.4 153.1,34.8 156.2,36.1 159.3,37.4 162.5,38.7 165.6,40.0 168.7,41.4 171.9,42.7 175.0,44.0 178.1,45.3 181.3,46.7 184.4,48.0 187.5,49.3 190.7,50.6 193.8,52.0 196.9,53.3 200.1,54.6 203.2,55.9 206.3,57.2 209.5,58.6 212.6,59.9 215.7,61.3 218.9,62.9 222.0,64.6 225.1,66.2 228.3,67.9 231.4,69.5 234.5,71.0 237.7,71.2 240.8,71.4 243.9,71.6 247.1,71.9 250.2,72.1 253.3,72.4 256.5,73.0 259.6,73.7 262.8,74.4 265.9,75.0 269.0,75.7 272.2,76.4 275.3,77.0 278.4,77.7 281.6,78.3 284.7,79.0 287.8,79.7 291.0,80.3 294.1,81.0 297.2,81.6 300.4,82.3 303.5,83.0 306.6,83.6 309.8,84.3 312.9,85.0 316.0,85.6 319.2,86.3 322.3,86.9 325.4,87.6 328.6,88.3 331.7,88.9 334.8,89.6 338.0,90.4 341.1,91.7 344.2,93.0 347.4,94.3 350.5,95.6 353.6,97.0 356.8,98.3 359.9,99.6 363.0,100.9 366.2,102.3 369.3,103.6 372.4,104.9 375.6,106.2 378.7,107.6 381.8,108.9 385.0,110.2 388.1,111.5 391.2,112.8 394.4,114.2 397.5,115.5 400.6,116.8 403.8,118.2 406.9,119.9 410.0,121.5 413.2,123.2 416.3,124.8 419.4,126.5 422.6,127.9 425.7,128.1 428.8,128.3 432.0,128.6 435.1,128.8 438.2,129.0 441.4,129.3 444.5,130.0 447.6,130.6 450.8,131.3 453.9,132.0 457.0,132.6 460.2,133.3 463.3,133.9 466.4,134.6 469.6,135.3 472.7,135.9 475.8,136.6 479.0,137.3 482.1,137.9 485.2,138.6 488.4,139.2 491.5,139.9 494.6,140.6 497.8,141.2 500.9,141.9 504.0,142.5 507.2,143.2 510.3,143.9 513.4,144.5 516.6,145.2 519.7,145.9 522.8,146.5 526.0,147.3 529.1,148.6 532.2,149.9 535.4,151.3 538.5,152.6 541.6,153.9 544.8,155.2 547.9,156.5 551.0,157.9 554.2,159.2 557.3,160.5 560.4,161.8 563.6,163.2 566.7,164.5 569.8,165.8 573.0,167.1 576.1,168.5 579.2,169.8 582.4,171.1 585.5,172.4 588.6,173.7 591.8,175.1 594.9,176.8 598.0,178.4 601.2,180.1 604.3,181.7 607.4,183.4 610.6,184.8 613.7,185.0 616.8,185.3 620.0,185.5 623.1,185.7 626.3,185.9 629.4,186.2 632.5,186.9 635.7,187.6 638.8,188.2 641.9,188.9 645.1,189.6 648.2,190.2 651.3,190.9 654.5,191.5 657.6,192.2 660.7,192.9 663.9,193.5 667.0,194.2 670.1,194.8 673.3,195.5 676.4,196.2 679.5,196.8 682.7,197.5 685.8,198.1 688.9,198.8 692.1,199.5 695.2,200.1 698.3,200.8 701.5,201.5 704.6,202.1 707.7,202.8 710.9,203.4 714.0,204.2" fill="none" stroke="#ca6f1e" stroke-width="2" stroke-dasharray="5 3"/><line x1="46" y1="194.0" x2="714" y2="194.0" stroke="#c0392b" stroke-dasharray="3 3"/><text x="4" y="198.0" font-size="11" fill="#c0392b">42V</text><text x="46" y="234" font-size="11">0 h</text><text x="672" y="234" font-size="11">3.55 h</text><text x="52" y="26" font-size="11" fill="#2471a3">terminal V</text><text x="132" y="26" font-size="11" fill="#ca6f1e">SOC</text></svg>
+</div>
+
+<div class="card">
+<h2>Structural FEA — Euler-Bernoulli spars (SF ≥ 2.0)</h2>
+<table><thead><tr><th>Member</th><th>Material</th><th>Load</th><th>Von Mises σ</th><th>Tip δ</th><th>P<sub>cr</sub> Euler</th><th>SF yield</th><th>SF buckling</th><th>Result</th></tr></thead><tbody><tr><td>chassis_frame</td><td>T700_CF</td><td>462 N</td><td>0.2 MPa</td><td>0.004 mm</td><td>520626773 N</td><td>5383.4</td><td>2253546.8</td><td class="pass">PASS</td></tr><tr><td>front_bumper_frame</td><td>6061-T6</td><td>462 N</td><td>6.5 MPa</td><td>0.257 mm</td><td>340764 N</td><td>42.5</td><td>1475.0</td><td class="pass">PASS</td></tr></tbody></table>
+</div>
+
+<div class="card">
+<h2>ZMP stability — tipping angle 49.50°,
+static margin 363.2 mm</h2>
+<svg width="760" height="420" viewBox="0 0 760 420" role="img" aria-label="ZMP support polygon">
+<polygon points="200.0,354.0 560.0,354.0 560.0,66.0 200.0,66.0" fill="rgba(39,174,96,0.18)" stroke="#27ae60" stroke-width="2"/>
+<rect x="200.0" y="66.0" width="41.7" height="45.5" fill="rgba(36,113,163,0.35)" stroke="#2471a3"/>
+<rect x="200.0" y="308.5" width="41.7" height="45.5" fill="rgba(36,113,163,0.35)" stroke="#2471a3"/>
+<rect x="518.3" y="66.0" width="41.7" height="45.5" fill="rgba(36,113,163,0.35)" stroke="#2471a3"/>
+<rect x="518.3" y="308.5" width="41.7" height="45.5" fill="rgba(36,113,163,0.35)" stroke="#2471a3"/>
+<path d="M 373.2 216.4 L 387.2 216.4 M 380.2 209.4 L 380.2 223.4" stroke="#c0392b" stroke-width="2"/><text x="390.2" y="208.4" font-size="11" fill="#c0392b">CoM proj</text>
+<circle cx="380.2" cy="216.4" r="5" fill="#7d3c98"/>
+<text x="12" y="24" font-size="11" fill="#7d3c98">double_support_static: margin 363.2 mm (PASS)</text>
+<circle cx="380.2" cy="223.6" r="5" fill="#b7950b"/>
+<text x="12" y="42" font-size="11" fill="#b7950b">double_support_forward_accel: margin 344.2 mm (PASS)</text>
+<circle cx="415.9" cy="216.4" r="5" fill="#117a65"/>
+<text x="12" y="60" font-size="11" fill="#117a65">lateral_push_capture: margin 363.2 mm (PASS)</text>
+<circle cx="220.8" cy="223.6" r="5" fill="#ca6f1e"/>
+<text x="12" y="78" font-size="11" fill="#ca6f1e">single_stance_left_gait_shifted: margin 55.0 mm (PASS)</text>
+</svg>
+</div>
+</body>
+</html>

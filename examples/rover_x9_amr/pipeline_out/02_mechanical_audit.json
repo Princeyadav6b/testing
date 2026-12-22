@@ -1,0 +1,462 @@
+{
+ "connectivity": {
+  "component_count": 1,
+  "components": [
+   [
+    "left_front_wheel_drive",
+    "chassis_frame",
+    "right_rear_motor_controller",
+    "right_front_motor_controller",
+    "left_rear_motor_controller",
+    "left_front_motor_controller",
+    "main_battery",
+    "chassis_pcb",
+    "rear_panel_shell",
+    "front_bumper_frame",
+    "chassis_shell_top",
+    "cable_tray_frame",
+    "antenna_fin_shell",
+    "lidar_mast_frame",
+    "lidar_puck_sensor",
+    "right_rear_wheel_drive",
+    "right_front_wheel_drive",
+    "left_rear_wheel_drive"
+   ]
+  ],
+  "edge_count": 17,
+  "floating_parts": [],
+  "main_component_size": 18,
+  "passed": true,
+  "tolerance_mm": 2.0
+ },
+ "dfm": {
+  "cable_channel_checks": [],
+  "min_wall_thickness_mm": 2.0,
+  "passed": true,
+  "wall_violations": []
+ },
+ "enclosure_fit": {
+  "check_count": 6,
+  "checks": [
+   {
+    "clearances_mm": {
+     "x_max_mm": 290.0,
+     "x_min_mm": 290.0,
+     "y_max_mm": 153.0,
+     "y_min_mm": 790.0,
+     "z_max_mm": 145.0,
+     "z_min_mm": 55.0
+    },
+    "envelope": "chassis",
+    "envelope_max_mm": [
+     380.0,
+     490.0,
+     590.0
+    ],
+    "envelope_min_mm": [
+     -380.0,
+     -467.0,
+     240.0
+    ],
+    "kind": "pcb",
+    "min_clearance_mm": 55.0,
+    "mode": "internal",
+    "parent_enclosure": [
+     "chassis_frame",
+     "chassis_shell_top",
+     "front_bumper_frame",
+     "rear_panel_shell",
+     "lidar_mast_frame",
+     "antenna_fin_shell",
+     "cable_tray_frame"
+    ],
+    "part": "chassis_pcb",
+    "passed": true,
+    "required_clearance_mm": 2.0,
+    "warnings": []
+   },
+   {
+    "clearances_mm": {
+     "x_max_mm": 230.0,
+     "x_min_mm": 230.0,
+     "y_max_mm": 570.0,
+     "y_min_mm": 187.0,
+     "z_max_mm": 140.0,
+     "z_min_mm": 30.0
+    },
+    "envelope": "chassis",
+    "envelope_max_mm": [
+     380.0,
+     490.0,
+     590.0
+    ],
+    "envelope_min_mm": [
+     -380.0,
+     -467.0,
+     240.0
+    ],
+    "kind": "battery",
+    "min_clearance_mm": 30.0,
+    "mode": "internal",
+    "parent_enclosure": [
+     "chassis_frame",
+     "chassis_shell_top",
+     "front_bumper_frame",
+     "rear_panel_shell",
+     "lidar_mast_frame",
+     "antenna_fin_shell",
+     "cable_tray_frame"
+    ],
+    "part": "main_battery",
+    "passed": true,
+    "required_clearance_mm": 2.0,
+    "warnings": []
+   },
+   {
+    "clearances_mm": {
+     "x_max_mm": 620.0,
+     "x_min_mm": 20.0,
+     "y_max_mm": 160.0,
+     "y_min_mm": 657.0,
+     "z_max_mm": 190.0,
+     "z_min_mm": 80.0
+    },
+    "envelope": "chassis",
+    "envelope_max_mm": [
+     380.0,
+     490.0,
+     590.0
+    ],
+    "envelope_min_mm": [
+     -380.0,
+     -467.0,
+     240.0
+    ],
+    "kind": "pcb",
+    "min_clearance_mm": 20.0,
+    "mode": "internal",
+    "parent_enclosure": [
+     "chassis_frame",
+     "chassis_shell_top",
+     "front_bumper_frame",
+     "rear_panel_shell",
+     "lidar_mast_frame",
+     "antenna_fin_shell",
+     "cable_tray_frame"
+    ],
+    "part": "left_front_motor_controller",
+    "passed": true,
+    "required_clearance_mm": 2.0,
+    "warnings": []
+   },
+   {
+    "clearances_mm": {
+     "x_max_mm": 620.0,
+     "x_min_mm": 20.0,
+     "y_max_mm": 680.0,
+     "y_min_mm": 137.0,
+     "z_max_mm": 190.0,
+     "z_min_mm": 80.0
+    },
+    "envelope": "chassis",
+    "envelope_max_mm": [
+     380.0,
+     490.0,
+     590.0
+    ],
+    "envelope_min_mm": [
+     -380.0,
+     -467.0,
+     240.0
+    ],
+    "kind": "pcb",
+    "min_clearance_mm": 20.0,
+    "mode": "internal",
+    "parent_enclosure": [
+     "chassis_frame",
+     "chassis_shell_top",
+     "front_bumper_frame",
+     "rear_panel_shell",
+     "lidar_mast_frame",
+     "antenna_fin_shell",
+     "cable_tray_frame"
+    ],
+    "part": "left_rear_motor_controller",
+    "passed": true,
+    "required_clearance_mm": 2.0,
+    "warnings": []
+   },
+   {
+    "clearances_mm": {
+     "x_max_mm": 20.0,
+     "x_min_mm": 620.0,
+     "y_max_mm": 160.0,
+     "y_min_mm": 657.0,
+     "z_max_mm": 190.0,
+     "z_min_mm": 80.0
+    },
+    "envelope": "chassis",
+    "envelope_max_mm": [
+     380.0,
+     490.0,
+     590.0
+    ],
+    "envelope_min_mm": [
+     -380.0,
+     -467.0,
+     240.0
+    ],
+    "kind": "pcb",
+    "min_clearance_mm": 20.0,
+    "mode": "internal",
+    "parent_enclosure": [
+     "chassis_frame",
+     "chassis_shell_top",
+     "front_bumper_frame",
+     "rear_panel_shell",
+     "lidar_mast_frame",
+     "antenna_fin_shell",
+     "cable_tray_frame"
+    ],
+    "part": "right_front_motor_controller",
+    "passed": true,
+    "required_clearance_mm": 2.0,
+    "warnings": []
+   },
+   {
+    "clearances_mm": {
+     "x_max_mm": 20.0,
+     "x_min_mm": 620.0,
+     "y_max_mm": 680.0,
+     "y_min_mm": 137.0,
+     "z_max_mm": 190.0,
+     "z_min_mm": 80.0
+    },
+    "envelope": "chassis",
+    "envelope_max_mm": [
+     380.0,
+     490.0,
+     590.0
+    ],
+    "envelope_min_mm": [
+     -380.0,
+     -467.0,
+     240.0
+    ],
+    "kind": "pcb",
+    "min_clearance_mm": 20.0,
+    "mode": "internal",
+    "parent_enclosure": [
+     "chassis_frame",
+     "chassis_shell_top",
+     "front_bumper_frame",
+     "rear_panel_shell",
+     "lidar_mast_frame",
+     "antenna_fin_shell",
+     "cable_tray_frame"
+    ],
+    "part": "right_rear_motor_controller",
+    "passed": true,
+    "required_clearance_mm": 2.0,
+    "warnings": []
+   }
+  ],
+  "passed": true,
+  "required_clearance_mm": 2.0
+ },
+ "fastener_bom": {
+  "by_size": {
+   "M3": {
+    "count": 42,
+    "diameter_mm": 3.0,
+    "patterns": 8,
+    "pitch_mm": 0.5,
+    "tightening_torque_nm": 1.29
+   },
+   "M4": {
+    "count": 4,
+    "diameter_mm": 4.0,
+    "patterns": 1,
+    "pitch_mm": 0.7,
+    "tightening_torque_nm": 2.95
+   },
+   "M5": {
+    "count": 24,
+    "diameter_mm": 5.0,
+    "patterns": 4,
+    "pitch_mm": 0.8,
+    "tightening_torque_nm": 5.9
+   }
+  },
+  "passed": true,
+  "pattern_count": 13,
+  "patterns": [
+   {
+    "bolt_circle_diameter_mm": 79.2,
+    "bolt_count": 6,
+    "bolt_size": "M5",
+    "part": "left_front_wheel_drive",
+    "pitch_mm": 0.8,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 6.25,
+    "tightening_torque_nm": 5.9
+   },
+   {
+    "bolt_circle_diameter_mm": 79.2,
+    "bolt_count": 6,
+    "bolt_size": "M5",
+    "part": "left_rear_wheel_drive",
+    "pitch_mm": 0.8,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 6.25,
+    "tightening_torque_nm": 5.9
+   },
+   {
+    "bolt_circle_diameter_mm": 79.2,
+    "bolt_count": 6,
+    "bolt_size": "M5",
+    "part": "right_front_wheel_drive",
+    "pitch_mm": 0.8,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 6.25,
+    "tightening_torque_nm": 5.9
+   },
+   {
+    "bolt_circle_diameter_mm": 79.2,
+    "bolt_count": 6,
+    "bolt_size": "M5",
+    "part": "right_rear_wheel_drive",
+    "pitch_mm": 0.8,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 6.25,
+    "tightening_torque_nm": 5.9
+   },
+   {
+    "bolt_circle_diameter_mm": 490.0,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "chassis_shell_top",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 140.0,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "rear_panel_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 112.5,
+    "bolt_count": 6,
+    "bolt_size": "M3",
+    "part": "chassis_pcb",
+    "pitch_mm": 0.5,
+    "role": "pcb_standoffs",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 126.0,
+    "bolt_count": 4,
+    "bolt_size": "M4",
+    "part": "main_battery",
+    "pitch_mm": 0.7,
+    "role": "battery_tray_bolts",
+    "thread_engagement_mm": 5.0,
+    "tightening_torque_nm": 2.95
+   },
+   {
+    "bolt_circle_diameter_mm": 42.0,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "antenna_fin_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 60.0,
+    "bolt_count": 6,
+    "bolt_size": "M3",
+    "part": "left_front_motor_controller",
+    "pitch_mm": 0.5,
+    "role": "pcb_standoffs",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 60.0,
+    "bolt_count": 6,
+    "bolt_size": "M3",
+    "part": "left_rear_motor_controller",
+    "pitch_mm": 0.5,
+    "role": "pcb_standoffs",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 60.0,
+    "bolt_count": 6,
+    "bolt_size": "M3",
+    "part": "right_front_motor_controller",
+    "pitch_mm": 0.5,
+    "role": "pcb_standoffs",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 60.0,
+    "bolt_count": 6,
+    "bolt_size": "M3",
+    "part": "right_rear_motor_controller",
+    "pitch_mm": 0.5,
+    "role": "pcb_standoffs",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   }
+  ],
+  "total_bolts": 70
+ },
+ "interference": {
+  "checked_pairs": 153,
+  "exemption_counts": {
+   "containment_internal_inside_enclosure": 6,
+   "internal_routing_or_mounted_unit": 1,
+   "joint_flange_seating": 4,
+   "shell_overlay_or_encloses": 4
+  },
+  "exemptions": [
+   "shell_overlay_or_encloses: any pair involving a shell part",
+   "containment_internal_inside_enclosure: >=85% of the smaller bbox inside the larger",
+   "internal_routing_or_mounted_unit: pcb/battery/electronics/sensor/cable inside frame/actuator structure",
+   "joint_flange_seating: actuator seated into frame/end-effector"
+  ],
+  "overlapping_pairs": 16,
+  "passed": true,
+  "severe": [],
+  "severe_fraction_threshold": 0.35
+ },
+ "parameters": {
+  "min_clearance_mm": 2.0,
+  "min_wall_thickness_mm": 2.0,
+  "severe_overlap_fraction": 0.35,
+  "tolerance_mm": 2.0
+ },
+ "part_count": 18,
+ "passed": true,
+ "spec_name": "rover_x9_amr",
+ "summary": {
+  "dfm_violations": [],
+  "enclosure_fit_failures": [],
+  "floating_parts": [],
+  "severe_interference_count": 0,
+  "total_fasteners": 70
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "connectivity": {
+  "component_count": 1,
+  "components": [
+   [
+    "base_flange_frame",
+    "base_column_frame",
+    "shoulder_actuator",
+    "upperarm_frame",
+    "elbow_actuator",
+    "forearm_frame",
+    "wrist_actuator",
+    "tool_flange_actuator",
+    "gripper_tool",
+    "base_actuator",
+    "base_battery",
+    "base_pcb"
+   ]
+  ],
+  "edge_count": 12,
+  "floating_parts": [],
+  "main_component_size": 12,
+  "passed": true,
+  "tolerance_mm": 2.0
+ },
+ "dfm": {
+  "cable_channel_checks": [],
+  "min_wall_thickness_mm": 2.0,
+  "passed": true,
+  "wall_violations": []
+ },
+ "enclosure_fit": {
+  "check_count": 2,
+  "checks": [
+   {
+    "clearances_mm": {
+     "x_max_mm": 1170.0,
+     "x_min_mm": 295.0,
+     "y_max_mm": 234.0,
+     "y_min_mm": 514.0,
+     "z_max_mm": 255.0,
+     "z_min_mm": 210.0
+    },
+    "envelope": "main_enclosure",
+    "envelope_max_mm": [
+     1255.0,
+     380.0,
+     645.0
+    ],
+    "envelope_min_mm": [
+     -380.0,
+     -380.0,
+     0.0
+    ],
+    "kind": "pcb",
+    "min_clearance_mm": 210.0,
+    "mode": "internal",
+    "parent_enclosure": [
+     "base_flange_frame",
+     "base_column_frame",
+     "upperarm_frame",
+     "forearm_frame"
+    ],
+    "part": "base_pcb",
+    "passed": true,
+    "required_clearance_mm": 2.0,
+    "warnings": []
+   },
+   {
+    "clearances_mm": {
+     "x_max_mm": 1155.0,
+     "x_min_mm": 280.0,
+     "y_max_mm": 400.0,
+     "y_min_mm": 240.0,
+     "z_max_mm": 300.0,
+     "z_min_mm": 175.0
+    },
+    "envelope": "main_enclosure",
+    "envelope_max_mm": [
+     1255.0,
+     380.0,
+     645.0
+    ],
+    "envelope_min_mm": [
+     -380.0,
+     -380.0,
+     0.0
+    ],
+    "kind": "battery",
+    "min_clearance_mm": 175.0,
+    "mode": "internal",
+    "parent_enclosure": [
+     "base_flange_frame",
+     "base_column_frame",
+     "upperarm_frame",
+     "forearm_frame"
+    ],
+    "part": "base_battery",
+    "passed": true,
+    "required_clearance_mm": 2.0,
+    "warnings": []
+   }
+  ],
+  "passed": true,
+  "required_clearance_mm": 2.0
+ },
+ "fastener_bom": {
+  "by_size": {
+   "M3": {
+    "count": 6,
+    "diameter_mm": 3.0,
+    "patterns": 1,
+    "pitch_mm": 0.5,
+    "tightening_torque_nm": 1.29
+   },
+   "M4": {
+    "count": 12,
+    "diameter_mm": 4.0,
+    "patterns": 3,
+    "pitch_mm": 0.7,
+    "tightening_torque_nm": 2.95
+   },
+   "M5": {
+    "count": 6,
+    "diameter_mm": 5.0,
+    "patterns": 1,
+    "pitch_mm": 0.8,
+    "tightening_torque_nm": 5.9
+   },
+   "M6": {
+    "count": 12,
+    "diameter_mm": 6.0,
+    "patterns": 2,
+    "pitch_mm": 1.0,
+    "tightening_torque_nm": 10.1
+   }
+  },
+  "passed": true,
+  "pattern_count": 7,
+  "patterns": [
+   {
+    "bolt_circle_diameter_mm": 64.8,
+    "bolt_count": 6,
+    "bolt_size": "M6",
+    "part": "base_actuator",
+    "pitch_mm": 1.0,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 7.5,
+    "tightening_torque_nm": 10.1
+   },
+   {
+    "bolt_circle_diameter_mm": 127.5,
+    "bolt_count": 6,
+    "bolt_size": "M3",
+    "part": "base_pcb",
+    "pitch_mm": 0.5,
+    "role": "pcb_standoffs",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 119.0,
+    "bolt_count": 4,
+    "bolt_size": "M4",
+    "part": "base_battery",
+    "pitch_mm": 0.7,
+    "role": "battery_tray_bolts",
+    "thread_engagement_mm": 5.0,
+    "tightening_torque_nm": 2.95
+   },
+   {
+    "bolt_circle_diameter_mm": 115.2,
+    "bolt_count": 6,
+    "bolt_size": "M6",
+    "part": "shoulder_actuator",
+    "pitch_mm": 1.0,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 7.5,
+    "tightening_torque_nm": 10.1
+   },
+   {
+    "bolt_circle_diameter_mm": 100.8,
+    "bolt_count": 6,
+    "bolt_size": "M5",
+    "part": "elbow_actuator",
+    "pitch_mm": 0.8,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 6.25,
+    "tightening_torque_nm": 5.9
+   },
+   {
+    "bolt_circle_diameter_mm": 79.2,
+    "bolt_count": 4,
+    "bolt_size": "M4",
+    "part": "wrist_actuator",
+    "pitch_mm": 0.7,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 5.0,
+    "tightening_torque_nm": 2.95
+   },
+   {
+    "bolt_circle_diameter_mm": 57.6,
+    "bolt_count": 4,
+    "bolt_size": "M4",
+    "part": "tool_flange_actuator",
+    "pitch_mm": 0.7,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 5.0,
+    "tightening_torque_nm": 2.95
+   }
+  ],
+  "total_bolts": 36
+ },
+ "interference": {
+  "checked_pairs": 66,
+  "exemption_counts": {
+   "containment_internal_inside_enclosure": 2,
+   "joint_flange_seating": 7
+  },
+  "exemptions": [
+   "shell_overlay_or_encloses: any pair involving a shell part",
+   "containment_internal_inside_enclosure: >=85% of the smaller bbox inside the larger",
+   "internal_routing_or_mounted_unit: pcb/battery/electronics/sensor/cable inside frame/actuator structure",
+   "joint_flange_seating: actuator seated into frame/end-effector"
+  ],
+  "overlapping_pairs": 12,
+  "passed": true,
+  "severe": [],
+  "severe_fraction_threshold": 0.35
+ },
+ "parameters": {
+  "min_clearance_mm": 2.0,
+  "min_wall_thickness_mm": 2.0,
+  "severe_overlap_fraction": 0.35,
+  "tolerance_mm": 2.0
+ },
+ "part_count": 12,
+ "passed": true,
+ "spec_name": "cobot_6x_pro",
+ "summary": {
+  "dfm_violations": [],
+  "enclosure_fit_failures": [],
+  "floating_parts": [],
+  "severe_interference_count": 0,
+  "total_fasteners": 36
+ }
+}

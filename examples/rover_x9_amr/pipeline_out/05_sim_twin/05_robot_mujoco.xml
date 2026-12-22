@@ -1,0 +1,95 @@
+<mujoco model="rover_x9_amr">
+  <compiler angle="radian" coordinate="local"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <size njmax="160" nconmax="40"/>
+  <default>
+    <geom contype="1" conaffinity="1"/>
+    <joint damping="1.0" armature="0.05"/>
+  </default>
+  <worldbody>
+    <geom name="floor" type="plane" size="10 10 0.1" rgba="0.55 0.55 0.55 1" contype="1" conaffinity="1"/>
+    <body name="chassis_frame" pos="0 0 0.36">
+      <freejoint name="root_freejoint"/>
+      <inertial pos="0 0 0" mass="9.5" diaginertia="0.658666667 0.502866667 1.070333333"/>
+      <geom name="geom_chassis_frame" type="box" size="0.38 0.44 0.12" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+      <body name="left_rear_wheel_drive" pos="-0.42 -0.32 -0.21">
+        <joint name="left_rear_wheel_drive_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-85 85"/>
+        <inertial pos="0 0 0" mass="3.9" diaginertia="0.0511875 0.032199375 0.024886875"/>
+        <geom name="geom_left_rear_wheel_drive" type="box" size="0.055 0.15 0.15" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        <body name="rear_panel_shell" pos="0.42 -0.132 0.23">
+          <inertial pos="0 0 0" mass="1.8" diaginertia="0.006135 0.08376 0.077895"/>
+          <geom name="geom_rear_panel_shell" type="box" size="0.36 0.015 0.1" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        </body>
+      </body>
+      <body name="right_rear_wheel_drive" pos="0.42 -0.32 -0.21">
+        <joint name="right_rear_wheel_drive_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-85 85"/>
+        <inertial pos="0 0 0" mass="3.9" diaginertia="0.0511875 0.032199375 0.024886875"/>
+        <geom name="geom_right_rear_wheel_drive" type="box" size="0.055 0.15 0.15" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+      </body>
+      <body name="chassis_shell_top" pos="0 0 0.145">
+        <inertial pos="0 0 0" mass="3.2" diaginertia="0.171333333 0.131333333 0.301333333"/>
+        <geom name="geom_chassis_shell_top" type="box" size="0.35 0.4 0.025" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+      </body>
+      <body name="front_bumper_frame" pos="0 0.46 -0.03">
+        <inertial pos="0 0 0" mass="2.2" diaginertia="0.0033 0.092473333 0.090493333"/>
+        <geom name="geom_front_bumper_frame" type="box" size="0.35 0.03 0.06" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        <body name="left_front_wheel_drive" pos="-0.42 -0.14 -0.18">
+          <joint name="left_front_wheel_drive_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-85 85"/>
+          <inertial pos="0 0 0" mass="3.9" diaginertia="0.0511875 0.032199375 0.024886875"/>
+          <geom name="geom_left_front_wheel_drive" type="box" size="0.055 0.15 0.15" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        </body>
+        <body name="right_front_wheel_drive" pos="0.42 -0.14 -0.18">
+          <joint name="right_front_wheel_drive_joint_pitch" type="hinge" axis="0 1 0" range="-2.6 2.6" limited="true" actuatorfrcrange="-85 85"/>
+          <inertial pos="0 0 0" mass="3.9" diaginertia="0.0511875 0.032199375 0.024886875"/>
+          <geom name="geom_right_front_wheel_drive" type="box" size="0.055 0.15 0.15" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        </body>
+        <body name="chassis_pcb" pos="0 -0.13 0.04">
+          <inertial pos="0 0 0" mass="0.8" diaginertia="0.001513067 0.00366 0.002173067"/>
+          <geom name="geom_chassis_pcb" type="box" size="0.09 0.007 0.075" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        </body>
+      </body>
+      <body name="main_battery" pos="0 -0.18 0">
+        <inertial pos="0 0 0" mass="8" diaginertia="0.048266667 0.0816 0.086666667"/>
+        <geom name="geom_main_battery" type="box" size="0.15 0.1 0.09" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+      </body>
+      <body name="lidar_mast_frame" pos="0 0.2 0.185">
+        <inertial pos="0 0 0" mass="0.6" diaginertia="0.000585 0.000585 0.00036"/>
+        <geom name="geom_lidar_mast_frame" type="box" size="0.03 0.03 0.045" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        <body name="lidar_puck_sensor" pos="0 0 0.07">
+          <inertial pos="0 0 0" mass="0.7" diaginertia="0.000739375 0.000739375 0.00105875"/>
+          <geom name="geom_lidar_puck_sensor" type="box" size="0.055 0.055 0.03" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        </body>
+        <body name="left_front_motor_controller" pos="-0.3 0.06 -0.185">
+          <inertial pos="0 0 0" mass="0.9" diaginertia="0.00195 0.00156 0.00255"/>
+          <geom name="geom_left_front_motor_controller" type="box" size="0.06 0.07 0.04" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        </body>
+        <body name="right_front_motor_controller" pos="0.3 0.06 -0.185">
+          <inertial pos="0 0 0" mass="0.9" diaginertia="0.00195 0.00156 0.00255"/>
+          <geom name="geom_right_front_motor_controller" type="box" size="0.06 0.07 0.04" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        </body>
+      </body>
+      <body name="antenna_fin_shell" pos="-0.25 -0.25 0.198">
+        <inertial pos="0 0 0" mass="0.3" diaginertia="0.0005125 0.0000936 0.0004261"/>
+        <geom name="geom_antenna_fin_shell" type="box" size="0.006 0.065 0.03" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+      </body>
+      <body name="cable_tray_frame" pos="0.12 0 0.176">
+        <inertial pos="0 0 0" mass="0.8" diaginertia="0.018043733 0.000257067 0.018266667"/>
+        <geom name="geom_cable_tray_frame" type="box" size="0.03 0.26 0.008" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        <body name="right_rear_motor_controller" pos="0.18 -0.26 -0.176">
+          <inertial pos="0 0 0" mass="0.9" diaginertia="0.00195 0.00156 0.00255"/>
+          <geom name="geom_right_rear_motor_controller" type="box" size="0.06 0.07 0.04" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+        </body>
+      </body>
+      <body name="left_rear_motor_controller" pos="-0.3 -0.26 0">
+        <inertial pos="0 0 0" mass="0.9" diaginertia="0.00195 0.00156 0.00255"/>
+        <geom name="geom_left_rear_motor_controller" type="box" size="0.06 0.07 0.04" rgba="0.75 0.75 0.78 1" contype="1" conaffinity="1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="m_left_front_wheel_drive_joint_pitch" joint="left_front_wheel_drive_joint_pitch" gear="1" ctrllimited="true" ctrlrange="-85 85"/>
+    <motor name="m_left_rear_wheel_drive_joint_pitch" joint="left_rear_wheel_drive_joint_pitch" gear="1" ctrllimited="true" ctrlrange="-85 85"/>
+    <motor name="m_right_front_wheel_drive_joint_pitch" joint="right_front_wheel_drive_joint_pitch" gear="1" ctrllimited="true" ctrlrange="-85 85"/>
+    <motor name="m_right_rear_wheel_drive_joint_pitch" joint="right_rear_wheel_drive_joint_pitch" gear="1" ctrllimited="true" ctrlrange="-85 85"/>
+  </actuator>
+</mujoco>

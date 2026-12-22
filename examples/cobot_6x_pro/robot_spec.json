@@ -1,0 +1,325 @@
+{
+ "schema": "forgebot-os.robot_spec.v1",
+ "name": "cobot_6x_pro",
+ "title": "Cobot 6X Pro \u2014 6-DOF collaborative manipulator",
+ "archetype": "cobot_arm",
+ "units": "mm",
+ "coordinate_frame": {
+  "x": "lateral (+X to robot left)",
+  "y": "forward (+Y toward robot front)",
+  "z": "up (+Z)",
+  "origin": "flange centre at floor, z=0 under base flange",
+  "pos_mm_semantics": "centre of each part"
+ },
+ "ground_z_mm": 0,
+ "parts": [
+  {
+   "name": "base_flange_frame",
+   "category": "frame",
+   "subsystem": "base",
+   "layer": "frame",
+   "shape": "cylinder",
+   "material": "gunmetal",
+   "pos_mm": [
+    0,
+    0,
+    60
+   ],
+   "size_mm": [
+    760,
+    760,
+    120
+   ],
+   "mass_kg": 5.5,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Bolted base flange (anchored)."
+  },
+  {
+   "name": "base_column_frame",
+   "category": "frame",
+   "subsystem": "base",
+   "layer": "frame",
+   "shape": "box",
+   "material": "carbon_fiber",
+   "pos_mm": [
+    0,
+    0,
+    300
+   ],
+   "size_mm": [
+    300,
+    300,
+    370
+   ],
+   "mass_kg": 2.2,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Base column casting."
+  },
+  {
+   "name": "base_actuator",
+   "category": "actuator",
+   "subsystem": "base",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "anodized_orange",
+   "pos_mm": [
+    0,
+    0,
+    490
+   ],
+   "size_mm": [
+    240,
+    240,
+    90
+   ],
+   "mass_kg": 2.2,
+   "dof_info": {
+    "dof": 1,
+    "axes": [
+     "yaw"
+    ],
+    "torque_nm_rated": 200,
+    "torque_nm_peak": 300
+   },
+   "description": "J1 base yaw harmonic actuator."
+  },
+  {
+   "name": "base_pcb",
+   "category": "electronics",
+   "subsystem": "base",
+   "layer": "internal",
+   "shape": "box",
+   "material": "pcb_green",
+   "pos_mm": [
+    0,
+    140,
+    300
+   ],
+   "size_mm": [
+    170,
+    12,
+    180
+   ],
+   "mass_kg": 0.6,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Controller PCB inside base column (Day-3 board envelope)."
+  },
+  {
+   "name": "base_battery",
+   "category": "battery",
+   "subsystem": "base",
+   "layer": "internal",
+   "shape": "box",
+   "material": "battery_emerald",
+   "pos_mm": [
+    0,
+    -80,
+    260
+   ],
+   "size_mm": [
+    200,
+    120,
+    170
+   ],
+   "mass_kg": 2.4,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Base UPS / peak-shaving battery."
+  },
+  {
+   "name": "shoulder_actuator",
+   "category": "actuator",
+   "subsystem": "arm",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "anodized_orange",
+   "pos_mm": [
+    120,
+    0,
+    560
+   ],
+   "size_mm": [
+    180,
+    200,
+    160
+   ],
+   "mass_kg": 2.4,
+   "dof_info": {
+    "dof": 1,
+    "axes": [
+     "pitch"
+    ],
+    "torque_nm_rated": 170,
+    "torque_nm_peak": 260
+   },
+   "description": "J2 shoulder pitch harmonic actuator."
+  },
+  {
+   "name": "upperarm_frame",
+   "category": "frame",
+   "subsystem": "arm",
+   "layer": "frame",
+   "shape": "box",
+   "material": "carbon_fiber",
+   "pos_mm": [
+    428,
+    0,
+    560
+   ],
+   "size_mm": [
+    440,
+    150,
+    170
+   ],
+   "mass_kg": 2.0,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Upper arm link (carbon tube)."
+  },
+  {
+   "name": "elbow_actuator",
+   "category": "actuator",
+   "subsystem": "arm",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "gunmetal",
+   "pos_mm": [
+    710,
+    0,
+    560
+   ],
+   "size_mm": [
+    140,
+    160,
+    170
+   ],
+   "mass_kg": 1.5,
+   "dof_info": {
+    "dof": 1,
+    "axes": [
+     "pitch"
+    ],
+    "torque_nm_rated": 85,
+    "torque_nm_peak": 130
+   },
+   "description": "J3 elbow pitch harmonic actuator."
+  },
+  {
+   "name": "forearm_frame",
+   "category": "frame",
+   "subsystem": "arm",
+   "layer": "frame",
+   "shape": "box",
+   "material": "carbon_fiber",
+   "pos_mm": [
+    1015,
+    0,
+    560
+   ],
+   "size_mm": [
+    480,
+    120,
+    140
+   ],
+   "mass_kg": 1.5,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Forearm link (carbon tube)."
+  },
+  {
+   "name": "wrist_actuator",
+   "category": "actuator",
+   "subsystem": "arm",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "gunmetal",
+   "pos_mm": [
+    1300,
+    0,
+    560
+   ],
+   "size_mm": [
+    110,
+    130,
+    140
+   ],
+   "mass_kg": 1.0,
+   "dof_info": {
+    "dof": 2,
+    "axes": [
+     "pitch",
+     "roll"
+    ],
+    "torque_nm_rated": 40,
+    "torque_nm_peak": 65
+   },
+   "description": "J4/J5 wrist pitch+roll actuators."
+  },
+  {
+   "name": "tool_flange_actuator",
+   "category": "actuator",
+   "subsystem": "arm",
+   "layer": "internal",
+   "shape": "actuator",
+   "material": "anodized_orange",
+   "pos_mm": [
+    1390,
+    0,
+    560
+   ],
+   "size_mm": [
+    80,
+    110,
+    110
+   ],
+   "mass_kg": 0.7,
+   "dof_info": {
+    "dof": 1,
+    "axes": [
+     "roll"
+    ],
+    "torque_nm_rated": 25,
+    "torque_nm_peak": 40
+   },
+   "description": "J6 tool flange roll actuator."
+  },
+  {
+   "name": "gripper_tool",
+   "category": "end_effector",
+   "subsystem": "arm",
+   "layer": "end_effector",
+   "shape": "box",
+   "material": "gunmetal",
+   "pos_mm": [
+    1500,
+    0,
+    560
+   ],
+   "size_mm": [
+    150,
+    120,
+    90
+   ],
+   "mass_kg": 0.6,
+   "dof_info": {
+    "dof": 0
+   },
+   "description": "Two-finger gripper tool."
+  }
+ ],
+ "expected": {
+  "height_mm": 645.0,
+  "total_mass_kg": 22.6,
+  "total_dof": 6,
+  "part_count": 12
+ }
+}

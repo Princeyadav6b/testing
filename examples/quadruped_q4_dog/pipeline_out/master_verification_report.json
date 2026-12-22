@@ -1,0 +1,87 @@
+{
+ "archetype": "quadruped",
+ "battery_runtime_h": 2.879,
+ "dof_count": 12,
+ "drc_violations": 0,
+ "parity_score": 1.0,
+ "part_count": 26,
+ "passed": true,
+ "pipeline_runtime_s": 0.61,
+ "robot_type": "quadruped",
+ "spec_name": "quadruped_q4_dog",
+ "stages": {
+  "day1_anatomy": {
+   "artifact": "01_anatomy.html",
+   "bytes": 59959,
+   "external_urls": 0,
+   "nan_count": 0,
+   "passed": true
+  },
+  "day2_mechanical": {
+   "artifacts": [
+    "02_mechanical_audit.json",
+    "02_quadruped_q4_dog.obj",
+    "02_quadruped_q4_dog.stl",
+    "02_quadruped_q4_dog.urdf"
+   ],
+   "connected_components": 1,
+   "floating_parts": [],
+   "part_count": 26,
+   "passed": true,
+   "severe_interference_count": 0,
+   "total_fasteners": 62
+  },
+  "day3_eda": {
+   "artifacts": [
+    "03_Main_Controller.kicad_sch",
+    "03_Main_Controller_4L.kicad_pcb",
+    "03_PCB_4Layer_Preview.html",
+    "jlcpcb_bom.csv",
+    "jlcpcb_cpl.csv"
+   ],
+   "components": 37,
+   "drc_angle_violations": 0,
+   "drc_checked_pairs": 43767,
+   "drc_passed": true,
+   "drc_shorts": 0,
+   "drc_violations": 0,
+   "fit_passed": true,
+   "passed": true,
+   "pcb_envelope_part": "chest_pcb"
+  },
+  "day4_physics": {
+   "artifacts": [
+    "04_Physics_FEA_Dashboard.html",
+    "physics_audit.json"
+   ],
+   "battery_peak_sag_v": 48.626,
+   "battery_runtime_h": 2.879,
+   "fea_passed": true,
+   "passed": true,
+   "robot_type": "quadruped",
+   "worst_motor": "front_left_hip_actuator",
+   "worst_motor_temp_ss_c": 51.754,
+   "worst_torque_safety_factor": 4.529,
+   "zmp_contact_kind": "feet",
+   "zmp_passed": true
+  },
+  "day5_sim_twin": {
+   "artifacts": [
+    "05_isaaclab3_env_cfg.py",
+    "05_platformio.ini",
+    "05_robot_mujoco.xml",
+    "05_ros2_bringup.py",
+    "05_stm32h7_firmware.cpp",
+    "parity_audit.json"
+   ],
+   "joint_parity_passed": true,
+   "parity_score": 1.0,
+   "passed": true,
+   "pin_parity_passed": true,
+   "revolute_joints": 12,
+   "safety_guards_passed": true
+  }
+ },
+ "total_mass_kg": 20.2,
+ "worst_torque_safety_factor": 4.529
+}

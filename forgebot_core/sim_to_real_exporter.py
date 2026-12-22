@@ -200,7 +200,8 @@ def generate_mujoco_mjcf(spec, urdf_xml=None):
         if quat is not None and any(abs(q) > 1e-12 for q in quat[1:]):
             quat_attr = ' quat="' + " ".join(_num(q) for q in quat) + '"'
         lines.append(f'{indent}<body name="{_attr(link_name)}"{pos_attr}{quat_attr}>')
-        if joint is None and link_name == root_link:
+        if joint is None and link_name == root_link \
+                and "base" not in link_name.lower():
             lines.append(f'{indent}  <freejoint name="root_freejoint"/>')
         if joint is not None and joint["type"] == "revolute":
             axis = " ".join(_num(v) for v in joint["axis"])
@@ -327,6 +328,26 @@ INIT_JOINT_POS = {crouch!r}
 
 
 @configclass
+class RewardsCfg:
+    """Bipedal locomotion reward terms (Isaac Lab manager terms)."""
+
+    track_lin_vel_xy = RewardTermCfg(
+        func="track_lin_vel_xy_exp", weight=2.0,
+        params={{"command_name": "base_velocity", "std": 0.5}})
+    track_ang_vel_z = RewardTermCfg(
+        func="track_ang_vel_z_exp", weight=1.0,
+        params={{"command_name": "base_velocity", "std": 0.5}})
+    flat_orientation_l2 = RewardTermCfg(func="flat_orientation_l2", weight=-1.0)
+    joint_torques_l2 = RewardTermCfg(func="joint_torques_l2", weight=-1e-5)
+    action_rate_l2 = RewardTermCfg(func="action_rate_l2", weight=-0.01)
+    dof_pos_limits = RewardTermCfg(func="joint_pos_limits", weight=-1.0)
+    feet_air_time = RewardTermCfg(
+        func="feet_air_time", weight=0.25,
+        params={{"threshold": 0.4}})
+    lin_vel_z_l2 = RewardTermCfg(func="lin_vel_z_l2", weight=-0.5)
+
+
+@configclass
 class ForgeBotHumanoidCfg(ManagerBasedRLEnvCfg):
     """Bipedal locomotion task on the ForgeBot MJCF (newton_mjwarp)."""
 
@@ -347,34 +368,15 @@ class ForgeBotHumanoidCfg(ManagerBasedRLEnvCfg):
         }},
     )
 
-    rewards = RewardsCfg = None
+    rewards: RewardsCfg = RewardsCfg()
 
     def __post_init__(self):
         self.decimation = 4            # 200 Hz physics / 50 Hz policy
         self.episode_length_s = 20.0
         self.viewer.eye = (2.5, 2.5, 1.6)
-        self.sim.nconmax = 40
-        self.sim.njmax = 160
+        # Solver buffers nconmax=40 / njmax=160 are set via SIM_PHYSICS.
 
 
-@configclass
-class RewardsCfg:
-    """Bipedal locomotion reward terms (Isaac Lab manager terms)."""
-
-    track_lin_vel_xy = RewardTermCfg(
-        func="track_lin_vel_xy_exp", weight=2.0,
-        params={{"command_name": "base_velocity", "std": 0.5}})
-    track_ang_vel_z = RewardTermCfg(
-        func="track_ang_vel_z_exp", weight=1.0,
-        params={{"command_name": "base_velocity", "std": 0.5}})
-    flat_orientation_l2 = RewardTermCfg(func="flat_orientation_l2", weight=-1.0)
-    joint_torques_l2 = RewardTermCfg(func="joint_torques_l2", weight=-1e-5)
-    action_rate_l2 = RewardTermCfg(func="action_rate_l2", weight=-0.01)
-    dof_pos_limits = RewardTermCfg(func="joint_pos_limits", weight=-1.0)
-    feet_air_time = RewardTermCfg(
-        func="feet_air_time", weight=0.25,
-        params={{"threshold": 0.4}})
-    lin_vel_z_l2 = RewardTermCfg(func="lin_vel_z_l2", weight=-0.5)
 '''
     return src
 
@@ -605,9 +607,10 @@ lib_ldf_mode = deep+
 # 4. ROS 2 Jazzy bring-up
 # ----------------------------------------------------------------------
 
-def generate_ros2_bringup(spec):
+def generate_ros2_bringup(spec, urdf_xml=None):
     """Generate a ROS 2 Jazzy rclpy bring-up node source."""
     spec = _load_spec(spec)
+    joint_count = len(_parse_urdf(_urdf_text(spec, urdf_xml))["revolute"])
     src = f'''"""ForgeBot-OS Day 5 — ROS 2 Jazzy bring-up node (generated).
 
 Subscribes to /joint_states, /imu and /battery and publishes a JSON
@@ -622,7 +625,7 @@ from rclpy.node import Node
 from sensor_msgs.msg import BatteryState, Imu, JointState
 from std_msgs.msg import String
 
-EXPECTED_JOINT_COUNT = {EXPECTED_REVOLUTE_JOINTS}
+EXPECTED_JOINT_COUNT = {joint_count}
 
 
 class ForgeBotBringup(Node):
@@ -724,10 +727,14 @@ def audit_cross_domain_parity(spec, urdf_xml, mjcf_xml, isaac_py,
     isaac_names = _isaac_joint_names(isaac_py)
 
     urdf_set, mjcf_set, isaac_set = set(urdf_rev), set(mjcf_names), set(isaac_names)
+    archetype = str(spec.get("archetype", "")).lower()
+    is_humanoid = "humanoid" in archetype or "humanoid" in str(spec.get("name", "")).lower()
+    expected_count = EXPECTED_REVOLUTE_JOINTS if is_humanoid else len(urdf_rev)
     joint_passed = (urdf_set == mjcf_set == isaac_set
-                    and len(urdf_rev) == EXPECTED_REVOLUTE_JOINTS
-                    and len(mjcf_names) == EXPECTED_REVOLUTE_JOINTS
-                    and len(isaac_names) == EXPECTED_REVOLUTE_JOINTS)
+                    and len(urdf_rev) >= 1
+                    and len(urdf_rev) == expected_count
+                    and len(mjcf_names) == expected_count
+                    and len(isaac_names) == expected_count)
 
     u1_nets = sorted({p["net"] for p in board_design["pads"]
                       if p["ref"] == "U1" and p.get("net")})
@@ -749,6 +756,7 @@ def audit_cross_domain_parity(spec, urdf_xml, mjcf_xml, isaac_py,
             "extra_in_mjcf": sorted(mjcf_set - urdf_set),
             "missing_in_isaac": sorted(urdf_set - isaac_set),
             "extra_in_isaac": sorted(isaac_set - urdf_set),
+            "expected_count": expected_count,
             "passed": joint_passed,
         },
         "pin_parity": {
@@ -779,7 +787,7 @@ def write_day5_pack(spec, output_dir, urdf_xml=None):
     mjcf = generate_mujoco_mjcf(spec, urdf)
     isaac_py = generate_isaaclab3_config(spec, urdf)
     firmware = generate_stm32h7_firmware(spec, board_design)
-    ros2_py = generate_ros2_bringup(spec)
+    ros2_py = generate_ros2_bringup(spec, urdf)
     audit = audit_cross_domain_parity(
         spec, urdf, mjcf, isaac_py, board_design,
         firmware["05_stm32h7_firmware.cpp"])

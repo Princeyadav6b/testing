@@ -1,0 +1,549 @@
+{
+ "connectivity": {
+  "component_count": 1,
+  "components": [
+   [
+    "left_foot_shell",
+    "left_ankle_actuator",
+    "left_shin_frame",
+    "left_knee_actuator",
+    "left_thigh_frame",
+    "left_hip_actuator",
+    "pelvis_frame",
+    "cable_harness_torso",
+    "cooling_fan_unit",
+    "backpack_battery",
+    "torso_shell_back",
+    "torso_frame",
+    "neck_actuator",
+    "head_shell",
+    "head_lidar_puck",
+    "head_sensor_bar",
+    "chest_pcb",
+    "imu_sensor_pod",
+    "torso_shell_front",
+    "waist_actuator",
+    "main_battery",
+    "right_shoulder_actuator",
+    "right_upperarm_shell",
+    "right_upperarm_frame",
+    "right_elbow_actuator",
+    "right_forearm_frame",
+    "right_wrist_actuator",
+    "right_hand_gripper",
+    "right_forearm_shell",
+    "left_shoulder_actuator",
+    "left_upperarm_shell",
+    "left_upperarm_frame",
+    "left_elbow_actuator",
+    "left_forearm_frame",
+    "left_wrist_actuator",
+    "left_hand_gripper",
+    "left_forearm_shell",
+    "right_hip_actuator",
+    "right_thigh_frame",
+    "right_thigh_shell",
+    "right_knee_actuator",
+    "right_shin_frame",
+    "right_shin_shell",
+    "right_ankle_actuator",
+    "right_foot_shell",
+    "left_thigh_shell",
+    "left_shin_shell"
+   ]
+  ],
+  "edge_count": 56,
+  "floating_parts": [],
+  "main_component_size": 47,
+  "passed": true,
+  "tolerance_mm": 2.0
+ },
+ "dfm": {
+  "cable_channel_checks": [
+   {
+    "cross_section_mm": 42.0,
+    "in_main_component": true,
+    "in_severe_interference": false,
+    "part": "cable_harness_torso",
+    "passed": true,
+    "warnings": []
+   }
+  ],
+  "min_wall_thickness_mm": 2.0,
+  "passed": true,
+  "wall_violations": []
+ },
+ "enclosure_fit": {
+  "check_count": 3,
+  "checks": [
+   {
+    "clearances_mm": {
+     "x_max_mm": 50.0,
+     "x_min_mm": 50.0,
+     "y_max_mm": 67.0,
+     "y_min_mm": 163.0,
+     "z_max_mm": 5.0,
+     "z_min_mm": 65.0
+    },
+    "envelope": "torso",
+    "envelope_max_mm": [
+     172.5,
+     121.0,
+     1557.5
+    ],
+    "envelope_min_mm": [
+     -172.5,
+     -133.0,
+     1312.5
+    ],
+    "kind": "pcb",
+    "min_clearance_mm": 5.0,
+    "mode": "internal",
+    "parent_enclosure": [
+     "torso_frame",
+     "torso_shell_front",
+     "torso_shell_back"
+    ],
+    "part": "chest_pcb",
+    "passed": true,
+    "required_clearance_mm": 2.0,
+    "warnings": []
+   },
+   {
+    "clearances_mm": {
+     "x_max_mm": 70.0,
+     "x_min_mm": 70.0,
+     "y_max_mm": 111.5,
+     "y_min_mm": 47.5,
+     "z_max_mm": 82.5,
+     "z_min_mm": 12.5
+    },
+    "envelope": "torso",
+    "envelope_max_mm": [
+     172.5,
+     121.0,
+     1557.5
+    ],
+    "envelope_min_mm": [
+     -172.5,
+     -133.0,
+     1312.5
+    ],
+    "kind": "battery",
+    "min_clearance_mm": 12.5,
+    "mode": "internal",
+    "parent_enclosure": [
+     "torso_frame",
+     "torso_shell_front",
+     "torso_shell_back"
+    ],
+    "part": "main_battery",
+    "passed": true,
+    "required_clearance_mm": 2.0,
+    "warnings": []
+   },
+   {
+    "envelope": "torso",
+    "envelope_max_mm": [
+     172.5,
+     121.0,
+     1557.5
+    ],
+    "envelope_min_mm": [
+     -172.5,
+     -133.0,
+     1312.5
+    ],
+    "kind": "battery",
+    "mode": "external_mount",
+    "mount_gap_mm": 8.0,
+    "parent_enclosure": [
+     "torso_frame",
+     "torso_shell_front",
+     "torso_shell_back"
+    ],
+    "part": "backpack_battery",
+    "passed": true,
+    "protruding_axis": "y",
+    "required_clearance_mm": 2.0,
+    "warnings": [
+     "mounted proud of the torso envelope on one axis; bolt standoff gap 8.00 mm (<= 10 mm)"
+    ]
+   }
+  ],
+  "passed": true,
+  "required_clearance_mm": 2.0
+ },
+ "fastener_bom": {
+  "by_size": {
+   "M3": {
+    "count": 66,
+    "diameter_mm": 3.0,
+    "patterns": 16,
+    "pitch_mm": 0.5,
+    "tightening_torque_nm": 1.29
+   },
+   "M4": {
+    "count": 28,
+    "diameter_mm": 4.0,
+    "patterns": 7,
+    "pitch_mm": 0.7,
+    "tightening_torque_nm": 2.95
+   },
+   "M5": {
+    "count": 24,
+    "diameter_mm": 5.0,
+    "patterns": 4,
+    "pitch_mm": 0.8,
+    "tightening_torque_nm": 5.9
+   },
+   "M6": {
+    "count": 18,
+    "diameter_mm": 6.0,
+    "patterns": 3,
+    "pitch_mm": 1.0,
+    "tightening_torque_nm": 10.1
+   }
+  },
+  "passed": true,
+  "pattern_count": 30,
+  "patterns": [
+   {
+    "bolt_circle_diameter_mm": 80.5,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "left_foot_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 72.0,
+    "bolt_count": 4,
+    "bolt_size": "M4",
+    "part": "left_ankle_actuator",
+    "pitch_mm": 0.7,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 5.0,
+    "tightening_torque_nm": 2.95
+   },
+   {
+    "bolt_circle_diameter_mm": 91.0,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "left_shin_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 79.2,
+    "bolt_count": 6,
+    "bolt_size": "M5",
+    "part": "left_knee_actuator",
+    "pitch_mm": 0.8,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 6.25,
+    "tightening_torque_nm": 5.9
+   },
+   {
+    "bolt_circle_diameter_mm": 96.6,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "left_thigh_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 79.2,
+    "bolt_count": 6,
+    "bolt_size": "M6",
+    "part": "left_hip_actuator",
+    "pitch_mm": 1.0,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 7.5,
+    "tightening_torque_nm": 10.1
+   },
+   {
+    "bolt_circle_diameter_mm": 80.5,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "right_foot_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 72.0,
+    "bolt_count": 4,
+    "bolt_size": "M4",
+    "part": "right_ankle_actuator",
+    "pitch_mm": 0.7,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 5.0,
+    "tightening_torque_nm": 2.95
+   },
+   {
+    "bolt_circle_diameter_mm": 91.0,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "right_shin_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 79.2,
+    "bolt_count": 6,
+    "bolt_size": "M5",
+    "part": "right_knee_actuator",
+    "pitch_mm": 0.8,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 6.25,
+    "tightening_torque_nm": 5.9
+   },
+   {
+    "bolt_circle_diameter_mm": 96.6,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "right_thigh_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 79.2,
+    "bolt_count": 6,
+    "bolt_size": "M6",
+    "part": "right_hip_actuator",
+    "pitch_mm": 1.0,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 7.5,
+    "tightening_torque_nm": 10.1
+   },
+   {
+    "bolt_circle_diameter_mm": 104.4,
+    "bolt_count": 6,
+    "bolt_size": "M5",
+    "part": "left_shoulder_actuator",
+    "pitch_mm": 0.8,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 6.25,
+    "tightening_torque_nm": 5.9
+   },
+   {
+    "bolt_circle_diameter_mm": 84.0,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "left_upperarm_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 72.0,
+    "bolt_count": 4,
+    "bolt_size": "M4",
+    "part": "left_elbow_actuator",
+    "pitch_mm": 0.7,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 5.0,
+    "tightening_torque_nm": 2.95
+   },
+   {
+    "bolt_circle_diameter_mm": 77.0,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "left_forearm_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 63.36,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "left_wrist_actuator",
+    "pitch_mm": 0.5,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 104.4,
+    "bolt_count": 6,
+    "bolt_size": "M5",
+    "part": "right_shoulder_actuator",
+    "pitch_mm": 0.8,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 6.25,
+    "tightening_torque_nm": 5.9
+   },
+   {
+    "bolt_circle_diameter_mm": 84.0,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "right_upperarm_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 72.0,
+    "bolt_count": 4,
+    "bolt_size": "M4",
+    "part": "right_elbow_actuator",
+    "pitch_mm": 0.7,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 5.0,
+    "tightening_torque_nm": 2.95
+   },
+   {
+    "bolt_circle_diameter_mm": 77.0,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "right_forearm_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 63.36,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "right_wrist_actuator",
+    "pitch_mm": 0.5,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 72.0,
+    "bolt_count": 6,
+    "bolt_size": "M6",
+    "part": "waist_actuator",
+    "pitch_mm": 1.0,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 7.5,
+    "tightening_torque_nm": 10.1
+   },
+   {
+    "bolt_circle_diameter_mm": 171.5,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "torso_shell_front",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 171.5,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "torso_shell_back",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 131.25,
+    "bolt_count": 6,
+    "bolt_size": "M3",
+    "part": "chest_pcb",
+    "pitch_mm": 0.5,
+    "role": "pcb_standoffs",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 105.0,
+    "bolt_count": 4,
+    "bolt_size": "M4",
+    "part": "main_battery",
+    "pitch_mm": 0.7,
+    "role": "battery_tray_bolts",
+    "thread_engagement_mm": 5.0,
+    "tightening_torque_nm": 2.95
+   },
+   {
+    "bolt_circle_diameter_mm": 57.6,
+    "bolt_count": 4,
+    "bolt_size": "M4",
+    "part": "neck_actuator",
+    "pitch_mm": 0.7,
+    "role": "actuator_flange",
+    "thread_engagement_mm": 5.0,
+    "tightening_torque_nm": 2.95
+   },
+   {
+    "bolt_circle_diameter_mm": 147.0,
+    "bolt_count": 4,
+    "bolt_size": "M3",
+    "part": "head_shell",
+    "pitch_mm": 0.5,
+    "role": "shell_panel_screws",
+    "thread_engagement_mm": 3.75,
+    "tightening_torque_nm": 1.29
+   },
+   {
+    "bolt_circle_diameter_mm": 143.5,
+    "bolt_count": 4,
+    "bolt_size": "M4",
+    "part": "backpack_battery",
+    "pitch_mm": 0.7,
+    "role": "battery_tray_bolts",
+    "thread_engagement_mm": 5.0,
+    "tightening_torque_nm": 2.95
+   }
+  ],
+  "total_bolts": 136
+ },
+ "interference": {
+  "checked_pairs": 1081,
+  "exemption_counts": {
+   "containment_internal_inside_enclosure": 2,
+   "internal_routing_or_mounted_unit": 7,
+   "joint_flange_seating": 10,
+   "shell_overlay_or_encloses": 16
+  },
+  "exemptions": [
+   "shell_overlay_or_encloses: any pair involving a shell part",
+   "containment_internal_inside_enclosure: >=85% of the smaller bbox inside the larger",
+   "internal_routing_or_mounted_unit: pcb/battery/electronics/sensor/cable inside frame/actuator structure",
+   "joint_flange_seating: actuator seated into frame/end-effector"
+  ],
+  "overlapping_pairs": 37,
+  "passed": true,
+  "severe": [],
+  "severe_fraction_threshold": 0.35
+ },
+ "parameters": {
+  "min_clearance_mm": 2.0,
+  "min_wall_thickness_mm": 2.0,
+  "severe_overlap_fraction": 0.35,
+  "tolerance_mm": 2.0
+ },
+ "part_count": 47,
+ "passed": true,
+ "spec_name": "humanoid_h2_1830",
+ "summary": {
+  "dfm_violations": [],
+  "enclosure_fit_failures": [],
+  "floating_parts": [],
+  "severe_interference_count": 0,
+  "total_fasteners": 136
+ }
+}

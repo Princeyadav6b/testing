@@ -154,7 +154,7 @@ def _bom_rows(bom):
             f"<td>{_esc(entry.get('name'))}"
             f"<div class=\"small dim\">{_esc(entry.get('description'))}</div></td>"
             f"<td>{_esc(entry.get('quantity'))}</td>"
-            f"<td>{_esc(entry.get('vendor'))} "
+            f'<td><span class="cur-usd">{_esc(entry.get("vendor_usd"))} <span class="mono small">{_esc(entry.get("sku_usd"))}</span></span><span class="cur-inr">{_esc(entry.get("vendor_inr"))} <span class="mono small">{_esc(entry.get("sku_inr"))}</span></span>' 
             f"<span class=\"mono small\">{_esc(entry.get('vendor_sku'))}</span></td>"
             f'<td><span class="cur-usd">${_esc(entry.get("unit_price_usd"))}</span>'
             f'<span class="cur-inr">Rs{_esc(entry.get("unit_price_inr"))}</span></td>'

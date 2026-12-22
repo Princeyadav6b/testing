@@ -49,6 +49,10 @@ ECOSYSTEM_MODULES = [
     "doctor",
     "hardware_rules_auditor",
     "agent_installer",
+    "bom_sourcing_engine",
+    "dashboard_generator",
+    "mcp_server",
+    "cli",
 ]
 
 ALL_MODULES = CORE_MODULES + ECOSYSTEM_MODULES

@@ -425,7 +425,7 @@ def _cots_module_lines(spec, parts, fx_inr, currency, hybrid=False,
     add("Electronics / PCBA", "Header wire / jumper kit (Dupont + JST assortment)",
         1, 8.90, "Plug-and-play interconnect, zero SMD soldering", "JMP-KIT")
     add("Power & Battery", "INA226 breakout module (I2C power monitor)", 1, 11.90,
-        "Bus voltage/current/power telemetry", "INA226-BRk")
+        "Bus voltage/current/power telemetry", "INA226-BRK")
     add("Power & Battery", "XT60 + JST harness kit (pre-crimped)", 1, 17.90,
         "Main power pigtails and signal harness set", "HAR-XT60")
     add("Compute & Sensors", "STM32H743-class development board (main controller)",
@@ -433,7 +433,7 @@ def _cots_module_lines(spec, parts, fx_inr, currency, hybrid=False,
         "DEV-H743")
     if not has_imu_sensor:
         add("Compute & Sensors", "BMI088/ICM-42688 IMU breakout module", 1, 17.90,
-            "6-axis IMU on a breakout board", "IMU-BRk")
+            "6-axis IMU on a breakout board", "IMU-BRK")
     add("Compute & Sensors", "USB-C programming cable (data)", 1, 9.90,
         "Firmware upload and debug console", "USB-C-DATA")
     return lines

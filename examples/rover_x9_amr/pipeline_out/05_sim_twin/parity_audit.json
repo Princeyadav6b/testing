@@ -14,7 +14,7 @@
  "pin_parity": {
   "missing_in_firmware": [],
   "passed": true,
-  "u1_net_count": 27
+  "u1_net_count": 26
  },
  "safety_guards": {
   "passed": true,

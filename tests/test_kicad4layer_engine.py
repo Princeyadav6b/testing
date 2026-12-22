@@ -245,12 +245,20 @@ def test_key_routes_exist_with_expected_layers(design):
 
 
 def test_thermal_and_transition_vias(design):
+    # Sprint 3 (real KiCad 10.0.8 diagnostics): the decorative perimeter
+    # thermal-via grid was removed — KiCad flagged all 51 vias as
+    # via_dangling (connected on only the GND plane layer) and 6 landed
+    # inside mounting keep-outs.  Plane stitch vias at zoned-net pads
+    # (kind="plane") now provide the plane connections, and transition
+    # vias are emitted only where a net genuinely crosses F.Cu<->B.Cu.
     vias = design["vias"]
     thermal = [v for v in vias if v["kind"] == "thermal"]
     transition = [v for v in vias if v["kind"] == "transition"]
-    assert len(thermal) == 51
-    assert len(transition) == 38
-    assert len(vias) == 89
+    plane = [v for v in vias if v["kind"] == "plane"]
+    assert thermal == []
+    assert len(transition) == 34
+    assert len(plane) == 32
+    assert len(vias) == 66
     assert all(v["net"] for v in vias)
 
 
@@ -267,10 +275,11 @@ def test_drc_passes_with_zero_violations(drc):
 
 def test_drc_actually_checked_everything(drc):
     checked = drc["checked_pairs"]
-    assert checked["pad_pad"] == 12308
-    assert checked["trace_trace"] == 4989
-    assert checked["trace_pad"] == 13639
-    assert checked["via_pad"] == 12831
+    assert checked["pad_pad"] == 11978
+    assert checked["trace_trace"] == 4746
+    assert checked["trace_pad"] == 12552
+    assert checked["via_pad"] == 9446
+    assert checked["via_track"] == 9076
 
 
 def test_all_track_bends_are_45_degree(design):

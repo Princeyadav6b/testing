@@ -6,7 +6,7 @@
  "parity_score": 1.0,
  "part_count": 18,
  "passed": true,
- "pipeline_runtime_s": 0.678,
+ "pipeline_runtime_s": 0.578,
  "robot_type": "rover",
  "spec_name": "rover_x9_amr",
  "stages": {
@@ -41,7 +41,7 @@
    ],
    "components": 37,
    "drc_angle_violations": 0,
-   "drc_checked_pairs": 43767,
+   "drc_checked_pairs": 47798,
    "drc_passed": true,
    "drc_shorts": 0,
    "drc_violations": 0,

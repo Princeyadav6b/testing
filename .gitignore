@@ -13,3 +13,5 @@ out/
 _tmp*/
 .DS_Store
 Thumbs.db
+*.kicad_prl
+*.pyc

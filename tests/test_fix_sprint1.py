@@ -304,7 +304,7 @@ def test_readme_safety_warning_and_no_native_overclaims():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     lower = text.lower()
     assert "do not fabricate" in lower
-    assert "native kicad 9" in lower
+    assert "native kicad 9" in lower or "native kicad 10" in lower
     assert "arm-none-eabi-gcc" in lower
     assert "current-limited" in lower
     assert "not yet wired into ci" in lower

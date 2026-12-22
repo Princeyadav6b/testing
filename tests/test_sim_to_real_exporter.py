@@ -320,7 +320,9 @@ def test_parity_gate_passes_on_generated_artifacts(spec, artifacts):
     assert jp["urdf_revolute_count"] == 31
     assert jp["mjcf_hinge_count"] == 31
     assert jp["isaac_named_count"] == 31
-    assert audit["pin_parity"]["u1_net_count"] == 27
+    # Sprint 3: "NC" pads are true no-connects (net 0) and no longer
+    # counted as a distinct U1 net (27 -> 26).
+    assert audit["pin_parity"]["u1_net_count"] == 26
     assert audit["pin_parity"]["missing_in_firmware"] == []
     assert all(audit["safety_guards"]["tokens_present"].values())
 

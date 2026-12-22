@@ -6,7 +6,7 @@
  "parity_score": 1.0,
  "part_count": 12,
  "passed": true,
- "pipeline_runtime_s": 0.589,
+ "pipeline_runtime_s": 0.602,
  "robot_type": "cobot_arm",
  "spec_name": "cobot_6x_pro",
  "stages": {
@@ -41,7 +41,7 @@
    ],
    "components": 37,
    "drc_angle_violations": 0,
-   "drc_checked_pairs": 43767,
+   "drc_checked_pairs": 47798,
    "drc_passed": true,
    "drc_shorts": 0,
    "drc_violations": 0,

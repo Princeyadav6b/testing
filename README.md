@@ -15,7 +15,7 @@ One `robot_spec.json` in → anatomy cutaway, manufacturable CAD + URDF, interna
 > ⚠️ **Safety & Status Warning — read before fabricating anything.**
 > ForgeBot-OS generated PCBs, firmware, and BOMs are **early conceptual outputs**
 > validated by internal Python checks only. **DO NOT fabricate PCBs or run the
-> firmware on real hardware without native KiCad 9 DRC/ERC (`kicad-cli`), real
+> firmware on real hardware without native KiCad 10 DRC/ERC (`kicad-cli`), real
 > STM32H743 compilation (`arm-none-eabi-gcc` + CMSIS headers), and bench
 > verification** (current-limited PSU, E-Stop proof, joint jog checks).
 > Those native-tool gates are planned as follow-up native gates and are **not yet wired into CI** —
@@ -69,7 +69,7 @@ flowchart TD
 |---|---|---|
 | 01 · Interactive Anatomy | `anatomy_iso_svg.py` | valid spec, self-contained HTML |
 | 02 · Mechanical CAD & URDF | `parametric_cad_engine.py`, `cad_urdf_exporter.py` | 1 connected component, 0 floating, DFM ≥2 mm walls |
-| 03 · 4-Layer PCB & Power Integrity | `ipc2221_power_audit.py`, `kicad4layer_engine.py` | IPC-2221 trace sizing + **internal** geometric DRC (native `kicad-cli` gate pending) |
+| 03 · 4-Layer PCB & Power Integrity | `ipc2221_power_audit.py`, `kicad4layer_engine.py` | IPC-2221 trace sizing + KiCad 10 file grammar (stackup, integer nets, 2-layer vias) + **internal** geometric DRC (native `kicad-cli` re-verification pending) |
 | 04 · Physics, Thermal & Structural Audit | `physics_dynamics_engine.py` | gated torque SF ≥ 1.25, thermal, battery, FEA, ZMP |
 | 05 · Sim-to-Real Twin & Firmware | `sim_to_real_exporter.py` | internal text parity (joint names / pin sync / safety tokens) |
 | 06 · Hardware Rules & Compliance | `hardware_rules_auditor.py`, `references/hardware_rules_100.md` | 100 rules; automated subset must pass |
@@ -179,7 +179,7 @@ pyproject.toml            v11.0.0 packaging, zero runtime dependencies
   required): `kicad-cli`, `mujoco`, `blender`, `pio` (PlatformIO),
   `ros2`, `pytest`, `git`. Sim artifacts are validated as XML/AST and
   by internal text-parity audits; a live MuJoCo step test runs only
-  when `mujoco` is installed. **Native KiCad 9 DRC/ERC and real
+  when `mujoco` is installed. **Native KiCad 10 DRC/ERC re-verification and real
   `arm-none-eabi-gcc` firmware compilation gates are not yet in CI**
   — generated PCB/firmware files must be treated
   as conceptual until those gates pass.

@@ -11,7 +11,7 @@ Pack contents (``generate_fab_pack``):
   * ``03_Main_Controller_4L.kicad_pcb`` — 4-layer S-expression board:
     F.Cu / In1.Cu (solid GND plane) / In2.Cu (split 48V/12V/5V/3V3
     power planes) / B.Cu, perimeter connectors on all four edges,
-    45-degree routed traces, thermal stitching vias, antenna +
+    45-degree routed traces, plane stitching vias, antenna +
     mounting keep-outs, edge cuts.  A built-in geometric DRC
     (:func:`run_geometric_drc`) verifies 0 same-layer clearance
     shorts between different nets.
@@ -163,7 +163,7 @@ COMPONENTS = [
     _comp("U2", "BMI088", "BMI088", "C194919", "Sensor_Motion:LGA-16_3x4.5mm_P0.95mm", "lga16", 30, -14,
           ["SPI_CS", "SPI_SCK", "SPI_MISO", "SPI_MOSI", "GND", "+3.3V", "NC", "NC",
            "NC", "NC", "NC", "NC", "GND", "I2C_SCL", "I2C_SDA", "NC"],
-          layer="B.Cu", desc="6-axis IMU BMI088"),
+          desc="6-axis IMU BMI088"),
     _comp("U3", "TPS54560DDAR", "TPS54560DDAR", "C31966", "Package_SO:SOIC-8-EP_3.9x4.9mm_P1.27mm", "soic8", -48, -8,
           {"left": ["GND", "FB", "COMP", "SW"], "right": ["EN", "+48V_FUSED", "BOOT", "RT"]},
           desc="48V->12V buck 5A"),
@@ -285,7 +285,7 @@ def _local_pads(comp):
         pads.append((3.2, 1.5, 2.5, 2.0, "GND", "SH2"))
     else:  # pragma: no cover
         raise ValueError(f"unknown footprint kind {kind!r}")
-    return [(dx, dy, w, h, _normalize_net(net), pname) for dx, dy, w, h, net, pname in pads]
+    return [(dx, dy, w, h, "" if net == "NC" else _normalize_net(net), pname) for dx, dy, w, h, net, pname in pads]
 
 
 def _rotate_offset(dx, dy, rot):
@@ -340,11 +340,10 @@ def _routes(power_widths):
 
     routes = [
         # 48V input: J1 rotated 90 (pad1 north (-58,-45.2), pad2 (-58,-38.8))
-        route("+48V_IN", "F.Cu", 2.0, [(-58, -45.2), (-46, -45.2), (-43.95, -43.15), (-43.95, -42.3)], "48v_in"),
-        route("GND", "F.Cu", 2.0, [(-58, -38.8), (-58, -34)], "gnd_xt60"),
+        route("+48V_IN", "F.Cu", 2.0, [(-58, -45.2), (-46, -45.2), (-43.95, -43.15), (-43.95, -42)], "48v_in"),
         route("+48V_FUSED", "F.Cu", 0.8, [(-42.05, -42), (-31.95, -42)], "48v_fused_top"),
-        route("+48V_FUSED", "F.Cu", 0.8, [(-30.05, -42), (-30.05, -36)], "48v_q1_stub"),
-        route("+48V_FUSED", "F.Cu", 0.8, [(-21.1, -42), (-18.9, -42)], "precharge_link"),
+        route("+48V_FUSED", "F.Cu", 0.8, [(-30.05, -42), (-30.05, -32)], "48v_q1_stub"),
+        route("+48V_FUSED", "F.Cu", 0.8, [(-22.2, -42), (-17.8, -42)], "precharge_link"),
         # 48V trunk F.Cu + parallel B.Cu trunk (IPC-sized widths)
         route("+48V_FUSED", "F.Cu", w48, [(-39, -32), (38, -32)], "48V_trunk_F"),
         route("+48V_FUSED", "F.Cu", 2.0, [(36.73, -32), (36.73, -42)], "48v_to_J3"),
@@ -354,8 +353,8 @@ def _routes(power_widths):
         route("+48V_FUSED", "F.Cu", 2.0, [(-39, -32), (-54.95, -32)], "48v_to_C5"),
         route("+48V_FUSED", "F.Cu", 0.6, [(-54.95, -32), (-54.95, -18)], "48v_c5_neck"),
         # SW node: U3 SW pad exits north, west loop to inductor (F.Cu); diode (B.Cu)
-        route("SW", "F.Cu", 1.0, [(-51.2, -6.095), (-51.2, -3.5), (-58.4, -10.7), (-58.4, -13.5), (-35.75, -13.5), (-35.75, -14)], "sw_to_L1"),
-        route("SW", "B.Cu", 1.0, [(-31.8, -4), (-40, -4), (-40, -14), (-38, -14)], "sw_diode_B"),
+        route("SW", "F.Cu", 1.0, [(-51.2, -6.095), (-51.2, -3.5), (-58.4, -10.7), (-58.4, -13.5), (-36.5, -13.5), (-36.5, -14)], "sw_to_L1"),
+        route("SW", "B.Cu", 1.0, [(-31.8, -4), (-40, -4), (-40, -14), (-36.5, -14)], "sw_diode_B"),
         # FB divider to U3 FB pad (west approach, no pad crossings)
         route("FB", "F.Cu", sig, [(-8.4, -6.3), (-21.5, -6.3), (-21.5, 15.5), (-49.5, 15.5), (-49.5, -8.635), (-51.2, -8.635)], "fb_route"),
         route("FB", "F.Cu", sig, [(-8.4, -10.7), (-8.4, -6.3)], "fb_link"),
@@ -372,18 +371,14 @@ def _routes(power_widths):
         route("+3V3", "F.Cu", w33, [(26.5, 18), (27, 18), (27, 12), (-12.5, 12)], "+3V3_F_local"),
         route("+3V3", "F.Cu", 0.6, [(-12.5, 12), (-12.5, 8.2)], "+3V3_land_neck"),
         route("+3V3", "B.Cu", 0.6, [(24.95, 18), (24.95, 16)], "+3V3_B_neck"),
-        route("+3V3", "B.Cu", w33, [(24.95, 16), (24.95, 10), (36, 10)], "+3V3"),
+        route("+3V3", "B.Cu", w33, [(24.95, 16), (24.95, 11.3), (37.45, 11.3), (37.45, 8.7), (38.8, 8.7)], "+3V3"),
         # Crystal (B.Cu under MCU top)
         route("XTAL_IN", "B.Cu", sig, [(-17.5, -8.2), (-17.5, -24), (-21.2, -24)], "xtal_in"),
         route("XTAL_OUT", "B.Cu", sig, [(-16.5, -8.2), (-16.5, -23), (-14.3, -25.2), (-8.8, -25.2), (-8.8, -24)], "xtal_out"),
         # Decoupling stubs (short, local)
         route("+3V3", "F.Cu", sig, [(-19.8, -17), (-21.5, -17), (-21.5, -7), (-24.8, -7), (-24.8, -4.5), (-23.2, -4.5)], "c1_3v3"),
         route("+3V3", "F.Cu", sig, [(-27.2, -17), (-22, -17), (-22, -7.6), (-26, -7.6), (-26, -4.5), (-23.2, -4.5)], "c2_3v3"),
-        route("GND", "F.Cu", sig, [(-18.2, -17), (-18.2, -15)], "c1_gnd"),
-        route("GND", "F.Cu", sig, [(-28.8, -17), (-28.8, -15)], "c2_gnd"),
         route("+3V3", "F.Cu", sig, [(-14.2, 14), (-12.5, 14), (-12.5, 8.2)], "c3_3v3"),
-        route("GND", "F.Cu", sig, [(-15.8, 14), (-19, 14)], "c3_gnd"),
-        route("GND", "F.Cu", sig, [(42.8, 20), (42.8, 24)], "c10_gnd"),
         # SPI to BMI088: CS/SCK/MISO river-routed B.Cu; MOSI jogs on F.Cu
         # (MCU pin order CS,SCK,MISO,MOSI vs IMU CS,SCK,MOSI,MISO needs one swap)
         route("SPI_CS", "B.Cu", sig, [(-6.8, -5.5), (18, -5.5), (27.925, -15.425), (28.575, -15.425)], "spi_cs"),
@@ -399,7 +394,7 @@ def _routes(power_widths):
         route("VS_N", "F.Cu", sig, [(45.2, 9.35), (51, 9.35), (53.65, 12), (60.2, 12), (60.2, 10)], "vs_n"),
         # CAN1 controller link (B.Cu nested south channel)
         route("CAN_TXD", "B.Cu", sig, [(-15.5, 8.2), (-15.5, 22), (-38, 22), (-38, 31.365), (-41.2, 31.365)], "can_txd"),
-        route("CAN_RXD", "B.Cu", sig, [(-16.5, 8.2), (-16.5, 21.5), (-41.8, 21.5), (-41.8, 32.635), (-41.2, 32.635)], "can_rxd"),
+        route("CAN_RXD", "B.Cu", sig, [(-16.5, 8.2), (-16.5, 21.5), (-42.6, 21.5), (-42.6, 32.635), (-41.2, 32.635)], "can_rxd"),
         # CAN_H to J5 on B.Cu; CAN_L to J5 on F.Cu (planar pair split by layer)
         route("CAN_H", "B.Cu", sig, [(-34.8, 30.095), (-36.5, 30.095), (-36.5, 41), (-11.8, 41), (-11.8, 43)], "can_h_j5 west vert -36.5"),
         route("CAN_L", "B.Cu", sig, [(-34.8, 31.365), (-34.8, 36), (-9.2, 36), (-9.2, 43)], "can_l_j5"),
@@ -411,8 +406,8 @@ def _routes(power_widths):
         route("SWCLK", "B.Cu", sig, [(-13.5, 8.2), (-13.5, 25), (48, 25), (48, 43)], "swclk"),
         # USB cluster (B.Cu): DP east-stub landing, DM west-detour landing,
         # VBUS east channel (all 45-degree, nested channels)
-        route("USB_DP", "B.Cu", sig, [(-23.2, -2.5), (-22.6, -2.5), (-22.6, -7), (-7.5, -7), (-7.5, -26), (-63, -26), (-63, -24.6), (-68.2, -24.6)], "usb_dp"),
-        route("USB_DM", "B.Cu", sig, [(-23.2, -3.5), (-26, -3.5), (-38.5, -16), (-58.15, -16), (-58.15, -23.4), (-68.2, -23.4)], "usb_dm"),
+        route("USB_DP", "B.Cu", sig, [(-23.2, -2.5), (-21.2, -2.5), (-21.2, -7), (-7.5, -7), (-7.5, -26), (-63, -26), (-63, -24.6), (-68.2, -24.6)], "usb_dp"),
+        route("USB_DM", "B.Cu", sig, [(-23.2, -3.5), (-26, -3.5), (-31, -8.5), (-31, -16), (-58.15, -16), (-58.15, -23.4), (-68.2, -23.4)], "usb_dm"),
         route("+5V_USB", "F.Cu", sig, [(-55.85, -21.05), (-56.6, -21.05), (-56.6, -16), (-67, -16), (-67, -25.8), (-68.2, -25.8)], "usb_vbus"),
     ]
     # Normalise the legacy "+3.3V" net spelling to the rail name "+3V3".
@@ -468,81 +463,137 @@ def _expand_routes(routes):
     return segments
 
 
+_THRU_KINDS = {"header2", "header4", "header5", "power2", "xt60"}
+_THRU_REFS = {c["ref"] for c in COMPONENTS if c["kind"] in _THRU_KINDS}
+_THRU_DRILL_BY_KIND = {"header2": 1.0, "header4": 1.0, "header5": 1.0,
+                       "power2": 1.27, "xt60": 1.5}
+
+
+def _point_in_polygon(px, py, polygon):
+    inside = False
+    n = len(polygon)
+    for i in range(n):
+        x1, y1 = polygon[i]
+        x2, y2 = polygon[(i + 1) % n]
+        if (y1 > py) != (y2 > py):
+            x_at = x1 + (py - y1) * (x2 - x1) / (y2 - y1)
+            if px < x_at:
+                inside = not inside
+    return inside
+
+
 def _transition_vias(routes, segments, pads=None):
-    """Vias where a route changes copper layer.
+    """Layer-transition vias, emitted ONLY where they connect copper.
 
-    Every B.Cu route endpoint gets a via (bottom routes stitch to the
-    planes/pads), and any F.Cu route endpoint landing on a B.Cu pad
-    (e.g. the SPI_MOSI swap jog) gets one too.
+    A via is emitted at a route endpoint when that point carries
+    same-net copper on BOTH outer layers (route/track/pad on F.Cu and
+    on B.Cu).  Endpoints on a through-hole pad need no via (the pad
+    already spans every layer, so a via there would be a co-located
+    hole); endpoints on a same-layer pad need none either (the track
+    lands directly).  This eliminates the KiCad ``via_dangling`` and
+    ``holes_co_located`` classes the old emit-at-every-B-endpoint
+    logic produced.
     """
-    vias = []
-    seen = set()
+    pads = pads or []
+    pad_at = {}
+    for pad in pads:
+        pad_at.setdefault((round(pad["x"], 3), round(pad["y"], 3)), []).append(pad)
 
-    def add(x, y, net):
-        key = (round(x, 3), round(y, 3), net)
-        if key not in seen:
-            seen.add(key)
-            vias.append({"x": float(x), "y": float(y), "net": net, "kind": "transition"})
-
+    endpoints = {}
     for route in routes:
         for x, y in (route["points"][0], route["points"][-1]):
-            if route["layer"] == "B.Cu":
-                add(x, y, route["net"])
-            elif pads:
-                for pad in pads:
-                    if pad["layer"] == "B.Cu" and abs(pad["x"] - x) < 0.4 and abs(pad["y"] - y) < 0.4:
-                        add(x, y, route["net"])
-                        break
+            key = (round(x, 3), round(y, 3), route["net"])
+            entry = endpoints.setdefault(
+                key, {"x": x, "y": y, "net": route["net"], "layers": set()})
+            entry["layers"].add(route["layer"])
+    for seg in segments:
+        for entry in endpoints.values():
+            if entry["net"] != seg["net"]:
+                continue
+            if _point_segment_distance(entry["x"], entry["y"], seg["x1"],
+                                       seg["y1"], seg["x2"], seg["y2"]) < 1e-6:
+                entry["layers"].add(seg["layer"])
+
+    vias = []
+    seen = set()
+    for (x, y, net), entry in sorted(endpoints.items()):
+        layers = set(entry["layers"])
+        pt_pads = pad_at.get((x, y), [])
+        for pad in pt_pads:
+            if pad["net"] == net:
+                layers.add(pad["layer"])
+        if not ("F.Cu" in layers and "B.Cu" in layers):
+            continue
+        if any(pad["ref"] in _THRU_REFS for pad in pt_pads):
+            continue  # through-hole pad already connects all layers
+        if (x, y, net) in seen:
+            continue
+        seen.add((x, y, net))
+        vias.append({"x": entry["x"], "y": entry["y"], "net": net,
+                     "kind": "transition"})
     return vias
 
 
-def _thermal_vias(pads, segments, mounting_holes):
-    """Stitching-via grid along the perimeter, filtered against copper."""
-    candidates = []
-    xs = [x for x in range(-72, 73, 8)]
-    for x in xs:
-        candidates.append((float(x), -47.0))
-        candidates.append((float(x), 47.0))
-    ys = [y for y in range(-40, 41, 8)]
-    for y in ys:
-        candidates.append((-72.0, float(y)))
-        candidates.append((72.0, float(y)))
+def _plane_stitch_vias(pads, segments, zones, existing_vias):
+    """Same-net via at SMD pads of zoned nets (GND / power planes).
 
-    def rect_distance(px, py, xmin, ymin, xmax, ymax):
-        dx = max(xmin - px, 0.0, px - xmax)
-        dy = max(ymin - py, 0.0, py - ymax)
-        return math.hypot(dx, dy)
-
-    def point_segment_distance(px, py, seg):
-        x1, y1, x2, y2 = seg["x1"], seg["y1"], seg["x2"], seg["y2"]
-        dx, dy = x2 - x1, y2 - y1
-        length2 = dx * dx + dy * dy
-        if length2 == 0:
-            return math.hypot(px - x1, py - y1)
-        t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / length2))
-        return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
-
-    kept = []
-    for x, y in candidates:
-        if 50 <= x <= 73 and -48 <= y <= -29:  # antenna keep-out
+    Connects each plane-net pad to its inner zone (In1.Cu solid GND,
+    In2.Cu split power bands) so KiCad zone fill reaches every pad.
+    A stitch via is skipped when the pad lies outside its zone
+    polygon, inside a keep-out, too close to the board edge, or too
+    close to other-net copper (tracks / pads / vias) — every skip is
+    then re-verified by :func:`run_geometric_drc`.
+    """
+    zone_by_net = {z["net"]: z for z in zones}
+    out = []
+    occupied = {(round(v["x"], 3), round(v["y"], 3)) for v in existing_vias}
+    for pad in pads:
+        net = pad["net"]
+        zone = zone_by_net.get(net)
+        if zone is None or pad["ref"] in _THRU_REFS:
             continue
-        if any(rect_distance(x, y, mx - 3, my - 3, mx + 3, my + 3) < 1.0 for mx, my in mounting_holes):
+        x, y = pad["x"], pad["y"]
+        if (round(x, 3), round(y, 3)) in occupied:
+            continue
+        if not _point_in_polygon(x, y, zone["polygon"]):
+            continue
+        if abs(x) > BOARD_W2 - 1.3 or abs(y) > BOARD_H2 - 1.3:
             continue
         bad = False
-        for pad in pads:
-            if rect_distance(x, y, pad["x"] - pad["w"] / 2, pad["y"] - pad["h"] / 2,
-                             pad["x"] + pad["w"] / 2, pad["y"] + pad["h"] / 2) < 1.2:
+        for keepout in KEEPOUTS:
+            poly = keepout["polygon"]
+            xs = [pt[0] for pt in poly]
+            ys = [pt[1] for pt in poly]
+            if _rect_distance_point(x, y, min(xs), min(ys),
+                                    max(xs), max(ys)) < 0.55:
                 bad = True
                 break
         if bad:
             continue
         for seg in segments:
-            if point_segment_distance(x, y, seg) < seg["width_mm"] / 2.0 + 0.5:
+            if seg["net"] == net:
+                continue
+            if _point_segment_distance(x, y, seg["x1"], seg["y1"], seg["x2"],
+                                       seg["y2"]) < 0.30 + seg["width_mm"] / 2.0 + 0.20:
                 bad = True
                 break
-        if not bad:
-            kept.append({"x": x, "y": y, "net": "GND", "kind": "thermal"})
-    return kept
+        if bad:
+            continue
+        for other in pads:
+            if other is pad or not other["net"] or other["net"] == net:
+                continue
+            rect = (other["x"] - other["w"] / 2, other["y"] - other["h"] / 2,
+                    other["x"] + other["w"] / 2, other["y"] + other["h"] / 2)
+            if _rect_distance_point(x, y, *rect) < 0.30 + 0.20:
+                bad = True
+                break
+        if bad:
+            continue
+        if any(math.hypot(x - v["x"], y - v["y"]) < 0.8
+               for v in existing_vias + out):
+            continue
+        out.append({"x": float(x), "y": float(y), "net": net, "kind": "plane"})
+    return out
 
 
 MOUNTING_HOLES = [(-70.0, -45.0), (70.0, -45.0), (-70.0, 45.0), (70.0, 45.0)]
@@ -591,7 +642,9 @@ def build_board_design(spec=None):
 
     routes = _routes(power_widths)
     segments = _expand_routes(routes)
-    vias = _transition_vias(routes, segments, pads) + _thermal_vias(pads, segments, MOUNTING_HOLES)
+    zones = copy.deepcopy(ZONES)
+    vias = _transition_vias(routes, segments, pads)
+    vias = vias + _plane_stitch_vias(pads, segments, zones, vias)
 
     design = {
         "board_width_mm": BOARD_WIDTH_MM,
@@ -601,7 +654,7 @@ def build_board_design(spec=None):
         "routes": routes,
         "segments": segments,
         "vias": vias,
-        "zones": copy.deepcopy(ZONES),
+        "zones": zones,
         "keepouts": copy.deepcopy(KEEPOUTS),
         "mounting_holes": list(MOUNTING_HOLES),
         "power_segments": power_segments,
@@ -694,7 +747,13 @@ def run_geometric_drc(design, clearance_mm=DRC_CLEARANCE_MM):
 
     Checks (different-net pairs only, per copper layer):
     pad-pad, trace-trace (centreline distance vs half-widths), and
-    trace-pad / via-pad proximity, plus a 45-degree segment audit.
+    trace-pad / via-pad / via-track proximity; keep-out intrusion,
+    >= 1.0 mm edge clearance, hole-to-hole spacing + co-located
+    holes, dangling vias, >= 0.16 mm solder-mask web between
+    same-footprint pads, plus a 45-degree segment audit.  These map
+    to the real KiCad classes (clearance / shorting_items /
+    items_not_allowed / copper_edge_clearance / via_dangling /
+    hole_to_hole / holes_co_located / solder_mask_bridge).
     Plane zones are pours (filled around obstacles in KiCad) and are
     therefore not treated as obstacles here; keepouts are reported
     as informational geometry in the preview overlay.
@@ -776,6 +835,191 @@ def run_geometric_drc(design, clearance_mm=DRC_CLEARANCE_MM):
                     "distance_mm": round(dist, 4), "required_clearance_mm": round(0.30 + clearance, 4),
                 })
 
+    # via-track clearance (vias span F.Cu..B.Cu: check against both layers)
+    via_track_pairs = 0
+    for via in vias:
+        for seg in segments:
+            if seg["net"] == via["net"]:
+                continue
+            via_track_pairs += 1
+            dist = _point_segment_distance(via["x"], via["y"], seg["x1"], seg["y1"],
+                                           seg["x2"], seg["y2"])
+            required = 0.30 + seg["width_mm"] / 2.0 + clearance
+            if dist < required:
+                violations.append({
+                    "type": "via_track_clearance", "layer": seg["layer"],
+                    "nets": [via["net"], seg["net"]],
+                    "parts": [f"via@({via['x']:.1f},{via['y']:.1f})", seg.get("route", "")],
+                    "distance_mm": round(dist, 4),
+                    "required_clearance_mm": round(required, 4),
+                })
+
+    # keep-out zones: no copper (pads / tracks / vias) inside on its layers
+    keepout_violations = 0
+    for keepout in design.get("keepouts", []):
+        poly = keepout["polygon"]
+        xs = [pt[0] for pt in poly]
+        ys = [pt[1] for pt in poly]
+        kx0, kx1, ky0, ky1 = min(xs), max(xs), min(ys), max(ys)
+        klayers = keepout.get("layers", [])
+        for pad in pads:
+            if pad["layer"] not in klayers:
+                continue
+            r = _rect(pad)
+            if not (r[2] < kx0 or r[0] > kx1 or r[3] < ky0 or r[1] > ky1):
+                keepout_violations += 1
+                violations.append({
+                    "type": "keepout_violation", "layer": pad["layer"],
+                    "nets": [pad["net"]],
+                    "parts": [f"{pad['ref']}.{pad['pad']}", keepout["name"]],
+                    "distance_mm": 0.0, "required_clearance_mm": 0.0,
+                })
+        for seg in segments:
+            if seg["layer"] not in klayers:
+                continue
+            dist = _segment_rect_distance(seg, kx0, ky0, kx1, ky1)
+            if dist < seg["width_mm"] / 2.0:
+                keepout_violations += 1
+                violations.append({
+                    "type": "keepout_violation", "layer": seg["layer"],
+                    "nets": [seg["net"]],
+                    "parts": [seg.get("route", ""), keepout["name"]],
+                    "distance_mm": round(dist, 4),
+                    "required_clearance_mm": round(seg["width_mm"] / 2.0, 4),
+                })
+        for via in vias:
+            if _rect_distance_point(via["x"], via["y"], kx0, ky0, kx1, ky1) < 0.30:
+                keepout_violations += 1
+                violations.append({
+                    "type": "keepout_violation", "layer": "F.Cu",
+                    "nets": [via["net"]],
+                    "parts": [f"via@({via['x']:.1f},{via['y']:.1f})", keepout["name"]],
+                    "distance_mm": 0.0, "required_clearance_mm": 0.30,
+                })
+
+    # edge clearance: every copper edge >= 1.0 mm inside the board outline
+    edge_violations = 0
+    half_w = float(design.get("board_width_mm", BOARD_WIDTH_MM)) / 2.0
+    half_h = float(design.get("board_height_mm", BOARD_HEIGHT_MM)) / 2.0
+    for pad in pads:
+        edge_dist = min(half_w - (abs(pad["x"]) + pad["w"] / 2.0),
+                        half_h - (abs(pad["y"]) + pad["h"] / 2.0))
+        if edge_dist < 1.0:
+            edge_violations += 1
+            violations.append({
+                "type": "edge_clearance", "layer": pad["layer"],
+                "nets": [pad["net"]],
+                "parts": [f"{pad['ref']}.{pad['pad']}"],
+                "distance_mm": round(edge_dist, 4), "required_clearance_mm": 1.0,
+            })
+    for via in vias:
+        edge_dist = min(half_w - (abs(via["x"]) + 0.30), half_h - (abs(via["y"]) + 0.30))
+        if edge_dist < 1.0:
+            edge_violations += 1
+            violations.append({
+                "type": "edge_clearance", "layer": "F.Cu",
+                "nets": [via["net"]],
+                "parts": [f"via@({via['x']:.1f},{via['y']:.1f})"],
+                "distance_mm": round(edge_dist, 4), "required_clearance_mm": 1.0,
+            })
+    for seg in segments:
+        edge_dist = min(half_w - (max(abs(seg["x1"]), abs(seg["x2"])) + seg["width_mm"] / 2.0),
+                        half_h - (max(abs(seg["y1"]), abs(seg["y2"])) + seg["width_mm"] / 2.0))
+        if edge_dist < 1.0:
+            edge_violations += 1
+            violations.append({
+                "type": "edge_clearance", "layer": seg["layer"],
+                "nets": [seg["net"]],
+                "parts": [seg.get("route", "")],
+                "distance_mm": round(edge_dist, 4), "required_clearance_mm": 1.0,
+            })
+
+    # hole-to-hole spacing (>= 0.60 mm drill-to-drill) + co-located holes
+    hole_violations = 0
+    thru_centers = [(pad["x"], pad["y"]) for pad in pads if pad["ref"] in _THRU_REFS]
+    for via in vias:
+        for tx, ty in thru_centers:
+            if math.hypot(via["x"] - tx, via["y"] - ty) < 0.01:
+                hole_violations += 1
+                violations.append({
+                    "type": "co_located_holes", "layer": "F.Cu",
+                    "nets": [via["net"]],
+                    "parts": [f"via@({via['x']:.1f},{via['y']:.1f})"],
+                    "distance_mm": 0.0, "required_clearance_mm": 0.60,
+                })
+                break
+        for mx, my in design.get("mounting_holes", []):
+            if math.hypot(via["x"] - mx, via["y"] - my) < 2.0:
+                hole_violations += 1
+                violations.append({
+                    "type": "hole_to_hole", "layer": "F.Cu",
+                    "nets": [via["net"]],
+                    "parts": [f"via@({via['x']:.1f},{via['y']:.1f})", "mounting_hole"],
+                    "distance_mm": round(math.hypot(via["x"] - mx, via["y"] - my), 4),
+                    "required_clearance_mm": 2.0,
+                })
+    for i in range(len(vias)):
+        for j in range(i + 1, len(vias)):
+            a, b = vias[i], vias[j]
+            dist = math.hypot(a["x"] - b["x"], a["y"] - b["y"])
+            if dist < 0.60:
+                hole_violations += 1
+                violations.append({
+                    "type": "hole_to_hole", "layer": "F.Cu",
+                    "nets": [a["net"], b["net"]],
+                    "parts": [f"via@({a['x']:.1f},{a['y']:.1f})", f"via@({b['x']:.1f},{b['y']:.1f})"],
+                    "distance_mm": round(dist, 4), "required_clearance_mm": 0.60,
+                })
+
+    # dangling vias: a via must touch same-net copper on >= 2 layers
+    # (pads / tracks on F.Cu + B.Cu, or its inner zone layer for plane vias)
+    pad_at = {}
+    for pad in pads:
+        pad_at.setdefault((round(pad["x"], 3), round(pad["y"], 3)), []).append(pad)
+    zone_by_net = {z["net"]: z for z in design.get("zones", [])}
+    dangling_violations = 0
+    for via in vias:
+        layers = set()
+        for pad in pad_at.get((round(via["x"], 3), round(via["y"], 3)), []):
+            if pad["net"] == via["net"]:
+                layers.add(pad["layer"])
+                if pad["ref"] in _THRU_REFS:
+                    layers.update(("F.Cu", "B.Cu"))
+        for seg in segments:
+            if seg["net"] != via["net"]:
+                continue
+            if _point_segment_distance(via["x"], via["y"], seg["x1"], seg["y1"],
+                                       seg["x2"], seg["y2"]) < 1e-6:
+                layers.add(seg["layer"])
+        zone = zone_by_net.get(via["net"])
+        if zone is not None and _point_in_polygon(via["x"], via["y"], zone["polygon"]):
+            layers.add(zone["layer"])
+        if len(layers) < 2:
+            dangling_violations += 1
+            violations.append({
+                "type": "dangling_via", "layer": "F.Cu",
+                "nets": [via["net"]],
+                "parts": [f"via@({via['x']:.1f},{via['y']:.1f})"],
+                "distance_mm": 0.0, "required_clearance_mm": 0.0,
+            })
+
+    # solder-mask web: same-footprint pad gap >= 0.16 mm (mask must not bridge)
+    mask_web_violations = 0
+    for i in range(len(pads)):
+        for j in range(i + 1, len(pads)):
+            a, b = pads[i], pads[j]
+            if a["ref"] != b["ref"] or a["layer"] != b["layer"]:
+                continue
+            dist = _rect_rect_distance(_rect(a), _rect(b))
+            if dist < 0.16:
+                mask_web_violations += 1
+                violations.append({
+                    "type": "solder_mask_web", "layer": a["layer"],
+                    "nets": [a["net"], b["net"]],
+                    "parts": [f"{a['ref']}.{a['pad']}", f"{b['ref']}.{b['pad']}"],
+                    "distance_mm": round(dist, 4), "required_clearance_mm": 0.16,
+                })
+
     # 45-degree audit
     angle_violations = []
     for seg in segments:
@@ -798,7 +1042,13 @@ def run_geometric_drc(design, clearance_mm=DRC_CLEARANCE_MM):
         "checked_pairs": {
             "pad_pad": pad_pairs, "trace_trace": trace_pairs,
             "trace_pad": trace_pad_pairs, "via_pad": via_pad_pairs,
+            "via_track": via_track_pairs,
         },
+        "keepout_violations": keepout_violations,
+        "edge_violations": edge_violations,
+        "hole_violations": hole_violations,
+        "dangling_via_violations": dangling_violations,
+        "mask_web_violations": mask_web_violations,
     }
 
 
@@ -831,6 +1081,11 @@ def _s_expr_net(net, registry):
     return f'(net {registry.get(net, 0)} "{net}")'
 
 
+def _s_expr_net_id(net, registry):
+    """Integer-only (net N) — the KiCad 10 form for segments and vias."""
+    return f"(net {registry.get(net, 0)})"
+
+
 def generate_kicad_pcb(design=None, spec=None) -> str:
     if design is None:
         design = build_board_design(spec)
@@ -841,7 +1096,6 @@ def generate_kicad_pcb(design=None, spec=None) -> str:
     lines.append("\t(version 20241209)")
     lines.append('\t(generator "forgebot-os")')
     lines.append('\t(generator_version "3.0")')
-    lines.append(f'\t(uuid "{_uuid("kicad_pcb_root")}")')
     lines.append("\t(general (thickness 1.6))")
     lines.append("\t(paper \"A4\")")
     lines.append("\t(layers")
@@ -855,17 +1109,16 @@ def generate_kicad_pcb(design=None, spec=None) -> str:
         lines.append(f'\t\t({layer_id} "{layer_name}" {layer_type})')
     lines.append("\t)")
     lines.append("\t(setup")
-    lines.append("\t\t(pad_to_mask_clearance 0.05)")
-    lines.append("\t\t(allow_solder_mask_bridges_in_footprints no)")
-    lines.append("\t\t(min_track_width 0.15)")
-    lines.append("\t\t(min_via_diameter 0.5)")
-    lines.append("\t\t(min_via_drill 0.3)")
-    lines.append("\t\t(min_microvia_diameter 0.2)")
-    lines.append("\t\t(min_microvia_drill 0.1)")
-    lines.append("\t\t(min_hole_to_hole 0.25)")
-    lines.append("\t\t(trace_clearance 0.2)")
-    lines.append("\t\t(zone_45_only yes)")
-    lines.append("\t\t(min_segment_length 0.001)")
+    lines.append("\t\t(stackup")
+    lines.append('\t\t\t(layer "F.Cu" (type "signal"))')
+    lines.append('\t\t\t(dielectric 1 (type "prepreg") (thickness 0.2116))')
+    lines.append('\t\t\t(layer "In1.Cu" (type "power"))')
+    lines.append('\t\t\t(dielectric 2 (type "core") (thickness 1.0368))')
+    lines.append('\t\t\t(layer "In2.Cu" (type "power"))')
+    lines.append('\t\t\t(dielectric 3 (type "prepreg") (thickness 0.2116))')
+    lines.append('\t\t\t(layer "B.Cu" (type "signal"))')
+    lines.append("\t\t)")
+    lines.append("\t\t(pad_to_mask_clearance 0)")
     lines.append("\t)")
     for net, num in sorted(registry.items(), key=lambda kv: kv[1]):
         if net == "":
@@ -878,27 +1131,31 @@ def generate_kicad_pcb(design=None, spec=None) -> str:
         layer = comp["layer"]
         paste = "F.Paste" if layer == "F.Cu" else "B.Paste"
         mask = "F.Mask" if layer == "F.Cu" else "B.Mask"
+        silk = "F.SilkS" if layer == "F.Cu" else "B.SilkS"
+        silk_justify = " (justify mirror)" if silk == "B.SilkS" else ""
         through = comp["kind"] in ("header2", "header4", "header5", "power2", "xt60")
         lines.append("\t(footprint")
         lines.append(f'\t\t"{comp["footprint"]}"')
         lines.append(f'\t\t(layer "{layer}")')
         lines.append(f'\t\t(uuid "{_uuid("fp_" + comp["ref"])}")')
         lines.append(f'\t\t(at {_num(comp["x"])} {_num(comp["y"])} {comp["rot"]})')
-        lines.append(f'\t\t(property "Reference" "{comp["ref"]}" (at 0 -3 0) (layer "{comp["layer"]}") '
-                     f'(effects (font (size 1.2 1.2) (thickness 0.15))) (uuid "{_uuid("ref_" + comp["ref"])}"))')
-        lines.append(f'\t\t(property "Value" "{comp["value"]}" (at 0 3 0) (layer "{comp["layer"]}") '
-                     f'(effects (font (size 1.2 1.2) (thickness 0.15))) (uuid "{_uuid("val_" + comp["ref"])}"))')
-        lines.append(f'\t\t(property "LCSC" "{comp["lcsc"]}" (at 0 0 0) (layer "{comp["layer"]}") (hide yes) '
-                     f'(effects (font (size 1.2 1.2) (thickness 0.15))) (uuid "{_uuid("lcsc_" + comp["ref"])}"))')
+        lines.append(f'\t\t(property "Reference" "{comp["ref"]}" (at 0 -3 0) (layer "{silk}") '
+                     f'(effects (font (size 1.2 1.2) (thickness 0.15)){silk_justify}) (uuid "{_uuid("ref_" + comp["ref"])}"))')
+        lines.append(f'\t\t(property "Value" "{comp["value"]}" (at 0 3 0) (layer "{silk}") '
+                     f'(effects (font (size 1.2 1.2) (thickness 0.15)){silk_justify}) (uuid "{_uuid("val_" + comp["ref"])}"))')
+        lines.append(f'\t\t(property "LCSC" "{comp["lcsc"]}" (at 0 0 0) (layer "{silk}") (hide yes) '
+                     f'(effects (font (size 1.2 1.2) (thickness 0.15)){silk_justify}) (uuid "{_uuid("lcsc_" + comp["ref"])}"))')
         for dx, dy, pw, ph, net, pname in _local_pads(comp):
             pad_type = "thru_hole" if through else "smd"
-            pad_shape = "rect" if not through else "circle"
+            pad_shape = "rect" if (not through or comp["kind"] == "xt60") else "circle"
             if through:
-                layers = '"F.Cu" "In1.Cu" "In2.Cu" "B.Cu" "*.Mask"'
+                layers = '"*.Cu" "*.Mask"'
+                drill_txt = f" (drill {_num(_THRU_DRILL_BY_KIND[comp['kind']])})"
             else:
                 layers = f'"{layer}" "{paste}" "{mask}"'
+                drill_txt = ""
             lines.append(f'\t\t(pad "{pname}" {pad_type} {pad_shape} (at {_num(dx)} {_num(dy)}) '
-                         f'(size {_num(pw)} {_num(ph)}) (layers {layers}) '
+                         f'(size {_num(pw)} {_num(ph)}){drill_txt} (layers {layers}) '
                          f'{_s_expr_net(net, registry)} (uuid "{_uuid("pad_" + comp["ref"] + pname)}"))')
         lines.append("\t)")
 
@@ -909,11 +1166,11 @@ def generate_kicad_pcb(design=None, spec=None) -> str:
         lines.append('\t\t(layer "F.Cu")')
         lines.append(f'\t\t(uuid "{_uuid(f"mount{idx}")}")')
         lines.append(f"\t\t(at {_num(mx)} {_num(my)})")
-        lines.append(f'\t\t(property "Reference" "H{idx + 1}" (at 0 -4 0) (layer "F.Cu") '
+        lines.append(f'\t\t(property "Reference" "H{idx + 1}" (at 0 -4 0) (layer "F.SilkS") '
                      f'(effects (font (size 1.2 1.2) (thickness 0.15))) (uuid "{_uuid(f"href{idx}")}"))')
-        lines.append(f'\t\t(property "Value" "MountingHole_3.2mm" (at 0 4 0) (layer "F.Cu") '
+        lines.append(f'\t\t(property "Value" "MountingHole_3.2mm" (at 0 4 0) (layer "F.SilkS") '
                      f'(effects (font (size 1.2 1.2) (thickness 0.15))) (uuid "{_uuid(f"hval{idx}")}"))')
-        lines.append(f'\t\t(pad "1" np_thru_hole circle (at 0 0) (size 5.0 5.0) (drill 3.2) '
+        lines.append(f'\t\t(pad "1" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) '
                      f'(layers "*.Cu" "*.Mask") (net 0 "") (uuid "{_uuid(f"hpad{idx}")}"))')
         lines.append("\t)")
 
@@ -921,14 +1178,14 @@ def generate_kicad_pcb(design=None, spec=None) -> str:
     for seg in design["segments"]:
         lines.append(f'\t(segment (start {_num(seg["x1"])} {_num(seg["y1"])}) (end {_num(seg["x2"])} {_num(seg["y2"])}) '
                      f'(width {_num(seg["width_mm"])}) (layer "{seg["layer"]}") '
-                     f'{_s_expr_net(seg["net"], registry)} '
+                     f'{_s_expr_net_id(seg["net"], registry)} '
                      f'(uuid "{_uuid("seg_" + seg["route"] + str(seg["x1"]) + str(seg["y1"]) + str(seg["x2"]))}"))')
 
     # Vias
     for via in design["vias"]:
         lines.append(f'\t(via (at {_num(via["x"])} {_num(via["y"])}) (size 0.6) (drill 0.3) '
-                     f'(layers "F.Cu" "In1.Cu" "In2.Cu" "B.Cu") '
-                     f'{_s_expr_net(via["net"], registry)} '
+                     f'(layers "F.Cu" "B.Cu") '
+                     f'{_s_expr_net_id(via["net"], registry)} '
                      f'(uuid "{_uuid("via_" + str(via["x"]) + str(via["y"]) + via["net"])}"))')
 
     # Zones (planes / pours)
@@ -936,7 +1193,7 @@ def generate_kicad_pcb(design=None, spec=None) -> str:
         pts = " ".join(f"(xy {_num(x)} {_num(y)})" for x, y in zone["polygon"])
         lines.append("\t(zone")
         lines.append(f'\t\t(net {registry.get(zone["net"], 0)}) (net_name "{zone["net"]}")')
-        lines.append(f'\t\t(layer "{zone["layer"]}") (uuid "{_uuid("zone_" + zone["name"])}")')
+        lines.append(f'\t\t(layers "{zone["layer"]}") (uuid "{_uuid("zone_" + zone["name"])}")')
         lines.append(f'\t\t(name "{zone["name"]}")')
         lines.append("\t\t(hatch edge 0.5)")
         lines.append("\t\t(priority 0)")
@@ -972,6 +1229,8 @@ def generate_kicad_pcb(design=None, spec=None) -> str:
     # Board text
     lines.append(f'\t(gr_text "ForgeBot-OS Main Controller 4L RevH2" (at 0 {_num(-h2 + 3)}) (layer "F.SilkS") '
                  f'(effects (font (size 2.5 2.5) (thickness 0.4))) (uuid "{_uuid("boardtext")}"))')
+    lines.append(f'\t(gr_text "ForgeBot-OS Main Controller 4L RevH2" (at 0 {_num(h2 - 3)}) (layer "B.SilkS") '
+                 f'(effects (font (size 2.5 2.5) (thickness 0.4)) (justify mirror)) (uuid "{_uuid("boardtext_b")}"))')
     lines.append(")")
     return "\n".join(lines) + "\n"
 
@@ -1045,11 +1304,11 @@ _SCH_TEXTS = [
 
 
 def _sch_body(kind, npins):
-    """Simple rectangle body lines for a lib_symbol definition."""
+    """Rectangle graphic for the unit-0 ``*_0_1`` sub-symbol (no uuid)."""
     half_h = max(5.08, npins * 1.27 / 2.0)
     return [
-        f"\t\t\t(rectangle (start -7.62 {_num(-half_h)}) (end 7.62 {_num(half_h)}) "
-        f"(stroke (width 0.25) (type default)) (fill (type background)) (uuid \"{_uuid('symbody' + kind + str(npins))}\"))"
+        f"\t\t\t\t(rectangle (start -7.62 {_num(-half_h)}) (end 7.62 {_num(half_h)}) "
+        f"(stroke (width 0.25) (type default)) (fill (type background)))"
     ]
 
 
@@ -1076,20 +1335,23 @@ def generate_kicad_schematic(design=None, spec=None) -> str:
     lines.append("\t(lib_symbols")
     for lib_id in sorted(lib_defs):
         comp, pads = lib_defs[lib_id]
-        lines.append("\t\t(lib_symbol")
-        lines.append(f'\t\t\t"{lib_id}"')
+        sub_name = lib_id.split(":", 1)[1] if ":" in lib_id else lib_id
+        lines.append(f'\t\t(symbol "{lib_id}"')
         lines.append('\t\t\t(property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))')
         lines.append(f'\t\t\t(property "Value" "{comp["value"]}" (at 0 0 0) (effects (font (size 1.27 1.27))))')
         lines.append(f'\t\t\t(property "Footprint" "{comp["footprint"]}" (at 0 0 0) (effects (font (size 1.27 1.27))) (hide yes))')
         lines.append(f'\t\t\t(property "LCSC" "{comp["lcsc"]}" (at 0 0 0) (effects (font (size 1.27 1.27))) (hide yes))')
+        lines.append(f'\t\t\t(symbol "{sub_name}_0_1"')
         lines.extend(_sch_body(comp["kind"], len(pads)))
+        lines.append("\t\t\t)")
+        lines.append(f'\t\t\t(symbol "{sub_name}_1_1"')
         for i, (dx, dy, _w, _h, net, pname) in enumerate(pads):
             pin_name = net or pname
             lines.append(
-                f'\t\t\t(pin passive line (at {_num(dx * 2)} {_num(dy * 2)} 0) (length 2.54) '
+                f'\t\t\t\t(pin passive line (at {_num(dx * 2)} {_num(dy * 2)} 0) (length 2.54) '
                 f'(name "{pin_name}" (effects (font (size 1.27 1.27)))) '
-                f'(number "{pname}" (effects (font (size 1.27 1.27)))) '
-                f'(uuid "{_uuid("schlibpin_" + lib_id + pname)}"))')
+                f'(number "{pname}" (effects (font (size 1.27 1.27)))))')
+        lines.append("\t\t\t)")
         lines.append("\t\t)")
     lines.append("\t)")
 
@@ -1301,7 +1563,7 @@ def _preview_svg(design, drc_report):
     holes.append("</g>")
     frags.append("".join(holes))
 
-    # DRC / thermal overlay: keepouts, thermal vias, DRC badge
+    # DRC overlay: keepouts, plane stitching vias, DRC badge
     overlay = ['<g class="layer-overlay">']
     for keepout in design["keepouts"]:
         pts = " ".join(f"{_num(x)},{_num(y)}" for x, y in keepout["polygon"])
@@ -1309,14 +1571,14 @@ def _preview_svg(design, drc_report):
         cx = sum(p[0] for p in keepout["polygon"]) / len(keepout["polygon"])
         cy = sum(p[1] for p in keepout["polygon"]) / len(keepout["polygon"])
         overlay.append(f'<text x="{_num(cx)}" y="{_num(cy)}" font-size="2.2" fill="#fca5a5" text-anchor="middle">{html.escape(keepout["name"])}</text>')
-    thermal = [v for v in design["vias"] if v.get("kind") == "thermal"]
-    for via in thermal:
+    stitch = [v for v in design["vias"] if v.get("kind") == "plane"]
+    for via in stitch:
         overlay.append(f'<circle cx="{_num(via["x"])}" cy="{_num(via["y"])}" r="0.45" fill="#e2e8f0" fill-opacity="0.8"/>')
     status = "DRC PASS - 0 shorts" if drc_report["passed"] else f"DRC FAIL - {drc_report['short_count']} shorts"
     colour = "#4ade80" if drc_report["passed"] else "#f87171"
     overlay.append(f'<rect x="{_num(w2 - 34)}" y="{_num(h2 - 8)}" width="32" height="6" rx="1" fill="#0f172a" fill-opacity="0.85"/>')
     overlay.append(f'<text x="{_num(w2 - 18)}" y="{_num(h2 - 3.8)}" font-size="2.6" font-weight="700" fill="{colour}" '
-                   f'text-anchor="middle">{status} · {len(thermal)} thermal vias</text>')
+                   f'text-anchor="middle">{status} · {len(stitch)} plane vias</text>')
     overlay.append("</g>")
     frags.append("".join(overlay))
 
@@ -1330,11 +1592,11 @@ def generate_preview_html(design=None, spec=None) -> str:
         design = build_board_design(spec)
     drc = run_geometric_drc(design)
     svg = _preview_svg(design, drc)
-    thermal_count = sum(1 for v in design["vias"] if v.get("kind") == "thermal")
+    plane_count = sum(1 for v in design["vias"] if v.get("kind") == "plane")
     summary = (
         f'Board {_num(BOARD_WIDTH_MM)} x {_num(BOARD_HEIGHT_MM)} mm, 4-layer (1.6 mm)<br>'
         f'Components: {len(design["components"])} · Routed segments: {len(design["segments"])}<br>'
-        f'Thermal stitching vias: {thermal_count}<br>'
+        f'Plane stitching vias: {plane_count}<br>'
         f'DRC: {"PASS - 0 same-layer shorts" if drc["passed"] else "FAIL"} '
         f'(clearance {_num(drc["clearance_mm"])} mm, violations {drc["violation_count"]})<br>'
         f'<span class="sw" style="background:#f59e0b"></span>F.Cu&nbsp;'

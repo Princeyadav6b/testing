@@ -6,7 +6,7 @@
  "parity_score": 1.0,
  "part_count": 47,
  "passed": true,
- "pipeline_runtime_s": 0.7,
+ "pipeline_runtime_s": 0.704,
  "robot_type": "humanoid",
  "spec_name": "humanoid_h2_1830",
  "stages": {
@@ -41,7 +41,7 @@
    ],
    "components": 37,
    "drc_angle_violations": 0,
-   "drc_checked_pairs": 43767,
+   "drc_checked_pairs": 47798,
    "drc_passed": true,
    "drc_shorts": 0,
    "drc_violations": 0,
